@@ -1,7 +1,7 @@
-/* BazGo app, version 1 (free platform: no fees, no commission, no payment gateway).
+/* GoBaz app, version 1 (free platform: no fees, no commission, no payment gateway).
    Plain JavaScript, no build step. Talks to the PocketBase backend in ../../server. */
 (() => {
-  const pb = new PocketBase(window.BAZGO_API);
+  const pb = new PocketBase(window.GOBAZ_API);
   pb.autoCancellation(false);
   const $app = document.getElementById("app");
   const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } },
@@ -11,24 +11,27 @@
   let lang = LS.get("lang", "en");
   const T = {
     en: {
-      tagline: "Your town's bazaar, on the go", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
+      tagline: "Your town's bazaar, on the go", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area",
+      shopBy: "Shop by category", popular: "Popular searches", shops: "Shops and sellers", noResults: "Nothing found. Try another word.",
+      o1T: "Free for everyone", o1S: "No fees, no commission. Sell from your shop or home.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
+      o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Free for all", payDirect: "Pay sellers directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
       estate: "Real estate", estateS: "Rent, buy, plots", homemade: "Made at home", homemadeS: "Home cooks and helpers",
       beauty: "Beauty & salon", food: "Food delivery", classes: "Classes & sports", soon: "Soon",
       shopsNear: "Shops near you", homeNear: "Made at home, near you", homeNearS: "Home cooks and helpers, at their home or yours",
-      newListings: "New homes and plots", seeAll: "See all", sellT: "Own a shop, property or home business? List it on BazGo",
+      newListings: "New homes and plots", seeAll: "See all", sellT: "Own a shop, property or home business? List it on GoBaz",
       sellP: "Free for everyone. Buyers order on WhatsApp and pay you directly.", startSelling: "Start selling",
-      home: "Home", sell: "Sell", me: "My BazGo", all: "All", delivery: "Home delivery", pickup: "Pickup", upi: "Pays by UPI",
+      home: "Home", sell: "Sell", me: "My GoBaz", all: "All", delivery: "Home delivery", pickup: "Pickup", upi: "Pays by UPI",
       worksHome: "Works from home", comesHome: "Comes to your home", verified: "Phone verified", from: "from",
       visit: "Comes to your home", homeFood: "Home food", pickles: "Pickles", catering: "Function catering", tailoring: "Tailoring & mehendi",
       rent: "Rent", buy: "Buy", plot: "Plots", perMonth: "/ month", bhk: "BHK", sqft: "sq ft",
-      add: "Add", items: "items", viewCart: "Checkout", checkout: "Checkout", yourName: "Your name", phone: "Phone number (WhatsApp)",
+      add: "Add", item: "item", items: "items", viewCart: "Checkout", checkout: "Checkout", yourName: "Your name", phone: "Phone number (WhatsApp)",
       address: "Delivery address", noteL: "Note for the shop (optional)", payHow: "How will you pay?", payWa: "Cash or UPI on delivery",
       payUpi: "Pay the shop now by UPI", placeOrder: "Send order on WhatsApp", total: "Total",
-      orderSent: "Order sent!", orderSentP: "The shop gets your order on WhatsApp and will confirm there. BazGo charges nothing.",
+      orderSent: "Order sent!", orderSentP: "The shop gets your order on WhatsApp and will confirm there. GoBaz charges nothing.",
       payNow: "Open UPI app to pay the shop", backHome: "Back to home", about: "About", priceList: "Price list",
       ask: "Ask on WhatsApp", askQuote: "Ask for a quote", howMany: "How many / how much?", when: "When?", message: "Message (optional)",
       today: "Today", tomorrow: "Tomorrow", thisWeek: "This week", later: "Later", sent: "Request sent!",
-      sentP: "We have also opened WhatsApp so you can chat with them directly.", call: "Call", interested: "I'm interested",
+      sentP: "The seller sees your request in their GoBaz account and will call or message you.", sendReq: "Send request", orDirect: "Or contact them directly", contactPref: "How should they contact you?", byCall: "Phone call", byWa: "WhatsApp", question: "Have a question?", questionS: "Send a message to the shop. They see it in GoBaz.", sendMsg: "Send message", newReq: "New", replied: "Replied", closed: "Closed", markReplied: "Mark replied", markClosed: "Close", newCount: "new requests", newOne: "new request", call: "Call", interested: "I'm interested",
       fssai: "Home food sellers show their FSSAI basic registration once approved.",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
@@ -44,27 +47,30 @@
       inStock: "In stock", accept: "Accept", ready: "Ready", done: "Done", cancel: "Cancel",
       title: "Title (e.g. 2 BHK house)", deal: "Type", priceProp: "Price (₹)", size: "Size (sq ft)", beds: "Bedrooms",
       photos: "Photos (up to 6)", photo: "Photo (optional)", required: "Please fill the required fields.", loadErr: "Could not load. Check your internet and try again.",
-      free: "BazGo is free in this first version: no fees for buyers or sellers.", empty: "Nothing here yet.", mode: "Delivery or pickup?",
+      soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "GoBaz is free in this first version: no fees for buyers or sellers.", empty: "Nothing here yet.", mode: "Delivery or pickup?",
     },
     kn: {
-      tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
+      tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+      shopBy: "ವಿಭಾಗಗಳು", popular: "ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು", shops: "ಅಂಗಡಿಗಳು ಮತ್ತು ಮಾರಾಟಗಾರರು", noResults: "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
+      o1T: "ಎಲ್ಲರಿಗೂ ಉಚಿತ", o1S: "ಯಾವುದೇ ಶುಲ್ಕ, ಕಮಿಷನ್ ಇಲ್ಲ. ಅಂಗಡಿ ಅಥವಾ ಮನೆಯಿಂದ ಮಾರಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
+      o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಎಲ್ಲರಿಗೂ ಉಚಿತ", payDirect: "ಮಾರಾಟಗಾರರಿಗೆ ನೇರ ಪಾವತಿ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
       estate: "ಮನೆ ಮತ್ತು ಜಾಗ", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
       beauty: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
       shopsNear: "ಹತ್ತಿರದ ಅಂಗಡಿಗಳು", homeNear: "ಹತ್ತಿರದ ಮನೆ ಉದ್ಯಮಗಳು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
-      newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? BazGo ನಲ್ಲಿ ಸೇರಿಸಿ",
+      newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ",
       sellP: "ಎಲ್ಲರಿಗೂ ಉಚಿತ. ಗ್ರಾಹಕರು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ ನಿಮಗೇ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತಾರೆ.", startSelling: "ಮಾರಾಟ ಆರಂಭಿಸಿ",
-      home: "ಮುಖಪುಟ", sell: "ಮಾರಿ", me: "ನನ್ನ BazGo", all: "ಎಲ್ಲಾ", delivery: "ಮನೆಗೆ ತಲುಪಿಸುವಿಕೆ", pickup: "ಅಂಗಡಿಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ", upi: "UPI ಪಾವತಿ",
+      home: "ಮುಖಪುಟ", sell: "ಮಾರಿ", me: "ನನ್ನ GoBaz", all: "ಎಲ್ಲಾ", delivery: "ಮನೆಗೆ ತಲುಪಿಸುವಿಕೆ", pickup: "ಅಂಗಡಿಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ", upi: "UPI ಪಾವತಿ",
       worksHome: "ಮನೆಯಿಂದ ಕೆಲಸ", comesHome: "ನಿಮ್ಮ ಮನೆಗೆ ಬರುತ್ತಾರೆ", verified: "ಫೋನ್ ಪರಿಶೀಲಿತ", from: "ಇಂದ",
       visit: "ನಿಮ್ಮ ಮನೆಗೆ ಬರುತ್ತಾರೆ", homeFood: "ಮನೆ ಅಡುಗೆ", pickles: "ಉಪ್ಪಿನಕಾಯಿ", catering: "ಸಮಾರಂಭದ ಅಡುಗೆ", tailoring: "ಟೈಲರಿಂಗ್ ಮತ್ತು ಮೆಹೆಂದಿ",
       rent: "ಬಾಡಿಗೆ", buy: "ಖರೀದಿ", plot: "ಪ್ಲಾಟ್", perMonth: "/ ತಿಂಗಳು", bhk: "BHK", sqft: "ಚ.ಅಡಿ",
-      add: "ಸೇರಿಸಿ", items: "ವಸ್ತುಗಳು", viewCart: "ಮುಂದುವರಿಸಿ", checkout: "ಆರ್ಡರ್", yourName: "ನಿಮ್ಮ ಹೆಸರು", phone: "ಫೋನ್ ಸಂಖ್ಯೆ (ವಾಟ್ಸಾಪ್)",
+      add: "ಸೇರಿಸಿ", item: "ವಸ್ತು", items: "ವಸ್ತುಗಳು", viewCart: "ಮುಂದುವರಿಸಿ", checkout: "ಆರ್ಡರ್", yourName: "ನಿಮ್ಮ ಹೆಸರು", phone: "ಫೋನ್ ಸಂಖ್ಯೆ (ವಾಟ್ಸಾಪ್)",
       address: "ವಿಳಾಸ", noteL: "ಅಂಗಡಿಗೆ ಸೂಚನೆ (ಐಚ್ಛಿಕ)", payHow: "ಹೇಗೆ ಪಾವತಿಸುತ್ತೀರಿ?", payWa: "ತಲುಪಿದಾಗ ನಗದು ಅಥವಾ UPI",
       payUpi: "ಈಗಲೇ UPI ಮೂಲಕ ಅಂಗಡಿಗೆ ಪಾವತಿಸಿ", placeOrder: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಕಳುಹಿಸಿ", total: "ಒಟ್ಟು",
-      orderSent: "ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗಿದೆ!", orderSentP: "ಅಂಗಡಿಯವರು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತಾರೆ. BazGo ಯಾವುದೇ ಶುಲ್ಕ ಪಡೆಯುವುದಿಲ್ಲ.",
+      orderSent: "ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗಿದೆ!", orderSentP: "ಅಂಗಡಿಯವರು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸುತ್ತಾರೆ. GoBaz ಯಾವುದೇ ಶುಲ್ಕ ಪಡೆಯುವುದಿಲ್ಲ.",
       payNow: "ಪಾವತಿಸಲು UPI ಆಪ್ ತೆರೆಯಿರಿ", backHome: "ಮುಖಪುಟಕ್ಕೆ", about: "ಮಾಹಿತಿ", priceList: "ದರ ಪಟ್ಟಿ",
       ask: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕೇಳಿ", askQuote: "ದರ ಕೇಳಿ", howMany: "ಎಷ್ಟು ಬೇಕು?", when: "ಯಾವಾಗ?", message: "ಸಂದೇಶ (ಐಚ್ಛಿಕ)",
       today: "ಇಂದು", tomorrow: "ನಾಳೆ", thisWeek: "ಈ ವಾರ", later: "ನಂತರ", sent: "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!",
-      sentP: "ನೇರವಾಗಿ ಮಾತನಾಡಲು ವಾಟ್ಸಾಪ್ ತೆರೆಯಲಾಗಿದೆ.", call: "ಕರೆ ಮಾಡಿ", interested: "ನನಗೆ ಆಸಕ್ತಿ ಇದೆ",
+      sentP: "ಮಾರಾಟಗಾರರು ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು GoBaz ನಲ್ಲಿ ನೋಡಿ ನಿಮಗೆ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಮಾಡುತ್ತಾರೆ.", sendReq: "ವಿನಂತಿ ಕಳುಹಿಸಿ", orDirect: "ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", contactPref: "ಹೇಗೆ ಸಂಪರ್ಕಿಸಬೇಕು?", byCall: "ಫೋನ್ ಕರೆ", byWa: "ವಾಟ್ಸಾಪ್", question: "ಪ್ರಶ್ನೆ ಇದೆಯೇ?", questionS: "ಅಂಗಡಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಅವರು GoBaz ನಲ್ಲಿ ನೋಡುತ್ತಾರೆ.", sendMsg: "ಸಂದೇಶ ಕಳುಹಿಸಿ", newReq: "ಹೊಸದು", replied: "ಉತ್ತರಿಸಲಾಗಿದೆ", closed: "ಮುಗಿದಿದೆ", markReplied: "ಉತ್ತರಿಸಿದೆ", markClosed: "ಮುಚ್ಚಿ", newCount: "ಹೊಸ ವಿನಂತಿಗಳು", newOne: "ಹೊಸ ವಿನಂತಿ", call: "ಕರೆ ಮಾಡಿ", interested: "ನನಗೆ ಆಸಕ್ತಿ ಇದೆ",
       fssai: "ಮನೆ ಆಹಾರ ಮಾರಾಟಗಾರರು ಅನುಮೋದನೆಯ ನಂತರ FSSAI ನೋಂದಣಿ ತೋರಿಸುತ್ತಾರೆ.",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
       haveAcc: "ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", noAcc: "ಹೊಸಬರೇ? ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ",
@@ -80,12 +86,36 @@
       inStock: "ಲಭ್ಯವಿದೆ", accept: "ಒಪ್ಪಿಕೊಳ್ಳಿ", ready: "ಸಿದ್ಧ", done: "ಮುಗಿದಿದೆ", cancel: "ರದ್ದು",
       title: "ಶೀರ್ಷಿಕೆ (ಉದಾ. 2 BHK ಮನೆ)", deal: "ವಿಧ", priceProp: "ಬೆಲೆ (₹)", size: "ಅಳತೆ (ಚ.ಅಡಿ)", beds: "ಕೋಣೆಗಳು",
       photos: "ಫೋಟೋಗಳು (6 ವರೆಗೆ)", photo: "ಫೋಟೋ (ಐಚ್ಛಿಕ)", required: "ಅಗತ್ಯ ವಿವರಗಳನ್ನು ತುಂಬಿರಿ.", loadErr: "ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.",
-      free: "ಈ ಮೊದಲ ಆವೃತ್ತಿಯಲ್ಲಿ BazGo ಉಚಿತ: ಖರೀದಿದಾರರು ಮತ್ತು ಮಾರಾಟಗಾರರಿಗೆ ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲ.", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
+      soonT: "GoBaz ಶೀಘ್ರದಲ್ಲೇ ವಿಜಯಪುರದಲ್ಲಿ", soonP: "ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳು ಈಗ ಸೇರುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ನೋಡಿ.", free: "ಈ ಮೊದಲ ಆವೃತ್ತಿಯಲ್ಲಿ GoBaz ಉಚಿತ: ಖರೀದಿದಾರರು ಮತ್ತು ಮಾರಾಟಗಾರರಿಗೆ ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲ.", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
     },
   };
   const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
   const CAT = { grocery: "grocery", bakery: "Bakery", home_food: "homeFood", pickles: "pickles", catering: "catering", tailoring: "tailoring", mehendi: "Mehendi", beauty: "beauty", other: "Other" };
   const catName = (c) => t(CAT[c] || c);
+
+  // ---------- icons (inline SVG, no external files) ----------
+  const ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    cart: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
+    house: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    pot: '<path d="M4 11h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20"/><path d="M9 7c0-1.5 1-2 1-3.5M14 7c0-1.5 1-2 1-3.5"/>',
+    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+    food: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3"/><path d="M17 21V3c-2.5 0-4 2.5-4 6v5h4"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/>',
+    megaphone: '<path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    down: '<path d="m6 9 6 6 6-6"/>', back: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+  };
+  const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+  const LOGO = `<span class="logo"><span class="g">Go</span><span class="b">Baz</span></span>`;
+  const myArea = () => LS.get("area", "");
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -95,14 +125,24 @@
   const waLink = (n, text) => "https://wa.me/" + waNum(n) + "?text=" + encodeURIComponent(text);
   const fileUrl = (rec, f, thumb) => (f ? pb.files.getURL(rec, f, thumb ? { thumb } : {}) : "");
   const avatar = (r) => r.photo ? `<span class="av"><img src="${esc(fileUrl(r, r.photo, "400x300"))}" alt=""></span>` : `<span class="av">${esc(initials(r.name))}</span>`;
-  const top = (title, sub, back = true) => `<header class="top"><div class="row">${back ? `<button class="back" onclick="history.length>1?history.back():location.hash='#/'" aria-label="Back">‹</button>` : ""}
-    <h1>${title}</h1><button class="lang" onclick="BZ.toggleLang()">${lang === "en" ? "ಕನ್ನಡ" : "EN"}</button></div>${sub ? `<div class="sub">${sub}</div>` : ""}</header>`;
+  const langBtn = () => `<button class="lang" onclick="BZ.toggleLang()">${lang === "en" ? "ಕನ್ನಡ" : "EN"}</button>`;
+  const top = (title, sub, back = true) => `<header class="top"><div class="row">${back ? `<button class="back" onclick="history.length>1?history.back():location.hash='#/'" aria-label="Back">${icon("back")}</button>` : ""}
+    <div class="tt"><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>${langBtn()}</div></header>`;
+  const searchBox = (q) => `<form class="search" role="search" onsubmit="event.preventDefault();location.hash='#/search?q='+encodeURIComponent(this.q.value.trim())">${icon("search")}
+    <input name="q" type="search" value="${esc(q || "")}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("search"))}" enterkeyhint="search"></form>`;
+  const homeTop = () => `<header class="top home"><div class="row"><div style="flex:1;min-width:0">${LOGO}
+    <button class="loc" onclick="location.hash='#/area'" style="margin-top:6px">${icon("pin")}<span class="l2">${esc(myArea() || t("allCity"))}${icon("down")}</span></button></div>${langBtn()}</div>
+    ${searchBox()}</header>`;
   const nav = (on) => `<nav class="bottom">
-    <a href="#/" class="${on === "home" ? "on" : ""}"><span class="i">⌂</span>${t("home")}</a>
-    <a href="#/sell" class="sell ${on === "sell" ? "on" : ""}"><span class="i">+</span>${t("sell")}</a>
-    <a href="#/me" class="${on === "me" ? "on" : ""}"><span class="i">☺</span>${t("me")}</a></nav>`;
+    <a href="#/" class="${on === "home" ? "on" : ""}">${icon("home")}${t("home")}</a>
+    <a href="#/search" class="${on === "search" ? "on" : ""}">${icon("search")}${t("search")}</a>
+    <a href="#/sell" class="sell ${on === "sell" ? "on" : ""}">${icon("plus")}${t("sell")}</a>
+    <a href="#/me" class="${on === "me" ? "on" : ""}">${icon("user")}${t("me")}</a></nav>`;
   const page = (html) => { $app.innerHTML = html; window.scrollTo(0, 0); };
-  const fail = (e) => { console.error(e); page(top("BazGo") + `<main><div class="note err">${t("loadErr")}</div></main>` + nav()); };
+  // On the public website before the backend is live, show "launching soon" instead of an error.
+  const fail = (e) => { console.error(e);
+    const offlineApi = e && e.status === 0 && window.GOBAZ_API !== location.origin && navigator.onLine;
+    page(top("GoBaz") + `<main>${offlineApi ? `<div class="card" style="text-align:center;padding:28px 18px"><img src="icons/icon-192.png" width="72" height="72" alt="" style="border-radius:18px"><h2 style="justify-content:center">${t("soonT")}</h2><p class="m">${t("soonP")}</p><a class="btn" href="../" style="margin-top:14px">go2bazar.in</a></div>` : `<div class="note err">${t("loadErr")}</div>`}</main>` + nav()); };
   const errMsg = (e) => {
     const d = e && e.response && e.response.data;
     if (d && Object.keys(d).length) return Object.entries(d).map(([k, v]) => k + ": " + (v.message || v)).join(", ");
@@ -124,10 +164,10 @@
     ${s.price_from ? `<div class="price">${esc(s.price_from)}</div>` : ""}</div>${shopBadges(s)}</a>`;
   const propPrice = (p) => money(p.price) + (p.price_unit === "month" ? " " + t("perMonth") : "");
   const propCard = (p) => `<a class="card" href="#/property/${p.id}"><div class="head">
-    ${p.photos && p.photos.length ? `<span class="av" style="border-radius:12px;width:64px;height:64px"><img src="${esc(fileUrl(p, p.photos[0], "600x400"))}" alt=""></span>` : `<span class="av" style="border-radius:12px;width:64px;height:64px;font-size:24px">⌂</span>`}
+    ${p.photos && p.photos.length ? `<span class="av" style="width:64px;height:64px"><img src="${esc(fileUrl(p, p.photos[0], "600x400"))}" alt=""></span>` : `<span class="av" style="width:64px;height:64px">${icon("house")}</span>`}
     <div style="flex:1"><span class="bd o">${t(p.deal)}</span><div class="t" style="margin-top:4px">${esc(p.title)}</div>
     <div class="m">${esc(p.area)}${p.size_sqft ? " · " + p.size_sqft.toLocaleString("en-IN") + " " + t("sqft") : ""}</div>
-    <div style="font-weight:700;color:var(--teal)">${propPrice(p)}</div></div></div></a>`;
+    <div style="font-weight:700;color:var(--orange-dark)">${propPrice(p)}</div></div></div></a>`;
   const list = (c, o) => pb.collection(c).getList(1, (o && o.per) || 50, Object.assign({ sort: "-created" }, o || {}));
 
   // ---------- cart (kept on the phone) ----------
@@ -135,33 +175,76 @@
   const setCart = (shopId, c) => LS.set("cart:" + shopId, c);
 
   // ---------- screens ----------
+  const byArea = (arr) => { const a = myArea().toLowerCase(); return a ? [...arr].sort((x, y) => (y.area.toLowerCase() === a) - (x.area.toLowerCase() === a)) : arr; };
   async function home() {
-    page(top(`<span class="logo"><span class="b">Baz</span><span class="g">Go</span></span>`, t("tagline") + " · " + t("city"), false) + `<main class="loading">…</main>` + nav("home"));
+    page(homeTop() + `<main class="loading">…</main>` + nav("home"));
     try {
       const [shops, homes, props] = await Promise.all([
-        list("shops", { filter: "status='approved' && kind='shop'", per: 10 }),
-        list("shops", { filter: "status='approved' && kind!='shop'", per: 10 }),
+        list("shops", { filter: "status='approved' && kind='shop'", per: 20 }),
+        list("shops", { filter: "status='approved' && kind!='shop'", per: 20 }),
         list("properties", { filter: "status='approved'", per: 3 }),
       ]);
-      const tile = (href, ic, bg, title, sub, soon) => `<a class="tile ${soon ? "soon" : ""}" ${soon ? "" : `href="${href}"`}>
-        <span class="ic" style="background:${bg}">${ic}</span><b>${title}</b><span>${sub}</span>${soon ? `<span class="tag">${t("soon")}</span>` : ""}</a>`;
-      page(top(`<span class="logo"><span class="b">Baz</span><span class="g">Go</span></span>`, esc(t("tagline")) + " · " + t("city"), false) + `<main>
-        <div class="tiles">
-          ${tile("#/grocery", "🛒", "var(--mint)", t("grocery"), t("groceryS"))}
-          ${tile("#/property", "⌂", "var(--peach)", t("estate"), t("estateS"))}
-          ${tile("#/homemade", "🍲", "var(--peach)", t("homemade"), t("homemadeS"))}
-          ${tile("", "✂", "var(--mint)", t("beauty"), "", true)}
-          ${tile("", "🍽", "var(--sand)", t("food"), "", true)}
-          ${tile("", "🏊", "var(--sand)", t("classes"), "", true)}
+      const cat = (href, ic, tone, title, sub, soon) => `<a class="cat ${soon ? "soon" : ""}" ${soon ? 'aria-disabled="true"' : `href="${href}"`}>
+        <span class="ic ${tone}">${icon(ic)}</span><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}${soon ? `<span class="tag">${t("soon")}</span>` : ""}</a>`;
+      const offer = (cls, art, title, sub, cta, href) => `<a class="offer ${cls}" href="${href}"><div><b>${title}</b><span>${sub}</span></div><span class="go">${cta} ›</span><svg class="i art" viewBox="0 0 24 24">${ICONS[art]}</svg></a>`;
+      const mini = (s) => `<a class="mini" href="#/shop/${s.id}">${avatar(s)}<b>${esc(s.name)}</b><span>${esc(s.area)}</span>${s.price_from ? `<div class="p">${esc(s.price_from)}</div>` : ""}</a>`;
+      page(homeTop() + `<main>
+        <div class="offers">
+          ${offer("o1", "tag", t("o1T"), t("o1S"), t("startSelling"), "#/sell")}
+          ${offer("o2", "pot", t("o2T"), t("o2S"), t("seeAll"), "#/homemade?f=visit")}
+          ${offer("o3", "house", t("o3T"), t("o3S"), t("seeAll"), "#/property")}
+        </div>
+        <h2>${t("shopBy")}</h2>
+        <div class="cats">
+          ${cat("#/grocery", "cart", "t-gr", t("grocery"), "")}
+          ${cat("#/property", "house", "t-bl", t("estate"), "")}
+          ${cat("#/homemade", "pot", "t-or", t("homemade"), "")}
+          ${cat("", "scissors", "t-pk", t("beauty"), "", true)}
+          ${cat("", "food", "t-pe", t("food"), "", true)}
+          ${cat("", "ball", "t-vi", t("classes"), "", true)}
         </div>
         <h2>${t("shopsNear")} <a href="#/grocery">${t("seeAll")}</a></h2>
-        <div class="hscroll">${shops.items.map((s) => `<a class="mini" href="#/shop/${s.id}">${avatar(s)}<b>${esc(s.name)}</b><span>${esc(s.area)}</span></a>`).join("") || `<div class="empty">${t("empty")}</div>`}</div>
+        <div class="hscroll">${byArea(shops.items).map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
         <h2>${t("homeNear")} <a href="#/homemade">${t("seeAll")}</a></h2><div class="hint">${t("homeNearS")}</div>
-        <div class="hscroll">${homes.items.map((s) => `<a class="mini" href="#/shop/${s.id}">${avatar(s)}<b>${esc(s.name)}</b><span>${esc(s.area)}</span>${s.price_from ? `<div class="p">${esc(s.price_from)}</div>` : ""}</a>`).join("") || `<div class="empty">${t("empty")}</div>`}</div>
+        <div class="hscroll">${byArea(homes.items).map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
         <h2>${t("newListings")} <a href="#/property">${t("seeAll")}</a></h2>
         ${props.items.map(propCard).join("") || `<div class="empty">${t("empty")}</div>`}
-        <div class="banner"><b>${t("sellT")}</b><p>${t("sellP")}</p><a class="btn" style="display:inline-block;width:auto;padding:10px 18px" href="#/sell">${t("startSelling")}</a></div>
+        <div class="banner"><b>${t("sellT")}</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell">${t("startSelling")}</a></div>
+        <div class="trust"><div>${icon("tag")}${t("freeAll")}</div><div>${icon("chat")}${t("payDirect")}</div><div>${icon("shield")}${t("checked")}</div></div>
       </main>` + nav("home"));
+    } catch (e) { fail(e); }
+  }
+
+  async function areaPick() {
+    try {
+      const [a, b] = await Promise.all([pb.collection("shops").getFullList({ filter: "status='approved'", fields: "area" }), pb.collection("properties").getFullList({ filter: "status='approved'", fields: "area" })]);
+      const areas = [...new Set([...a, ...b].map((x) => x.area.trim()).filter(Boolean))].sort();
+      const cur = myArea();
+      page(top(t("chooseArea"), t("city")) + `<main><div class="areas">
+        <button class="${cur ? "" : "on"}" onclick="BZ.setArea('')">${icon("pin")}${t("allCity")}</button>
+        ${areas.map((x) => `<button class="${cur === x ? "on" : ""}" onclick="BZ.setArea(this.dataset.a)" data-a="${esc(x)}">${icon("pin")}${esc(x)}</button>`).join("")}</div></main>` + nav("home"));
+    } catch (e) { fail(e); }
+  }
+  BZ.setArea = (a) => { LS.set("area", a); location.hash = "#/"; };
+
+  async function search(q) {
+    const term = (q.q || "").trim();
+    page(top(t("search"), "") + `<main>${searchBox(term)}<div id="res" class="loading">${term ? "…" : ""}</div></main>` + nav("search"));
+    const input = document.querySelector(".search input"); if (!term) { input.focus(); document.getElementById("res").innerHTML = `<h2>${t("popular")}</h2><div class="chips" style="flex-wrap:wrap">${["rotti", "rice", "dal", "pickle", "catering", "mehendi", "2 BHK", "plot"].map((w) => `<a class="chip" href="#/search?q=${encodeURIComponent(w)}">${esc(w)}</a>`).join("")}</div>`; return; }
+    try {
+      const like = (fields) => pb.filter(fields.map((f) => f + "~{:q}").join(" || "), { q: term });
+      const [shops, items, props] = await Promise.all([
+        pb.collection("shops").getList(1, 20, { filter: "status='approved' && (" + like(["name", "tagline", "area", "about"]) + ")" }),
+        pb.collection("items").getList(1, 30, { filter: "shop.status='approved' && (" + like(["name", "name_kn", "section"]) + ")", expand: "shop" }),
+        pb.collection("properties").getList(1, 20, { filter: "status='approved' && (" + like(["title", "area", "about"]) + ")" }),
+      ]);
+      const seen = new Set(shops.items.map((x) => x.id));
+      const viaItems = []; items.items.forEach((it) => { const sh = it.expand && it.expand.shop; if (sh && !seen.has(sh.id)) { seen.add(sh.id); viaItems.push(Object.assign({}, sh, { tagline: it.name + " · " + money(it.price) + (it.unit ? " / " + it.unit : "") })); } });
+      const all = [...shops.items, ...viaItems];
+      document.getElementById("res").className = "";
+      document.getElementById("res").innerHTML = (all.length ? `<h2>${t("shops")}</h2>` + all.map(shopCard).join("") : "") +
+        (props.items.length ? `<h2>${t("estate")}</h2>` + props.items.map(propCard).join("") : "") +
+        (all.length || props.items.length ? "" : `<div class="empty">${t("noResults")}</div>`);
     } catch (e) { fail(e); }
   }
 
@@ -169,7 +252,7 @@
     const f = q.f || "all";
     try {
       const r = await list("shops", { filter: "status='approved' && kind='shop'", sort: "name" });
-      const items = r.items.filter((s) => f === "all" || (f === "delivery" && s.delivery) || (f === "pickup" && s.pickup) || (f === "upi" && s.upi_id));
+      const items = byArea(r.items).filter((s) => f === "all" || (f === "delivery" && s.delivery) || (f === "pickup" && s.pickup) || (f === "upi" && s.upi_id));
       const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/grocery?f=${k}">${t(k)}</a>`;
       page(top(t("grocery"), t("groceryS")) + `<main><div class="chips">${["all", "delivery", "pickup", "upi"].map(chip).join("")}</div>
         ${items.map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}</main>` + nav("home"));
@@ -185,7 +268,7 @@
       const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/homemade?f=${k}">${t(k)}</a>`;
       page(top(t("homemade"), t("homeNearS")) + `<main><div class="chips">${Object.keys(match).map(chip).join("")}</div>
         ${r.items.filter(match[f] || match.all).map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}
-        <div class="banner"><b>${t("kHome")}?</b><p>${t("sellP")}</p><a class="btn" style="display:inline-block;width:auto;padding:10px 18px" href="#/sell?k=home">${t("startSelling")}</a></div></main>` + nav("home"));
+        <div class="banner"><b>${t("kHome")}?</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell?k=home">${t("startSelling")}</a></div></main>` + nav("home"));
     } catch (e) { fail(e); }
   }
 
@@ -214,9 +297,17 @@
             ${!it.in_stock ? "" : cart[it.id] ? `<div class="step"><button onclick="BZ.qty('${s.id}','${it.id}',-1)" aria-label="Less">−</button><b>${cart[it.id]}</b><button onclick="BZ.qty('${s.id}','${it.id}',1)" aria-label="More">+</button></div>`
               : `<button class="add" onclick="BZ.qty('${s.id}','${it.id}',1)">${t("add")}</button>`}</div>`).join("")}</div>`).join("")}
         ${its.length ? "" : `<div class="empty">${t("empty")}</div>`}
+        <h2>${t("question")}</h2>
+        ${BZ.qSent === s.id ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div>` : `<form class="card" onsubmit="BZ.ask(event,'${s.id}')"><p class="hint" style="margin:0 0 10px">${t("questionS")}</p>
+          ${custFields()}${prefField()}<label class="f">${t("message")} *<textarea name="message" rows="2" required maxlength="400"></textarea></label>
+          <button class="btn alt" id="go">${t("sendMsg")}</button></form>`}
         <div style="height:70px"></div></main>
-        ${n ? `<a class="btn cartbar" href="#/checkout/${s.id}"><span>${n} ${t("items")} · ${money(total)}</span><span>${t("viewCart")} ›</span></a>` : ""}` + nav("home"));
+        ${n ? `<a class="btn cartbar" href="#/checkout/${s.id}"><span>${n} ${t(n === 1 ? "item" : "items")} · ${money(total)}</span><span>${t("viewCart")} ›</span></a>` : ""}` + nav("home"));
     };
+    BZ.ask = async (ev, sid) => { ev.preventDefault(); const f = ev.target; const c = custValues(f); if (!c) return;
+      document.getElementById("go").disabled = true;
+      try { await pb.collection("enquiries").create({ shop: sid, name: c.name, phone: c.phone, message: reqMessage(f.message.value) }); BZ.qSent = sid; const y = scrollY; draw(); scrollTo(0, y); }
+      catch (e) { document.getElementById("go").disabled = false; alertBox(errMsg(e)); } };
     BZ.qty = (sid, iid, d) => { const c = cartOf(sid); c[iid] = Math.max(0, Math.min(99, (c[iid] || 0) + d)); if (!c[iid]) delete c[iid]; setCart(sid, c); const y = scrollY; draw(); scrollTo(0, y); };
     draw();
   }
@@ -236,8 +327,10 @@
           <div class="f" style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">${t("when")}</div>
           <div class="seg">${["today", "tomorrow", "thisWeek", "later"].map((w) => `<button type="button" class="${st.when === w ? "on" : ""}" onclick="BZ.when('${w}')">${t(w)}</button>`).join("")}</div>
           ${custFields()}
+          ${prefField()}
           <label class="f">${t("message")}<textarea name="message" rows="2"></textarea></label>
-          <button class="btn">${t("ask")}</button></form>`}
+          <button class="btn" id="go">${t("sendReq")}</button></form>
+        ${directLinks(s.whatsapp, "Hello " + s.name + ", I found you on GoBaz.")}`}
         ${["home_food", "pickles", "catering"].includes(s.category) ? `<div class="note">${t("fssai")}${s.fssai ? " FSSAI: " + esc(s.fssai) : ""}</div>` : ""}
       </main>` + nav("home"));
     };
@@ -245,14 +338,20 @@
     BZ.sendQuote = async (ev) => {
       ev.preventDefault(); const f = ev.target;
       const c = custValues(f); if (!c) return;
-      const text = `Hello ${s.name}, I found you on BazGo.\n${f.qty.value ? "Quantity: " + f.qty.value + "\n" : ""}When: ${T.en[st.when]}\n${f.message.value ? f.message.value + "\n" : ""}Name: ${c.name}, phone: ${c.phone}`;
-      const w = window.open(waLink(s.whatsapp, text), "_blank");
-      try { await pb.collection("enquiries").create({ shop: s.id, name: c.name, phone: c.phone, qty: Number(f.qty.value) || 0, when: T.en[st.when], message: f.message.value }); } catch (e) { console.warn(e); }
-      if (!w) location.href = waLink(s.whatsapp, text);
-      st.sent = true; draw();
+      document.getElementById("go").disabled = true;
+      try { await pb.collection("enquiries").create({ shop: s.id, name: c.name, phone: c.phone, qty: Number(f.qty.value) || 0, when: T.en[st.when], message: reqMessage(f.message.value) }); st.sent = true; draw(); }
+      catch (e) { document.getElementById("go").disabled = false; alertBox(errMsg(e)); }
     };
     draw();
   }
+
+  // contact preference + optional direct links (WhatsApp / call) shown under request forms
+  const prefField = () => { const p = LS.get("pref", "call"); return `<div style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">${t("contactPref")}</div>
+    <div class="seg"><button type="button" class="${p === "call" ? "on" : ""}" onclick="BZ.pref('call')">${t("byCall")}</button><button type="button" class="${p === "whatsapp" ? "on" : ""}" onclick="BZ.pref('whatsapp')">${t("byWa")}</button></div>`; };
+  BZ.pref = (p) => { LS.set("pref", p); document.querySelectorAll(".seg button").forEach((b) => { if (b.getAttribute("onclick") && b.getAttribute("onclick").includes("BZ.pref")) b.classList.toggle("on", b.getAttribute("onclick").includes("'" + p + "'")); }); };
+  const directLinks = (num, text) => `<p class="hint" style="margin:14px 0 8px;text-align:center">${t("orDirect")}</p>
+    <div class="btnrow"><a class="btn alt" href="tel:+${esc(waNum(num))}">${t("call")}</a><a class="btn alt" href="${esc(waLink(num, text))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+  const reqMessage = (msg) => { const p = LS.get("pref", "call"); return (msg ? msg + "\n" : "") + "[Contact by " + (p === "whatsapp" ? "WhatsApp" : "phone call") + "]"; };
 
   // customer name/phone fields, remembered on this phone
   const custFields = () => { const c = LS.get("cust", {}); return `
@@ -273,7 +372,7 @@
       const st = { mode: s.delivery ? "delivery" : "pickup", pay: "whatsapp", done: null };
       const draw = () => {
         if (st.done) {
-          const upi = st.pay === "upi" && s.upi_id ? `upi://pay?pa=${encodeURIComponent(s.upi_id)}&pn=${encodeURIComponent(s.name)}&am=${st.done.total}&cu=INR&tn=${encodeURIComponent("BazGo order")}` : "";
+          const upi = st.pay === "upi" && s.upi_id ? `upi://pay?pa=${encodeURIComponent(s.upi_id)}&pn=${encodeURIComponent(s.name)}&am=${st.done.total}&cu=INR&tn=${encodeURIComponent("GoBaz order")}` : "";
           return page(top(t("orderSent"), esc(s.name)) + `<main><div class="note ok" style="font-size:15px"><b>${t("orderSent")}</b><br>${t("orderSentP")}</div>
             <div class="card">${st.done.lines.map((l) => `<div class="item"><div class="n">${esc(l.name)} × ${l.qty}</div><b>${money(l.price * l.qty)}</b></div>`).join("")}
             <div class="item"><div class="n"><b>${t("total")}</b></div><b>${money(st.done.total)}</b></div></div>
@@ -305,7 +404,7 @@
         const w = window.open("about:blank", "_blank");
         try {
           const o = await pb.collection("orders").create({ shop: s.id, name: c.name, phone: c.phone, lines: lines.map((l) => ({ item: l.it.id, qty: l.qty })), mode: st.mode, pay: st.pay, address, note: f.note.value });
-          const text = `New order from BazGo (#${o.id.slice(-6)})\n` + o.lines.map((l) => `• ${l.name} × ${l.qty} = ₹${l.price * l.qty}`).join("\n") +
+          const text = `New order from GoBaz (#${o.id.slice(-6)})\n` + o.lines.map((l) => `• ${l.name} × ${l.qty} = ₹${l.price * l.qty}`).join("\n") +
             `\nTotal: ₹${o.total}\n${st.mode === "delivery" ? "Deliver to: " + address : "I will pick up"}\nPayment: ${st.pay === "upi" ? "UPI to your ID" : "cash/UPI on delivery"}\nName: ${c.name}, phone: ${c.phone}${f.note.value ? "\nNote: " + f.note.value : ""}`;
           if (w) w.location.href = waLink(s.whatsapp, text); else location.href = waLink(s.whatsapp, text);
           setCart(s.id, {}); st.done = o; draw();
@@ -329,23 +428,23 @@
       const p = await pb.collection("properties").getOne(id);
       let sent = false;
       const draw = () => page(top(esc(p.title), esc(p.area)) + `<main>
-        ${p.photos && p.photos.length ? `<div class="hscroll">${p.photos.map((f) => `<img class="photo" style="width:85%" src="${esc(fileUrl(p, f, "600x400"))}" alt="">`).join("")}</div>` : `<div class="photo">⌂</div>`}
+        ${p.photos && p.photos.length ? `<div class="hscroll">${p.photos.map((f) => `<img class="photo" style="width:85%" src="${esc(fileUrl(p, f, "600x400"))}" alt="">`).join("")}</div>` : `<div class="photo">${icon("house")}</div>`}
         <div style="margin-top:12px"><span class="bd o">${t(p.deal)}</span>${p.verified ? ` <span class="bd grey">✓ ${t("verified")}</span>` : ""}</div>
-        <div style="font-size:22px;font-weight:800;color:var(--teal);margin-top:6px">${propPrice(p)}</div>
+        <div style="font-size:22px;font-weight:800;color:var(--orange-dark);margin-top:6px">${propPrice(p)}</div>
         <div class="kv">${p.bedrooms ? `<div>${t("bhk")}<b>${p.bedrooms}</b></div>` : ""}${p.size_sqft ? `<div>${t("sqft")}<b>${p.size_sqft.toLocaleString("en-IN")}</b></div>` : ""}</div>
         ${p.about ? `<p>${esc(p.about)}</p>` : ""}
         ${sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div>` : `
         <form class="card" onsubmit="BZ.interest(event)"><b>${t("interested")}</b><div style="height:10px"></div>${custFields()}
+          ${prefField()}
           <label class="f">${t("message")}<textarea name="message" rows="2"></textarea></label>
-          <div class="btnrow"><a class="btn alt" href="tel:+${esc(waNum(p.whatsapp))}">${t("call")}</a><button class="btn">${t("ask")}</button></div></form>`}
+          <button class="btn" id="go">${t("sendReq")}</button></form>
+        ${directLinks(p.whatsapp, "Hello, I saw your " + p.title + " in " + p.area + " on GoBaz. Is it available?")}`}
       </main>` + nav("home"));
       BZ.interest = async (ev) => {
         ev.preventDefault(); const f = ev.target; const c = custValues(f); if (!c) return;
-        const text = `Hello, I saw your ${p.title} in ${p.area} on BazGo (${propPrice(p)}). Is it available?\n${f.message.value ? f.message.value + "\n" : ""}Name: ${c.name}, phone: ${c.phone}`;
-        const w = window.open(waLink(p.whatsapp, text), "_blank");
-        try { await pb.collection("enquiries").create({ property: p.id, name: c.name, phone: c.phone, message: f.message.value }); } catch (e) { console.warn(e); }
-        if (!w) location.href = waLink(p.whatsapp, text);
-        sent = true; draw();
+        document.getElementById("go").disabled = true;
+        try { await pb.collection("enquiries").create({ property: p.id, name: c.name, phone: c.phone, message: reqMessage(f.message.value) }); sent = true; draw(); }
+        catch (e) { document.getElementById("go").disabled = false; alertBox(errMsg(e)); }
       };
       draw();
     } catch (e) { fail(e); }
@@ -360,7 +459,7 @@
         <label class="f">${t("email")} *<input name="email" type="email" required autocomplete="email"></label>
         <label class="f">${t("password")} *<input name="password" type="password" minlength="8" required autocomplete="${mode === "signup" ? "new-password" : "current-password"}"></label>
         <button class="btn">${mode === "signup" ? t("signup") : t("login")}</button></form>
-      <p style="text-align:center"><a style="color:var(--teal);font-weight:600" href="#/${next}?auth=${mode === "signup" ? "login" : "signup"}">${mode === "signup" ? t("haveAcc") : t("noAcc")}</a></p>
+      <p style="text-align:center"><a style="color:var(--orange-dark);font-weight:600" href="#/${next}?auth=${mode === "signup" ? "login" : "signup"}">${mode === "signup" ? t("haveAcc") : t("noAcc")}</a></p>
     </main>` + nav(next));
   }
   BZ.auth = async (ev, mode, next) => {
@@ -376,9 +475,10 @@
     if (!pb.authStore.isValid) return authScreen("sell", q.auth || "signup");
     const k = q.k;
     if (!k) {
-      const kind = (key, ic, title, sub, soon) => `<a class="tile ${soon ? "soon" : ""}" ${soon ? "" : `href="#/sell?k=${key}"`}><span class="ic" style="background:var(--peach)">${ic}</span><b>${t(title)}</b><span>${t(sub)}</span></a>`;
-      return page(top(t("sell"), t("free")) + `<main><h2 style="margin-top:4px">${t("whatSell")}</h2><div class="tiles">
-        ${kind("shop", "🏪", "kShop", "kShopS")}${kind("home", "🏠", "kHome", "kHomeS")}${kind("property", "⌂", "kProp", "kPropS")}${kind("", "📣", "kAd", "kAdS", true)}</div></main>` + nav("sell"));
+      const kind = (key, ic, tone, title, sub, soon) => `<a class="cat ${soon ? "soon" : ""}" ${soon ? "" : `href="#/sell?k=${key}"`}><span class="ic ${tone}">${icon(ic)}</span><b>${t(title)}</b><small>${t(sub)}</small>${soon ? `<span class="tag">${t("soon")}</span>` : ""}</a>`;
+      return page(top(t("sell"), t("free")) + `<main><h2>${t("whatSell")}</h2><div class="cats" style="grid-template-columns:1fr 1fr">
+        ${kind("shop", "store", "t-gr", "kShop", "kShopS")}${kind("home", "pot", "t-or", "kHome", "kHomeS")}${kind("property", "house", "t-bl", "kProp", "kPropS")}${kind("", "megaphone", "t-vi", "kAd", "kAdS", true)}</div>
+        <div class="trust"><div>${icon("tag")}${t("freeAll")}</div><div>${icon("chat")}${t("payDirect")}</div><div>${icon("shield")}${t("checked")}</div></div></main>` + nav("sell"));
     }
     const u = pb.authStore.record || {};
     if (k === "property") {
@@ -436,28 +536,39 @@
       const [shops, props, orders, enq] = await Promise.all([
         pb.collection("shops").getFullList({ filter: mine }), pb.collection("properties").getFullList({ filter: mine }),
         list("orders", { filter: pb.filter("shop.owner={:u}", { u: u.id }), per: 30, expand: "shop" }),
-        list("enquiries", { filter: pb.filter("shop.owner={:u} || property.owner={:u}", { u: u.id }), per: 30, expand: "shop,property" }),
+        list("enquiries", { filter: pb.filter("shop.owner={:u} || property.owner={:u}", { u: u.id }), per: 50, expand: "shop,property", sort: "-created" }),
       ]);
+      const newEnq = enq.items.filter((e) => (e.status || "new") === "new").length;
       const stat = (s) => `<span class="bd ${s === "approved" ? "" : "o"}">${t(s || "pending")}</span>`;
       const ordBtns = (o) => ["accepted", "ready", "done", "cancelled"].map((s) => `<button class="chip ${o.status === s ? "on" : ""}" onclick="BZ.ostat('${o.id}','${s}')">${t(s === "accepted" ? "accept" : s === "cancelled" ? "cancel" : s)}</button>`).join("");
       page(top(t("me"), esc(u.name || u.email)) + `<main>
         ${q.new ? `<div class="note ok">${t("submitted")}</div>` : ""}
+        ${newEnq ? `<div class="note" style="font-weight:700">${newEnq} ${t(newEnq === 1 ? "newOne" : "newCount")}</div>` : ""}
+        ${enq.items.length ? `<h2>${t("enquiries")}</h2>` + enq.items.map((e) => { const tgt = e.expand && (e.expand.shop ? e.expand.shop.name : e.expand.property ? e.expand.property.title : ""); const st = e.status || "new";
+          return `<div class="card" style="${st === "new" ? "border-color:var(--orange)" : ""}"><div class="head"><div style="flex:1"><div class="t">${esc(e.name)}</div>
+          <div class="m">${esc(tgt || "")} · ${new Date(e.created.replace(" ", "T")).toLocaleString("en-IN")}</div>
+          ${e.qty ? `<div class="m">${t("howMany")} ${e.qty}</div>` : ""}${e.when ? `<div class="m">${t("when")} ${esc(e.when)}</div>` : ""}
+          ${e.message ? `<div style="margin-top:6px;white-space:pre-line">${esc(e.message)}</div>` : ""}</div>
+          <span class="bd ${st === "new" ? "o" : "grey"}">${t(st === "new" ? "newReq" : st)}</span></div>
+          <div class="chips" style="margin:10px 0 0;flex-wrap:wrap"><a class="chip" href="tel:+${esc(waNum(e.phone))}">${t("call")} ${esc(e.phone)}</a>
+          <a class="chip" href="${esc(waLink(e.phone, "Hello " + e.name + ", thanks for your request on GoBaz."))}" target="_blank" rel="noopener">WhatsApp</a>
+          ${st !== "replied" ? `<button class="chip" onclick="BZ.estat('${e.id}','replied')">${t("markReplied")}</button>` : ""}
+          ${st !== "closed" ? `<button class="chip" onclick="BZ.estat('${e.id}','closed')">${t("markClosed")}</button>` : ""}</div></div>`; }).join("") : ""}
         <h2>${t("myListings")}</h2>
         ${shops.map((s) => `<div class="card"><div class="head">${avatar(s)}<div style="flex:1"><div class="t">${esc(s.name)}</div><div class="m">${esc(catName(s.category))} · ${esc(s.area)}</div></div>${stat(s.status)}</div>
-          <div style="margin-top:10px"><a class="chip" href="#/items/${s.id}">${t("priceList")} ›</a> ${s.status === "approved" ? `<a class="chip" href="#/shop/${s.id}">BazGo ›</a>` : ""}</div></div>`).join("")}
-        ${props.map((p) => `<div class="card"><div class="head"><span class="av">⌂</span><div style="flex:1"><div class="t">${esc(p.title)}</div><div class="m">${t(p.deal)} · ${propPrice(p)}</div></div>${stat(p.status)}</div></div>`).join("")}
+          <div style="margin-top:10px"><a class="chip" href="#/items/${s.id}">${t("priceList")} ›</a> ${s.status === "approved" ? `<a class="chip" href="#/shop/${s.id}">GoBaz ›</a>` : ""}</div></div>`).join("")}
+        ${props.map((p) => `<div class="card"><div class="head"><span class="av">${icon("house")}</span><div style="flex:1"><div class="t">${esc(p.title)}</div><div class="m">${t(p.deal)} · ${propPrice(p)}</div></div>${stat(p.status)}</div></div>`).join("")}
         ${shops.length || props.length ? "" : `<div class="empty">${t("noListings")}<br><br><a class="btn" href="#/sell">${t("startSelling")}</a></div>`}
         ${orders.items.length ? `<h2>${t("orders")}</h2>` + orders.items.map((o) => `<div class="card"><div class="head"><div style="flex:1"><div class="t">${esc(o.name)} · ${esc(o.phone)}</div>
           <div class="m">${esc(o.expand && o.expand.shop ? o.expand.shop.name : "")} · ${new Date(o.created.replace(" ", "T")).toLocaleString("en-IN")}</div>
           <div class="m">${(o.lines || []).map((l) => esc(l.name) + " × " + l.qty).join(", ")}</div><div class="m">${o.mode === "delivery" ? "→ " + esc(o.address) : t("pickup")}</div></div>
-          <div class="price">${money(o.total)}</div></div><div class="chips" style="margin:10px 0 0">${ordBtns(o)}<a class="chip" href="${esc(waLink(o.phone, "Hello " + o.name + ", about your BazGo order:"))}" target="_blank">WhatsApp</a></div></div>`).join("") : ""}
-        ${enq.items.length ? `<h2>${t("enquiries")}</h2>` + enq.items.map((e) => `<div class="card"><div class="t">${esc(e.name)} · ${esc(e.phone)}</div>
-          <div class="m">${esc((e.expand && (e.expand.shop || e.expand.property) || {}).name || (e.expand && e.expand.property || {}).title || "")}${e.qty ? " · " + e.qty : ""}${e.when ? " · " + esc(e.when) : ""}</div>
-          ${e.message ? `<div class="m">${esc(e.message)}</div>` : ""}<a class="chip" style="display:inline-block;margin-top:8px" href="${esc(waLink(e.phone, "Hello " + e.name + ", thanks for your enquiry on BazGo."))}" target="_blank">WhatsApp</a></div>`).join("") : ""}
+          <div class="price">${money(o.total)}</div></div><div class="chips" style="margin:10px 0 0">${ordBtns(o)}<a class="chip" href="${esc(waLink(o.phone, "Hello " + o.name + ", about your GoBaz order:"))}" target="_blank">WhatsApp</a></div></div>`).join("") : ""}
+
         <div style="height:16px"></div><button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
       </main>` + nav("me"));
     } catch (e) { fail(e); }
   }
+  BZ.estat = async (id, s) => { try { await pb.collection("enquiries").update(id, { status: s }); me({}); } catch (e) { alertBox(errMsg(e)); } };
   BZ.ostat = async (id, s) => { try { await pb.collection("orders").update(id, { status: s }); me({}); } catch (e) { alertBox(errMsg(e)); } };
   BZ.logout = () => { pb.authStore.clear(); location.hash = "#/"; };
 
@@ -494,6 +605,8 @@
     document.documentElement.lang = lang;
     if (!a) return home();
     if (a === "grocery") return grocery(q);
+    if (a === "search") return search(q);
+    if (a === "area") return areaPick();
     if (a === "homemade") return homemade(q);
     if (a === "shop" && b) return shop(b);
     if (a === "checkout" && b) return checkout(b);
