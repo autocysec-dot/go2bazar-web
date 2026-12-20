@@ -150,7 +150,7 @@
   // On the public website before the backend is live, show "launching soon" instead of an error.
   const fail = (e) => { console.error(e);
     const offlineApi = e && e.status === 0 && window.GOBAZ_API !== location.origin && navigator.onLine;
-    page(top("GoBaz") + `<main>${offlineApi ? `<div class="card" style="text-align:center;padding:28px 18px"><img src="icons/icon-192.png" width="72" height="72" alt="" style="border-radius:18px"><h2 style="justify-content:center">${t("soonT")}</h2><p class="m">${t("soonP")}</p><a class="btn" href="../" style="margin-top:14px">go2bazar.in</a></div>` : `<div class="note err">${t("loadErr")}</div>`}</main>` + nav()); };
+    page(top("GoBaz") + `<main>${offlineApi ? `<div class="card" style="text-align:center;padding:28px 18px"><img src="icons/icon-192.png" width="72" height="72" alt="" style="border-radius:18px"><h2 style="justify-content:center">${t("soonT")}</h2><p class="m">${t("soonP")}</p><a class="btn" href="../" style="margin-top:14px">go2bazar.in</a><p class="m" style="font-size:11px;opacity:.55;margin:12px 0 0">${esc(location.origin)} → ${esc(window.GOBAZ_API)} · ${esc((e && e.message) || "")}</p></div>` : `<div class="note err">${t("loadErr")}</div>`}</main>` + nav()); };
   const errMsg = (e) => {
     const d = e && e.response && e.response.data;
     if (d && Object.keys(d).length) return Object.entries(d).map(([k, v]) => k + ": " + (v.message || v)).join(", ");
