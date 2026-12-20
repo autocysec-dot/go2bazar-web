@@ -12,14 +12,14 @@
   const T = {
     en: {
       tagline: "Your town's bazaar, on the go", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area", allAreas: "All areas", chooseCity: "Choose your city", moreCities: "More cities are coming soon. Want GoBaz in your town? Tell us at hello@go2bazar.in", nearArea: "Showing", liveCity: "Live",
-      shopBy: "Shop by category", popular: "Popular searches", shops: "Shops and sellers", noResults: "Nothing found. Try another word.",
-      o1T: "Sell on GoBaz", o1S: "Reach buyers across Vijayapura from your shop or your home.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
-      o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Local sellers", payDirect: "Pay sellers directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
+      shopBy: "Shop by category", popular: "Popular searches", shops: "Shops and services", noResults: "Nothing found. Try another word.",
+      o1T: "Sell on GoBaz", o1S: "Offer your shop, service or home to customers across Vijayapura.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
+      o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Local people", payDirect: "Deal directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
       estate: "Real estate", estateS: "Rent, buy, plots", homemade: "Made at home", homemadeS: "Home cooks and helpers",
       beauty: "Beauty & salon", food: "Food delivery", classes: "Classes & sports", soon: "Soon",
       shopsNear: "Local shops", homeNear: "Made at home", homeNearS: "Home cooks and helpers, at their home or yours",
       newListings: "New homes and plots", seeAll: "See all", sellT: "Own a shop, property or home business? List it on GoBaz",
-      sellP: "Reach buyers in your area. Orders and requests come straight to you.", startSelling: "Start selling",
+      sellP: "Reach customers in your area. Orders and requests come straight to you.", startSelling: "Start selling",
       home: "Home", sell: "Sell", me: "My GoBaz", all: "All", delivery: "Home delivery", pickup: "Pickup", upi: "Pays by UPI",
       worksHome: "Works from home", comesHome: "Comes to your home", verified: "Phone verified", from: "from",
       visit: "Comes to your home", homeFood: "Home food", pickles: "Pickles", catering: "Function catering", tailoring: "Tailoring & mehendi",
@@ -31,14 +31,14 @@
       payNow: "Open UPI app to pay the shop", backHome: "Back to home", about: "About", priceList: "Price list",
       ask: "Ask on WhatsApp", askQuote: "Ask for a quote", howMany: "How many / how much?", when: "When?", message: "Message (optional)",
       today: "Today", tomorrow: "Tomorrow", thisWeek: "This week", later: "Later", sent: "Request sent!",
-      sentP: "The seller sees your request in their GoBaz account and will call or message you.", sendReq: "Send request", orDirect: "Or contact them directly", contactPref: "How should they contact you?", byCall: "Phone call", byWa: "WhatsApp", question: "Have a question?", questionS: "Send a message to the shop. They see it in GoBaz.", sendMsg: "Send message", newReq: "New", replied: "Replied", closed: "Closed", markReplied: "Mark replied", markClosed: "Close", newCount: "new requests", newOne: "new request", call: "Call", interested: "I'm interested",
+      sentP: "They see your request in their GoBaz account and will call or message you.", sendReq: "Send request", orDirect: "Or contact them directly", contactPref: "How should they contact you?", byCall: "Phone call", byWa: "WhatsApp", question: "Have a question?", questionS: "Send a message to the shop. They see it in GoBaz.", sendMsg: "Send message", newReq: "New", replied: "Replied", closed: "Closed", markReplied: "Mark replied", markClosed: "Close", newCount: "new requests", newOne: "new request", call: "Call", interested: "I'm interested",
       fssai: "Home food sellers show their FSSAI basic registration once approved.",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
       whatSell: "What do you want to list?", kShop: "Shop", kShopS: "Kirana, bakery, store", kHome: "Home business", kHomeS: "No shop needed",
       kProp: "Property", kPropS: "Rent, sell, plot", kAd: "Local ad", kAdS: "Soon",
       bizName: "Name of your shop or business", category: "What do you offer?", area: "Area in Vijayapura", wa: "WhatsApp number",
-      upiId: "UPI ID (optional, buyers pay you directly)", tag: "One line about you", aboutL: "About (optional)",
+      upiId: "UPI ID (optional, customers pay you directly)", tag: "One line about you", aboutL: "About (optional)",
       iDeliver: "I deliver nearby", theyPick: "Customers can pick up", iGo: "I go to the customer's home",
       submit: "Send for approval", pending: "Waiting for approval", approved: "Live", hidden: "Hidden",
       submitted: "Thanks! We check every new listing before it goes live, usually within a day.",
@@ -51,18 +51,18 @@
       iosT: "Add GoBaz to your Home Screen", ios1: "Tap the Share button", ios1s: "at the bottom of Safari (square with an arrow)", ios2: "Choose “Add to Home Screen”", ios2s: "scroll down the list if you don't see it", ios3: "Tap “Add”", ios3s: "GoBaz now opens like an app from your Home Screen",
       andT: "Install GoBaz", and1: "Tap the menu ⋮", and1s: "top right of your browser", and2: "Choose “Install app” or “Add to Home screen”", and3: "Tap “Install”",
       wvT: "Open in your browser first", wvP: "Apps can't be installed from inside WhatsApp, Instagram or Facebook. Open this page in Chrome (Android) or Safari (iPhone), then tap Install again.", copy: "Copy link", copied: "Link copied", installed: "GoBaz is installed. Find it on your home screen.", already: "You're already using the GoBaz app.",
-      soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "GoBaz connects buyers and local sellers", payNote: "You pay the shop directly. GoBaz takes no commission.", introT: "Welcome to GoBaz", introP: "GoBaz connects you with kirana shops, home cooks, helpers and property owners in Vijayapura. Find what you need nearby, send your order or request, and deal directly with the seller.", introOk: "Got it", empty: "Nothing here yet.", mode: "Delivery or pickup?",
+      soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "Local shops, services and homes in one app", payNote: "You pay the shop directly. GoBaz takes no commission.", introT: "Welcome to GoBaz", introP: "Vijayapura's shops, home cooks, helpers and homes in one app. Find what you need and deal directly.", introOk: "Got it", empty: "Nothing here yet.", mode: "Delivery or pickup?",
     },
     kn: {
       tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ", allAreas: "ಎಲ್ಲಾ ಪ್ರದೇಶಗಳು", chooseCity: "ನಿಮ್ಮ ನಗರ ಆಯ್ಕೆಮಾಡಿ", moreCities: "ಇನ್ನಷ್ಟು ನಗರಗಳು ಶೀಘ್ರದಲ್ಲೇ. ನಿಮ್ಮ ಊರಿನಲ್ಲಿ GoBaz ಬೇಕೇ? hello@go2bazar.in ಗೆ ತಿಳಿಸಿ", nearArea: "ತೋರಿಸುತ್ತಿದೆ", liveCity: "ಲೈವ್",
-      shopBy: "ವಿಭಾಗಗಳು", popular: "ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು", shops: "ಅಂಗಡಿಗಳು ಮತ್ತು ಮಾರಾಟಗಾರರು", noResults: "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
-      o1T: "GoBaz ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ", o1S: "ನಿಮ್ಮ ಅಂಗಡಿ ಅಥವಾ ಮನೆಯಿಂದಲೇ ವಿಜಯಪುರದ ಖರೀದಿದಾರರನ್ನು ತಲುಪಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
-      o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಸ್ಥಳೀಯ ಮಾರಾಟಗಾರರು", payDirect: "ಮಾರಾಟಗಾರರಿಗೆ ನೇರ ಪಾವತಿ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
+      shopBy: "ವಿಭಾಗಗಳು", popular: "ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು", shops: "ಅಂಗಡಿಗಳು ಮತ್ತು ಸೇವೆಗಳು", noResults: "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
+      o1T: "GoBaz ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ", o1S: "ನಿಮ್ಮ ಅಂಗಡಿ, ಸೇವೆ ಅಥವಾ ಮನೆಯನ್ನು ವಿಜಯಪುರದ ಗ್ರಾಹಕರಿಗೆ ನೀಡಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
+      o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಸ್ಥಳೀಯ ಜನರು", payDirect: "ನೇರ ವ್ಯವಹಾರ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
       estate: "ಮನೆ ಮತ್ತು ಜಾಗ", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
       beauty: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
       shopsNear: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು", homeNear: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
       newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ",
-      sellP: "ನಿಮ್ಮ ಪ್ರದೇಶದ ಖರೀದಿದಾರರನ್ನು ತಲುಪಿ. ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳು ನೇರವಾಗಿ ನಿಮಗೆ ಬರುತ್ತವೆ.", startSelling: "ಮಾರಾಟ ಆರಂಭಿಸಿ",
+      sellP: "ನಿಮ್ಮ ಪ್ರದೇಶದ ಗ್ರಾಹಕರನ್ನು ತಲುಪಿ. ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳು ನೇರವಾಗಿ ನಿಮಗೆ ಬರುತ್ತವೆ.", startSelling: "ಮಾರಾಟ ಆರಂಭಿಸಿ",
       home: "ಮುಖಪುಟ", sell: "ಮಾರಿ", me: "ನನ್ನ GoBaz", all: "ಎಲ್ಲಾ", delivery: "ಮನೆಗೆ ತಲುಪಿಸುವಿಕೆ", pickup: "ಅಂಗಡಿಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ", upi: "UPI ಪಾವತಿ",
       worksHome: "ಮನೆಯಿಂದ ಕೆಲಸ", comesHome: "ನಿಮ್ಮ ಮನೆಗೆ ಬರುತ್ತಾರೆ", verified: "ಫೋನ್ ಪರಿಶೀಲಿತ", from: "ಇಂದ",
       visit: "ನಿಮ್ಮ ಮನೆಗೆ ಬರುತ್ತಾರೆ", homeFood: "ಮನೆ ಅಡುಗೆ", pickles: "ಉಪ್ಪಿನಕಾಯಿ", catering: "ಸಮಾರಂಭದ ಅಡುಗೆ", tailoring: "ಟೈಲರಿಂಗ್ ಮತ್ತು ಮೆಹೆಂದಿ",
@@ -94,7 +94,7 @@
       iosT: "GoBaz ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", ios1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ios1s: "Safari ಕೆಳಭಾಗದಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ios2: "“Add to Home Screen” ಆಯ್ಕೆಮಾಡಿ", ios2s: "ಕಾಣದಿದ್ದರೆ ಪಟ್ಟಿಯನ್ನು ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ", ios3: "“Add” ಒತ್ತಿ", ios3s: "ಈಗ GoBaz ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ",
       andT: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", and1: "ಮೆನು ⋮ ಒತ್ತಿ", and1s: "ಬ್ರೌಸರ್‌ನ ಮೇಲಿನ ಬಲಭಾಗ", and2: "“Install app” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ", and3: "“Install” ಒತ್ತಿ",
       wvT: "ಮೊದಲು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", wvP: "ವಾಟ್ಸಾಪ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಅಥವಾ ಫೇಸ್‌ಬುಕ್ ಒಳಗಿನಿಂದ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome (ಆಂಡ್ರಾಯ್ಡ್) ಅಥವಾ Safari (ಐಫೋನ್) ನಲ್ಲಿ ತೆರೆದು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿ.", copy: "ಲಿಂಕ್ ನಕಲಿಸಿ", copied: "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ", installed: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನೋಡಿ.", already: "ನೀವು ಈಗಾಗಲೇ GoBaz ಆಪ್ ಬಳಸುತ್ತಿದ್ದೀರಿ.",
-      soonT: "GoBaz ಶೀಘ್ರದಲ್ಲೇ ವಿಜಯಪುರದಲ್ಲಿ", soonP: "ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳು ಈಗ ಸೇರುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ನೋಡಿ.", free: "GoBaz ಖರೀದಿದಾರರು ಮತ್ತು ಸ್ಥಳೀಯ ಮಾರಾಟಗಾರರನ್ನು ಜೋಡಿಸುತ್ತದೆ", payNote: "ನೀವು ಅಂಗಡಿಗೆ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತೀರಿ. GoBaz ಯಾವುದೇ ಕಮಿಷನ್ ಪಡೆಯುವುದಿಲ್ಲ.", introT: "GoBaz ಗೆ ಸ್ವಾಗತ", introP: "GoBaz ನಿಮ್ಮನ್ನು ವಿಜಯಪುರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು, ಸಹಾಯಕರು ಮತ್ತು ಆಸ್ತಿ ಮಾಲೀಕರೊಂದಿಗೆ ಜೋಡಿಸುತ್ತದೆ. ಹತ್ತಿರದಲ್ಲಿ ಬೇಕಾದ್ದನ್ನು ಹುಡುಕಿ, ಆರ್ಡರ್ ಅಥವಾ ವಿನಂತಿ ಕಳುಹಿಸಿ, ಮಾರಾಟಗಾರರೊಂದಿಗೆ ನೇರವಾಗಿ ವ್ಯವಹರಿಸಿ.", introOk: "ಸರಿ", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
+      soonT: "GoBaz ಶೀಘ್ರದಲ್ಲೇ ವಿಜಯಪುರದಲ್ಲಿ", soonP: "ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳು ಈಗ ಸೇರುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ನೋಡಿ.", free: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ", payNote: "ನೀವು ಅಂಗಡಿಗೆ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತೀರಿ. GoBaz ಯಾವುದೇ ಕಮಿಷನ್ ಪಡೆಯುವುದಿಲ್ಲ.", introT: "GoBaz ಗೆ ಸ್ವಾಗತ", introP: "ವಿಜಯಪುರದ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು, ಸಹಾಯಕರು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ. ಬೇಕಾದ್ದನ್ನು ಹುಡುಕಿ, ಅವರೊಂದಿಗೆ ನೇರವಾಗಿ ವ್ಯವಹರಿಸಿ.", introOk: "ಸರಿ", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
     },
   };
   const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
@@ -203,7 +203,7 @@
       const offer = (cls, art, title, sub, cta, href) => `<a class="offer ${cls}" href="${href}"><div><b>${title}</b><span>${sub}</span></div><span class="go">${cta} ›</span><svg class="i art" viewBox="0 0 24 24">${ICONS[art]}</svg></a>`;
       const mini = (s) => `<a class="mini" href="#/shop/${s.id}">${avatar(s)}<b>${esc(s.name)}</b><span>${esc(s.area)}</span>${s.price_from ? `<div class="p">${esc(s.price_from)}</div>` : ""}</a>`;
       page(homeTop() + `<main>
-        ${LS.get("introSeen", 0) ? "" : `<div class="intro"><b>${t("introT")}</b><p>${t("introP")}</p><button class="chip on" onclick="BZ.introOk(this)">${t("introOk")}</button></div>`}
+        <p class="lede">${t("introP")}</p>
         <div class="offers">
           ${offer("o1", "tag", t("o1T"), t("o1S"), t("startSelling"), "#/sell")}
           ${offer("o2", "pot", t("o2T"), t("o2S"), t("seeAll"), "#/homemade?f=visit")}
