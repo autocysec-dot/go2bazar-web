@@ -4,103 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoBaz · Your town's bazaar, on the go · Vijayapura</title>
+<meta name="description" content="GoBaz connects buyers with local shops, home cooks, helpers and property owners in Vijayapura. One app, in English and Kannada.">
 <link rel="canonical" href="https://go2bazar.in/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GoBaz · Your town's bazaar, on the go">
-<meta property="og:description" content="Order from local shops and home cooks, find homes and plots in Vijayapura. Free for buyers and sellers.">
+<meta property="og:description" content="Connecting buyers with local shops, home cooks and property owners in Vijayapura.">
 <meta property="og:url" content="https://go2bazar.in/">
 <meta property="og:image" content="https://go2bazar.in/app/icons/icon-512.png">
-<meta name="description" content="Kirana shops, home cooks and helpers, homes and plots in Vijayapura, on your phone. Free for buyers and sellers.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="app/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
 <style>
-  :root { --orange:#E8650A; --green:#0E8F4E; --teal:#0E6B5C; --sand:#F6F4EF; --ink:#1C1B19; --muted:#5F5B53; --line:#E6E1D6; --peach:#FCEBD9; --mint:#E3F1EC; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.55 Inter,"Noto Sans Kannada",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--sand); }
+  :root { --orange:#E8650A; --orange-soft:#FFF1E6; --green:#0E8F4E; --green-soft:#E6F4EC; --ink:#1C1B19; --muted:#6E695F; --line:#ECE8E0; --bg:#F7F6F3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 Inter,"Noto Sans Kannada",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   a { color:inherit; }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
   header { display:flex; align-items:center; gap:16px; padding:18px 0; }
-  .logo { font-weight:800; font-size:26px; letter-spacing:-.5px; text-decoration:none; }
+  .logo { display:flex; align-items:center; gap:9px; font-weight:800; font-size:24px; letter-spacing:-.5px; text-decoration:none; }
+  .logo img { border-radius:9px; }
   .b { color:var(--orange); } .g { color:var(--green); }
-  header nav { margin-left:auto; display:flex; gap:20px; font-weight:600; font-size:15px; }
-  header nav a { text-decoration:none; color:var(--muted); }
-  .cta { display:inline-block; background:var(--orange); color:#fff !important; padding:14px 22px; border-radius:14px; font-weight:700; text-decoration:none; }
-  .cta.alt { background:#fff; color:var(--ink) !important; border:1.5px solid var(--line); }
-  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:40px 0 60px; }
-  .hero h1 { font-size:clamp(34px,5vw,54px); line-height:1.08; margin:0 0 14px; letter-spacing:-1px; }
-  .hero .kn { font-size:20px; color:var(--orange); font-weight:600; margin:0 0 16px; }
-  .hero p { color:var(--muted); font-size:18px; margin:0 0 24px; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .free { display:inline-block; background:var(--mint); color:var(--green); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:16px; }
-  .phone { background:#fff; border:1px solid var(--line); border-radius:32px; padding:22px; color:var(--ink); box-shadow:0 20px 50px rgba(232,101,10,.18); }
-  .phone .pl { background:var(--sand); color:var(--ink); border-radius:16px; padding:12px 14px; margin-top:10px; display:flex; justify-content:space-between; font-size:14px; }
-  .phone .pl b { color:var(--orange); }
-  section { padding:50px 0; }
-  h2 { font-size:30px; margin:0 0 24px; letter-spacing:-.5px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  header nav { margin-left:auto; display:flex; gap:22px; font-weight:600; font-size:15px; }
+  header nav a { text-decoration:none; color:var(--muted); } header nav a:hover { color:var(--ink); }
+
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:36px 0 56px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; background:var(--green-soft); color:var(--green); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:18px; }
+  .hero h1 { font-size:clamp(34px,5vw,52px); line-height:1.08; margin:0 0 12px; letter-spacing:-1.2px; }
+  .hero h1 em { font-style:normal; color:var(--orange); }
+  .kn { font-size:19px; color:var(--green); font-weight:600; margin:0 0 18px; }
+  .lead { color:#4A463F; font-size:18px; margin:0 0 28px; max-width:560px; }
+  .cta { display:inline-flex; align-items:center; gap:10px; background:var(--orange); color:#fff; padding:16px 26px; border-radius:16px; font-weight:800; font-size:17px; text-decoration:none; box-shadow:0 10px 24px rgba(232,101,10,.28); }
+  .cta:hover { background:#C4530A; }
+  .sub { margin-top:14px; font-size:14px; color:var(--muted); }
+  .sub a { color:var(--ink); font-weight:600; }
+
+  .phone { background:#fff; border:1px solid var(--line); border-radius:32px; padding:22px; box-shadow:0 24px 60px rgba(28,27,25,.10); }
+  .phone .hd { display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; }
+  .phone .hd img { border-radius:10px; }
+  .phone .tg { color:var(--muted); font-size:13px; margin:6px 0 8px; }
+  .row { background:var(--bg); border-radius:16px; padding:12px 14px; margin-top:10px; display:flex; justify-content:space-between; gap:10px; font-size:14px; }
+  .row b { color:var(--orange); white-space:nowrap; }
+
+  section { padding:48px 0; }
+  h2 { font-size:30px; margin:0 0 10px; letter-spacing:-.6px; }
+  .intro { color:var(--muted); font-size:17px; margin:0 0 28px; max-width:680px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; }
-  .card .ic { font-size:28px; } .card h3 { margin:10px 0 6px; font-size:19px; } .card p { margin:0; color:var(--muted); font-size:15px; }
-  .tag { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--mint); color:var(--green); margin-top:12px; }
-  .tag.soon { background:var(--sand); color:var(--muted); }
-  .steps { counter-reset:s; } .steps .card::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--orange); color:#fff; font-weight:800; }
-  .sellers { background:var(--ink); color:#fff; border-radius:28px; padding:40px; display:grid; grid-template-columns:1.3fr 1fr; gap:30px; align-items:center; }
-  .sellers p, .sellers li { color:#d9d5cc; } .sellers ul { padding-left:20px; margin:0; } .sellers li { margin:6px 0; }
-  footer { padding:30px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:40px; }
-  @media (max-width:800px) { .hero, .sellers { grid-template-columns:1fr; } header nav { display:none; } .sellers { padding:26px; } }
+  .card .ic { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:22px; background:var(--orange-soft); }
+  .card h3 { margin:12px 0 6px; font-size:19px; } .card p { margin:0; color:var(--muted); font-size:15px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--green-soft); color:var(--green); margin-top:12px; }
+  .tag.soon { background:var(--bg); color:var(--muted); }
+  .steps .card { position:relative; padding-top:26px; }
+  .steps .n { width:34px; height:34px; border-radius:50%; background:var(--orange); color:#fff; font-weight:800; display:grid; place-items:center; }
+
+  .sellers { background:var(--ink); color:#fff; border-radius:28px; padding:40px; display:grid; grid-template-columns:1.4fr 1fr; gap:30px; align-items:center; }
+  .sellers h2 { color:#fff; } .sellers p, .sellers li { color:#d9d5cc; } .sellers ul { padding-left:20px; margin:12px 0 0; } .sellers li { margin:6px 0; }
+  .sellers .cta { box-shadow:none; }
+  footer { padding:30px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:30px; }
+  @media (max-width:820px) {
+    .hero, .sellers { grid-template-columns:1fr; } header nav { display:none; }
+    .hero { padding-top:12px; gap:32px; } .sellers { padding:26px; } .cta { width:100%; justify-content:center; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><a class="logo" href="./" style="display:flex;align-items:center;gap:8px"><img src="app/icons/icon-192.png" width="34" height="34" alt="" style="border-radius:9px"><span><span class="g">Go</span><span class="b">Baz</span></span></a>
-    <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#sell">Sell on GoBaz</a></nav>
-    <a class="cta" href="app/">Open GoBaz</a></header>
+  <header>
+    <a class="logo" href="./"><img src="app/icons/icon-192.png" width="36" height="36" alt=""><span><span class="g">Go</span><span class="b">Baz</span></span></a>
+    <nav><a href="#what">What is GoBaz</a><a href="#how">How it works</a><a href="#sell">For sellers</a></nav>
+  </header>
 
   <div class="hero">
     <div>
-      <span class="free">Free for buyers and sellers</span>
-      <h1>Your whole town's bazaar, on your phone.</h1>
+      <span class="eyebrow">📍 Vijayapura's local marketplace</span>
+      <h1>Connecting <em>buyers</em> and <em>local sellers</em> in your town.</h1>
       <p class="kn" lang="kn">ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ.</p>
-      <p>Order from your local kirana shop, book a home cook or a rotti maker for your function, and find homes and plots in Vijayapura. All in one place, in English and Kannada.</p>
-      <div class="btns"><a class="cta" href="app/?install=1">📲 Install the app</a><a class="cta alt" href="app/">Open in browser</a></div>
-      <p style="font-size:14px;margin-top:14px"><a href="app/#/sell" style="color:var(--orange);font-weight:700">List your shop for free ›</a> · No Play Store needed: works on Android and iPhone.</p>
+      <p class="lead">GoBaz brings your neighbourhood kirana shops, home cooks, helpers and property owners into one simple app. Find what you need nearby, send your order or request, and deal directly with the seller.</p>
+      <a class="cta" href="app/?install=1">📲 Get the GoBaz app</a>
+      <div class="sub">Android and iPhone · no Play Store needed · or <a href="app/">use it in your browser</a></div>
     </div>
     <div class="phone" aria-hidden="true">
-      <div style="display:flex;align-items:center;gap:10px"><img src="app/icons/icon-192.png" width="40" height="40" alt="" style="border-radius:10px"><span style="font-weight:800;font-size:22px"><span class="g">Go</span><span class="b">Baz</span></span></div>
-      <div style="color:var(--muted);font-size:13px;margin-top:8px">Your town's bazaar, on the go · Vijayapura</div>
-      <div class="pl"><span>🛒 Sri Basaveshwar Kirana</span><b>Delivery</b></div>
-      <div class="pl"><span>🍲 Jolada rotti, made at home</span><b>₹10</b></div>
-      <div class="pl"><span>👩‍🍳 Rotti made at your home</span><b>₹6</b></div>
-      <div class="pl"><span>⌂ 2 BHK house, Jalnagar</span><b>₹9,000/mo</b></div>
+      <div class="hd"><img src="app/icons/icon-192.png" width="40" height="40" alt=""><span><span class="g">Go</span><span class="b">Baz</span></span></div>
+      <div class="tg">Your town's bazaar, on the go</div>
+      <div class="row"><span>🛒 Sri Basaveshwar Kirana</span><b>Delivery</b></div>
+      <div class="row"><span>🍲 Jolada rotti, made at home</span><b>₹10</b></div>
+      <div class="row"><span>👩‍🍳 Cook comes to your home</span><b>₹6/rotti</b></div>
+      <div class="row"><span>⌂ 2 BHK house, Jalnagar</span><b>₹9,000/mo</b></div>
     </div>
   </div>
 
-  <section id="services"><h2>What you'll find on GoBaz</h2>
+  <section id="what">
+    <h2>What is GoBaz?</h2>
+    <p class="intro">An online bazaar for Vijayapura. People who need something meet people nearby who offer it: shops, home businesses and property owners. GoBaz connects them; the deal happens directly between them.</p>
     <div class="grid">
-      <div class="card"><div class="ic">🛒</div><h3>Grocery</h3><p>Order from kirana shops near you. Home delivery or pickup.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">⌂</div><h3>Real estate</h3><p>Houses for rent, homes to buy and plots, straight from owners.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">🍲</div><h3>Made at home</h3><p>Jolada rotti, pickles, lunch tiffin, function catering, tailoring and mehendi. Or book a cook who comes to your home to make rotti for a function. No shop needed.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">✂</div><h3>Beauty &amp; salon</h3><p>Book salon and beauty services near you.</p><span class="tag soon">Coming soon</span></div>
-      <div class="card"><div class="ic">🍽</div><h3>Food delivery</h3><p>Local restaurants, cakes and snacks.</p><span class="tag soon">Coming soon</span></div>
-      <div class="card"><div class="ic">📣</div><h3>Local ads</h3><p>Swimming, sports, classes and events in town.</p><span class="tag soon">Coming soon</span></div>
-    </div></section>
+      <div class="card"><div class="ic">🛒</div><h3>Grocery</h3><p>Order from kirana shops near you, for home delivery or pickup.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">🍲</div><h3>Made at home</h3><p>Jolada rotti, pickles, tiffin, function catering, tailoring, mehendi. Or a cook who comes to your home.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">⌂</div><h3>Homes and plots</h3><p>Houses to rent or buy and plots, straight from the owners.</p><span class="tag">Live</span></div>
+      <div class="card"><div class="ic">✂</div><h3>Beauty, food, local ads</h3><p>Salons, local restaurants and cakes, classes and sports in town.</p><span class="tag soon">Coming soon</span></div>
+    </div>
+  </section>
 
-  <section id="how"><h2>How ordering works</h2>
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="intro">Three steps, in English or Kannada.</p>
     <div class="grid steps">
-      <div class="card"><h3>Pick a shop or cook</h3><p>See prices, delivery options and what people near you offer.</p></div>
-      <div class="card"><h3>Send your order</h3><p>Your order goes straight to the seller on WhatsApp.</p></div>
-      <div class="card"><h3>Pay the seller directly</h3><p>Cash or UPI to the shop. GoBaz never takes a fee or a commission.</p></div>
-    </div></section>
+      <div class="card"><span class="n">1</span><h3>Find</h3><p>Browse shops, home cooks and homes near your area, with prices.</p></div>
+      <div class="card"><span class="n">2</span><h3>Connect</h3><p>Send your order or request. The seller gets it on WhatsApp or in GoBaz.</p></div>
+      <div class="card"><span class="n">3</span><h3>Deal directly</h3><p>The seller confirms with you, and you pay them directly by cash or UPI.</p></div>
+    </div>
+  </section>
 
   <section id="sell"><div class="sellers">
-    <div><h2 style="color:#fff">Shops, home businesses and property owners: reach all of Vijayapura</h2>
-      <p>Listing on GoBaz is free. Customers send orders and enquiries to your WhatsApp.</p>
-      <ul><li>Kirana shops and bakeries</li><li>Work from home? Sell rotti, pickles or tiffin, or offer to cook at people's homes</li><li>Houses, flats and plots for rent or sale</li></ul></div>
-    <div><a class="cta" style="background:var(--orange)" href="app/#/sell">Start selling for free</a></div>
+    <div><h2>Sell on GoBaz</h2>
+      <p>Reach buyers across Vijayapura. Orders and requests come straight to your WhatsApp and your GoBaz account.</p>
+      <ul><li>Kirana shops and bakeries</li><li>Home businesses: rotti, pickles, tiffin, catering, tailoring, mehendi</li><li>Cooks and helpers who work at customers' homes</li><li>Houses, flats and plots for rent or sale</li></ul></div>
+    <div><a class="cta" href="app/#/sell">Start selling</a></div>
   </div></section>
 
   <footer>
-    <div class="logo" style="font-size:20px"><span class="g">Go</span><span class="b">Baz</span></div>
+    <a class="logo" href="./" style="font-size:20px"><span><span class="g">Go</span><span class="b">Baz</span></span></a>
     <p>Your town's bazaar, on the go · ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ · Vijayapura, Karnataka · go2bazar.in</p>
     <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Contact: <a href="mailto:hello@go2bazar.in">hello@go2bazar.in</a></p>
   </footer>
