@@ -47,6 +47,10 @@
       inStock: "In stock", accept: "Accept", ready: "Ready", done: "Done", cancel: "Cancel",
       title: "Title (e.g. 2 BHK house)", deal: "Type", priceProp: "Price (₹)", size: "Size (sq ft)", beds: "Bedrooms",
       photos: "Photos (up to 6)", photo: "Photo (optional)", required: "Please fill the required fields.", loadErr: "Could not load. Check your internet and try again.",
+      inst: "Install app", instT: "Get the GoBaz app", instS: "One tap. No Play Store, no download, works like a normal app.", instNow: "Install now", later: "Not now",
+      iosT: "Add GoBaz to your Home Screen", ios1: "Tap the Share button", ios1s: "at the bottom of Safari (square with an arrow)", ios2: "Choose “Add to Home Screen”", ios2s: "scroll down the list if you don't see it", ios3: "Tap “Add”", ios3s: "GoBaz now opens like an app from your Home Screen",
+      andT: "Install GoBaz", and1: "Tap the menu ⋮", and1s: "top right of your browser", and2: "Choose “Install app” or “Add to Home screen”", and3: "Tap “Install”",
+      wvT: "Open in your browser first", wvP: "Apps can't be installed from inside WhatsApp, Instagram or Facebook. Open this page in Chrome (Android) or Safari (iPhone), then tap Install again.", copy: "Copy link", copied: "Link copied", installed: "GoBaz is installed. Find it on your home screen.", already: "You're already using the GoBaz app.",
       soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "GoBaz is free in this first version: no fees for buyers or sellers.", empty: "Nothing here yet.", mode: "Delivery or pickup?",
     },
     kn: {
@@ -86,6 +90,10 @@
       inStock: "ಲಭ್ಯವಿದೆ", accept: "ಒಪ್ಪಿಕೊಳ್ಳಿ", ready: "ಸಿದ್ಧ", done: "ಮುಗಿದಿದೆ", cancel: "ರದ್ದು",
       title: "ಶೀರ್ಷಿಕೆ (ಉದಾ. 2 BHK ಮನೆ)", deal: "ವಿಧ", priceProp: "ಬೆಲೆ (₹)", size: "ಅಳತೆ (ಚ.ಅಡಿ)", beds: "ಕೋಣೆಗಳು",
       photos: "ಫೋಟೋಗಳು (6 ವರೆಗೆ)", photo: "ಫೋಟೋ (ಐಚ್ಛಿಕ)", required: "ಅಗತ್ಯ ವಿವರಗಳನ್ನು ತುಂಬಿರಿ.", loadErr: "ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.",
+      inst: "ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", instT: "GoBaz ಆಪ್ ಪಡೆಯಿರಿ", instS: "ಒಂದೇ ಟ್ಯಾಪ್. ಪ್ಲೇ ಸ್ಟೋರ್ ಬೇಕಿಲ್ಲ, ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.", instNow: "ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", later: "ನಂತರ",
+      iosT: "GoBaz ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", ios1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ios1s: "Safari ಕೆಳಭಾಗದಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ios2: "“Add to Home Screen” ಆಯ್ಕೆಮಾಡಿ", ios2s: "ಕಾಣದಿದ್ದರೆ ಪಟ್ಟಿಯನ್ನು ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ", ios3: "“Add” ಒತ್ತಿ", ios3s: "ಈಗ GoBaz ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ",
+      andT: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", and1: "ಮೆನು ⋮ ಒತ್ತಿ", and1s: "ಬ್ರೌಸರ್‌ನ ಮೇಲಿನ ಬಲಭಾಗ", and2: "“Install app” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ", and3: "“Install” ಒತ್ತಿ",
+      wvT: "ಮೊದಲು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", wvP: "ವಾಟ್ಸಾಪ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಅಥವಾ ಫೇಸ್‌ಬುಕ್ ಒಳಗಿನಿಂದ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome (ಆಂಡ್ರಾಯ್ಡ್) ಅಥವಾ Safari (ಐಫೋನ್) ನಲ್ಲಿ ತೆರೆದು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿ.", copy: "ಲಿಂಕ್ ನಕಲಿಸಿ", copied: "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ", installed: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನೋಡಿ.", already: "ನೀವು ಈಗಾಗಲೇ GoBaz ಆಪ್ ಬಳಸುತ್ತಿದ್ದೀರಿ.",
       soonT: "GoBaz ಶೀಘ್ರದಲ್ಲೇ ವಿಜಯಪುರದಲ್ಲಿ", soonP: "ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳು ಈಗ ಸೇರುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ನೋಡಿ.", free: "ಈ ಮೊದಲ ಆವೃತ್ತಿಯಲ್ಲಿ GoBaz ಉಚಿತ: ಖರೀದಿದಾರರು ಮತ್ತು ಮಾರಾಟಗಾರರಿಗೆ ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲ.", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
     },
   };
@@ -194,6 +202,7 @@
           ${offer("o2", "pot", t("o2T"), t("o2S"), t("seeAll"), "#/homemade?f=visit")}
           ${offer("o3", "house", t("o3T"), t("o3S"), t("seeAll"), "#/property")}
         </div>
+        ${installCard()}
         <h2>${t("shopBy")}</h2>
         <div class="cats">
           ${cat("#/grocery", "cart", "t-gr", t("grocery"), "")}
@@ -460,6 +469,7 @@
         <label class="f">${t("password")} *<input name="password" type="password" minlength="8" required autocomplete="${mode === "signup" ? "new-password" : "current-password"}"></label>
         <button class="btn">${mode === "signup" ? t("signup") : t("login")}</button></form>
       <p style="text-align:center"><a style="color:var(--orange-dark);font-weight:600" href="#/${next}?auth=${mode === "signup" ? "login" : "signup"}">${mode === "signup" ? t("haveAcc") : t("noAcc")}</a></p>
+      ${canOfferInstall() ? `<button class="btn alt" onclick="BZ.install()">${t("inst")}</button>` : ""}
     </main>` + nav(next));
   }
   BZ.auth = async (ev, mode, next) => {
@@ -564,7 +574,7 @@
           <div class="m">${(o.lines || []).map((l) => esc(l.name) + " × " + l.qty).join(", ")}</div><div class="m">${o.mode === "delivery" ? "→ " + esc(o.address) : t("pickup")}</div></div>
           <div class="price">${money(o.total)}</div></div><div class="chips" style="margin:10px 0 0">${ordBtns(o)}<a class="chip" href="${esc(waLink(o.phone, "Hello " + o.name + ", about your GoBaz order:"))}" target="_blank">WhatsApp</a></div></div>`).join("") : ""}
 
-        <div style="height:16px"></div><button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
+        <div style="height:16px"></div>${canOfferInstall() ? `<button class="btn alt" style="margin-bottom:10px" onclick="BZ.install()">${t("inst")}</button>` : ""}<button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
       </main>` + nav("me"));
     } catch (e) { fail(e); }
   }
@@ -596,6 +606,48 @@
   BZ.stock = async (id, v) => { try { await pb.collection("items").update(id, { in_stock: v }); } catch (e) { alertBox(errMsg(e)); } };
   BZ.delItem = async (id, shop) => { if (!confirm("Delete?")) return; try { await pb.collection("items").delete(id); manageItems(shop); } catch (e) { alertBox(errMsg(e)); } };
 
+  // ---------- "Install app" (Android: real one-tap prompt; iPhone: 2-tap guide; in-app browsers: open in browser) ----------
+  let deferredPrompt = null;
+  const ua = navigator.userAgent || "";
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isInApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|; wv\)|GSA\//.test(ua);
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; document.querySelectorAll(".inst-card").forEach((n) => (n.hidden = false)); });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; LS.set("installed", 1); document.querySelectorAll(".inst-card").forEach((n) => n.remove()); toast(t("installed")); });
+  const canOfferInstall = () => !isStandalone() && !LS.get("installed", 0);
+  const installCard = () => canOfferInstall() && (Date.now() - LS.get("instHide", 0) > 3 * 864e5) ? `<div class="inst-card">
+      <img src="icons/icon-192.png" width="52" height="52" alt="">
+      <div style="flex:1;min-width:0"><b>${t("instT")}</b><span>${t("instS")}</span>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="width:auto;padding:9px 16px;font-size:14px" onclick="BZ.install()">${t("instNow")}</button>
+      <button class="chip" onclick="BZ.instHide(this)">${t("later")}</button></div></div></div>` : "";
+  BZ.instHide = (el) => { LS.set("instHide", Date.now()); const c = el.closest(".inst-card"); if (c) c.remove(); };
+  const sheet = (html) => {
+    const o = document.createElement("div"); o.className = "sheet-bg"; o.onclick = (e) => { if (e.target === o) o.remove(); };
+    o.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}<button class="btn alt" style="margin-top:14px" onclick="this.closest('.sheet-bg').remove()">OK</button></div>`;
+    document.body.appendChild(o);
+  };
+  const steps = (arr) => `<ol class="steps">${arr.map(([a, b, ic]) => `<li><span class="n">${ic || ""}</span><div><b>${a}</b>${b ? `<small>${b}</small>` : ""}</div></li>`).join("")}</ol>`;
+  const SHARE = `<svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>`;
+  const ADD = `<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>`;
+  const DOTS = `<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>`;
+  function toast(m) { const n = document.createElement("div"); n.className = "toast"; n.textContent = m; document.body.appendChild(n); setTimeout(() => n.remove(), 2600); }
+  BZ.install = async () => {
+    if (isStandalone()) return toast(t("already"));
+    if (deferredPrompt) {                       // Android Chrome / Edge / Samsung: real install dialog
+      deferredPrompt.prompt();
+      const res = await deferredPrompt.userChoice.catch(() => ({}));
+      deferredPrompt = null;
+      if (res && res.outcome === "accepted") LS.set("installed", 1);
+      return;
+    }
+    if (isInApp) return sheet(`<h2 style="margin-top:4px">${t("wvT")}</h2><p class="m">${t("wvP")}</p>
+      <button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname).then(()=>this.textContent='${t("copied")}')">${t("copy")}</button>`);
+    if (isIOS) return sheet(`<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0">${t("iosT")}</h2></div>
+      ${steps([[t("ios1"), t("ios1s"), SHARE], [t("ios2"), t("ios2s"), ADD], [t("ios3"), t("ios3s"), "✓"]])}<div class="pointer">↓</div>`);
+    sheet(`<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0">${t("andT")}</h2></div>
+      ${steps([[t("and1"), t("and1s"), DOTS], [t("and2"), "", ADD], [t("and3"), "", "✓"]])}`);
+  };
+
   // ---------- router ----------
   BZ.toggleLang = () => { lang = lang === "en" ? "kn" : "en"; LS.set("lang", lang); document.documentElement.lang = lang; route(); };
   function route() {
@@ -619,5 +671,9 @@
   }
   window.addEventListener("hashchange", route);
   route();
+  if (new URLSearchParams(location.search).get("install")) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    setTimeout(() => BZ.install(), deferredPrompt ? 0 : 1200);   // give Chrome a moment to offer the install prompt
+  }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

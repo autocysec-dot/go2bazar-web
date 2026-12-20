@@ -1,4 +1,5 @@
 {
+  "id": "/app/",
   "name": "GoBaz · Your town's bazaar",
   "short_name": "GoBaz",
   "start_url": "./",
@@ -8,8 +9,27 @@
   "theme_color": "#FFFFFF",
   "lang": "en",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Order from local shops and home cooks, find homes and plots in Vijayapura. Free for buyers and sellers.",
+  "categories": [
+    "shopping",
+    "food",
+    "lifestyle"
   ]
 }

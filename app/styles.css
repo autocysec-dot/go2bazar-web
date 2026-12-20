@@ -123,3 +123,19 @@ nav.bottom .sell { color: var(--ink2); }
 .loading { text-align: center; padding: 40px; color: var(--muted); }
 .areas { display: grid; gap: 8px; } .areas button { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
 .areas button.on { border-color: var(--orange); background: var(--orange-soft); }
+
+/* install card + bottom sheet */
+.inst-card { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 18px; padding: 14px; margin-top: 16px; box-shadow: var(--shadow); border: 1.5px solid var(--orange-soft); }
+.inst-card img { border-radius: 14px; flex: none; }
+.inst-card b { display: block; font-size: 15px; } .inst-card span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.sheet-bg { position: fixed; inset: 0; background: rgba(28,27,25,.45); z-index: 30; display: flex; align-items: flex-end; justify-content: center; animation: fade .15s ease; }
+.sheet { background: #fff; width: min(520px, 100%); border-radius: 22px 22px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom)); animation: up .2s ease; max-height: 90vh; overflow: auto; }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.steps li { display: flex; gap: 12px; align-items: center; background: var(--bg); border-radius: 14px; padding: 12px; }
+.steps .n { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: #0A84FF; font-weight: 800; flex: none; box-shadow: var(--shadow); }
+.steps b { display: block; font-size: 14.5px; } .steps small { display: block; color: var(--muted); font-size: 12.5px; }
+.pointer { text-align: center; font-size: 28px; color: var(--orange); animation: bob 1s ease-in-out infinite; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 40; max-width: 90%; text-align: center; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } } @keyframes fade { from { opacity: 0; } } @keyframes bob { 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-bg, .pointer { animation: none; } }
