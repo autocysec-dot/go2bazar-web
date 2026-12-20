@@ -11,13 +11,13 @@
   let lang = LS.get("lang", "en");
   const T = {
     en: {
-      tagline: "Your town's bazaar, on the go", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area",
+      tagline: "Your town's bazaar, on the go", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area", allAreas: "All areas", chooseCity: "Choose your city", moreCities: "More cities are coming soon. Want GoBaz in your town? Tell us at hello@go2bazar.in", nearArea: "Showing", liveCity: "Live",
       shopBy: "Shop by category", popular: "Popular searches", shops: "Shops and sellers", noResults: "Nothing found. Try another word.",
       o1T: "Sell on GoBaz", o1S: "Reach buyers across Vijayapura from your shop or your home.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
       o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Local sellers", payDirect: "Pay sellers directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
       estate: "Real estate", estateS: "Rent, buy, plots", homemade: "Made at home", homemadeS: "Home cooks and helpers",
       beauty: "Beauty & salon", food: "Food delivery", classes: "Classes & sports", soon: "Soon",
-      shopsNear: "Shops near you", homeNear: "Made at home, near you", homeNearS: "Home cooks and helpers, at their home or yours",
+      shopsNear: "Local shops", homeNear: "Made at home", homeNearS: "Home cooks and helpers, at their home or yours",
       newListings: "New homes and plots", seeAll: "See all", sellT: "Own a shop, property or home business? List it on GoBaz",
       sellP: "Reach buyers in your area. Orders and requests come straight to you.", startSelling: "Start selling",
       home: "Home", sell: "Sell", me: "My GoBaz", all: "All", delivery: "Home delivery", pickup: "Pickup", upi: "Pays by UPI",
@@ -54,13 +54,13 @@
       soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "GoBaz connects buyers and local sellers", payNote: "You pay the shop directly. GoBaz takes no commission.", introT: "Welcome to GoBaz", introP: "GoBaz connects you with kirana shops, home cooks, helpers and property owners in Vijayapura. Find what you need nearby, send your order or request, and deal directly with the seller.", introOk: "Got it", empty: "Nothing here yet.", mode: "Delivery or pickup?",
     },
     kn: {
-      tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+      tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ", allAreas: "ಎಲ್ಲಾ ಪ್ರದೇಶಗಳು", chooseCity: "ನಿಮ್ಮ ನಗರ ಆಯ್ಕೆಮಾಡಿ", moreCities: "ಇನ್ನಷ್ಟು ನಗರಗಳು ಶೀಘ್ರದಲ್ಲೇ. ನಿಮ್ಮ ಊರಿನಲ್ಲಿ GoBaz ಬೇಕೇ? hello@go2bazar.in ಗೆ ತಿಳಿಸಿ", nearArea: "ತೋರಿಸುತ್ತಿದೆ", liveCity: "ಲೈವ್",
       shopBy: "ವಿಭಾಗಗಳು", popular: "ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು", shops: "ಅಂಗಡಿಗಳು ಮತ್ತು ಮಾರಾಟಗಾರರು", noResults: "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
       o1T: "GoBaz ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ", o1S: "ನಿಮ್ಮ ಅಂಗಡಿ ಅಥವಾ ಮನೆಯಿಂದಲೇ ವಿಜಯಪುರದ ಖರೀದಿದಾರರನ್ನು ತಲುಪಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
       o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಸ್ಥಳೀಯ ಮಾರಾಟಗಾರರು", payDirect: "ಮಾರಾಟಗಾರರಿಗೆ ನೇರ ಪಾವತಿ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
       estate: "ಮನೆ ಮತ್ತು ಜಾಗ", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
       beauty: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
-      shopsNear: "ಹತ್ತಿರದ ಅಂಗಡಿಗಳು", homeNear: "ಹತ್ತಿರದ ಮನೆ ಉದ್ಯಮಗಳು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
+      shopsNear: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು", homeNear: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
       newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ",
       sellP: "ನಿಮ್ಮ ಪ್ರದೇಶದ ಖರೀದಿದಾರರನ್ನು ತಲುಪಿ. ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳು ನೇರವಾಗಿ ನಿಮಗೆ ಬರುತ್ತವೆ.", startSelling: "ಮಾರಾಟ ಆರಂಭಿಸಿ",
       home: "ಮುಖಪುಟ", sell: "ಮಾರಿ", me: "ನನ್ನ GoBaz", all: "ಎಲ್ಲಾ", delivery: "ಮನೆಗೆ ತಲುಪಿಸುವಿಕೆ", pickup: "ಅಂಗಡಿಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಿ", upi: "UPI ಪಾವತಿ",
@@ -124,6 +124,10 @@
   const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
   const LOGO = `<span class="logo"><span class="g">Go</span><span class="b">Baz</span></span>`;
   const myArea = () => LS.get("area", "");
+  // Cities: add more here when GoBaz launches there. Listings get city "Vijayapura" on the server for now.
+  const CITIES = [{ id: "Vijayapura", kn: "ವಿಜಯಪುರ" }];
+  const myCity = () => { const c = LS.get("city", "Vijayapura"); return CITIES.find((x) => x.id === c) || CITIES[0]; };
+  const cityName = () => (lang === "kn" ? myCity().kn : myCity().id);
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -139,7 +143,7 @@
   const searchBox = (q) => `<form class="search" role="search" onsubmit="event.preventDefault();location.hash='#/search?q='+encodeURIComponent(this.q.value.trim())">${icon("search")}
     <input name="q" type="search" value="${esc(q || "")}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("search"))}" enterkeyhint="search"></form>`;
   const homeTop = () => `<header class="top home"><div class="row"><div style="flex:1;min-width:0">${LOGO}
-    <button class="loc" onclick="location.hash='#/area'" style="margin-top:6px">${icon("pin")}<span class="l2">${esc(myArea() || t("allCity"))}${icon("down")}</span></button></div>${langBtn()}</div>
+    <button class="loc" onclick="location.hash='#/city'" style="margin-top:6px">${icon("pin")}<span class="l2">${esc(cityName())}${icon("down")}</span></button></div>${langBtn()}</div>
     ${searchBox()}</header>`;
   const nav = (on) => `<nav class="bottom">
     <a href="#/" class="${on === "home" ? "on" : ""}">${icon("home")}${t("home")}</a>
@@ -183,6 +187,8 @@
   const setCart = (shopId, c) => LS.set("cart:" + shopId, c);
 
   // ---------- screens ----------
+  const inArea = (arr) => { const a = myArea().toLowerCase(); return a ? arr.filter((x) => (x.area || "").toLowerCase() === a) : arr; };
+  const areaChip = (back) => `<a class="chip ${myArea() ? "on" : ""}" href="#/area?back=${encodeURIComponent(back)}">${icon("pin")}${esc(myArea() || t("allAreas"))} ▾</a>`;
   const byArea = (arr) => { const a = myArea().toLowerCase(); return a ? [...arr].sort((x, y) => (y.area.toLowerCase() === a) - (x.area.toLowerCase() === a)) : arr; };
   async function home() {
     page(homeTop() + `<main class="loading">…</main>` + nav("home"));
@@ -214,9 +220,9 @@
           ${cat("", "ball", "t-vi", t("classes"), "", true)}
         </div>
         <h2>${t("shopsNear")} <a href="#/grocery">${t("seeAll")}</a></h2>
-        <div class="hscroll">${byArea(shops.items).map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
+        <div class="hscroll">${shops.items.map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
         <h2>${t("homeNear")} <a href="#/homemade">${t("seeAll")}</a></h2><div class="hint">${t("homeNearS")}</div>
-        <div class="hscroll">${byArea(homes.items).map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
+        <div class="hscroll">${homes.items.map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
         <h2>${t("newListings")} <a href="#/property">${t("seeAll")}</a></h2>
         ${props.items.map(propCard).join("") || `<div class="empty">${t("empty")}</div>`}
         <div class="banner"><b>${t("sellT")}</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell">${t("startSelling")}</a></div>
@@ -225,18 +231,26 @@
     } catch (e) { fail(e); }
   }
 
-  async function areaPick() {
+  async function areaPick(q) {
+    const back = q.back || "#/grocery";
     try {
       const [a, b] = await Promise.all([pb.collection("shops").getFullList({ filter: "status='approved'", fields: "area" }), pb.collection("properties").getFullList({ filter: "status='approved'", fields: "area" })]);
       const areas = [...new Set([...a, ...b].map((x) => x.area.trim()).filter(Boolean))].sort();
       const cur = myArea();
-      page(top(t("chooseArea"), t("city")) + `<main><div class="areas">
-        <button class="${cur ? "" : "on"}" onclick="BZ.setArea('')">${icon("pin")}${t("allCity")}</button>
+      BZ.areaBack = back;
+      page(top(t("chooseArea"), esc(cityName())) + `<main><div class="areas">
+        <button class="${cur ? "" : "on"}" onclick="BZ.setArea('')">${icon("pin")}${t("allAreas")}</button>
         ${areas.map((x) => `<button class="${cur === x ? "on" : ""}" onclick="BZ.setArea(this.dataset.a)" data-a="${esc(x)}">${icon("pin")}${esc(x)}</button>`).join("")}</div></main>` + nav("home"));
     } catch (e) { fail(e); }
   }
   BZ.introOk = (el) => { LS.set("introSeen", 1); const c = el.closest(".intro"); if (c) c.remove(); };
-  BZ.setArea = (a) => { LS.set("area", a); location.hash = "#/"; };
+  BZ.setArea = (a) => { LS.set("area", a); location.hash = BZ.areaBack || "#/grocery"; };
+  function cityPick() {
+    page(top(t("chooseCity"), "") + `<main><div class="areas">
+      ${CITIES.map((c) => `<button class="${myCity().id === c.id ? "on" : ""}" onclick="BZ.setCity('${c.id}')">${icon("pin")}<span style="flex:1">${esc(lang === "kn" ? c.kn : c.id)}</span><span class="bd">${t("liveCity")}</span></button>`).join("")}
+      </div><div class="note" style="margin-top:16px">${t("moreCities")}</div></main>` + nav("home"));
+  }
+  BZ.setCity = (c) => { LS.set("city", c); LS.set("area", ""); location.hash = "#/"; };
 
   async function search(q) {
     const term = (q.q || "").trim();
@@ -263,9 +277,9 @@
     const f = q.f || "all";
     try {
       const r = await list("shops", { filter: "status='approved' && kind='shop'", sort: "name" });
-      const items = byArea(r.items).filter((s) => f === "all" || (f === "delivery" && s.delivery) || (f === "pickup" && s.pickup) || (f === "upi" && s.upi_id));
+      const items = inArea(r.items).filter((s) => f === "all" || (f === "delivery" && s.delivery) || (f === "pickup" && s.pickup) || (f === "upi" && s.upi_id));
       const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/grocery?f=${k}">${t(k)}</a>`;
-      page(top(t("grocery"), t("groceryS")) + `<main><div class="chips">${["all", "delivery", "pickup", "upi"].map(chip).join("")}</div>
+      page(top(t("grocery"), t("groceryS")) + `<main><div class="chips">${areaChip("#/grocery")}${["all", "delivery", "pickup", "upi"].map(chip).join("")}</div>
         ${items.map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}</main>` + nav("home"));
     } catch (e) { fail(e); }
   }
@@ -277,8 +291,8 @@
     try {
       const r = await list("shops", { filter: "status='approved' && kind!='shop'" });
       const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/homemade?f=${k}">${t(k)}</a>`;
-      page(top(t("homemade"), t("homeNearS")) + `<main><div class="chips">${Object.keys(match).map(chip).join("")}</div>
-        ${r.items.filter(match[f] || match.all).map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}
+      page(top(t("homemade"), t("homeNearS")) + `<main><div class="chips">${areaChip("#/homemade")}${Object.keys(match).map(chip).join("")}</div>
+        ${inArea(r.items).filter(match[f] || match.all).map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}
         <div class="banner"><b>${t("kHome")}?</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell?k=home">${t("startSelling")}</a></div></main>` + nav("home"));
     } catch (e) { fail(e); }
   }
@@ -429,8 +443,8 @@
     const d = q.d || "rent";
     try {
       const r = await list("properties", { filter: pb.filter("status='approved' && deal={:d}", { d }) });
-      page(top(t("estate"), t("estateS")) + `<main><div class="chips">${["rent", "buy", "plot"].map((k) => `<a class="chip ${d === k ? "on" : ""}" href="#/property?d=${k}">${t(k)}</a>`).join("")}</div>
-        ${r.items.map(propCard).join("") || `<div class="empty">${t("empty")}</div>`}</main>` + nav("home"));
+      page(top(t("estate"), t("estateS")) + `<main><div class="chips">${areaChip("#/property?d=" + d)}${["rent", "buy", "plot"].map((k) => `<a class="chip ${d === k ? "on" : ""}" href="#/property?d=${k}">${t(k)}</a>`).join("")}</div>
+        ${inArea(r.items).map(propCard).join("") || `<div class="empty">${t("empty")}</div>`}</main>` + nav("home"));
     } catch (e) { fail(e); }
   }
 
@@ -660,7 +674,8 @@
     if (!a) return home();
     if (a === "grocery") return grocery(q);
     if (a === "search") return search(q);
-    if (a === "area") return areaPick();
+    if (a === "area") return areaPick(q);
+    if (a === "city") return cityPick();
     if (a === "homemade") return homemade(q);
     if (a === "shop" && b) return shop(b);
     if (a === "checkout" && b) return checkout(b);
