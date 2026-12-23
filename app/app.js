@@ -41,6 +41,8 @@
       consentL: "I am 18 or older. I have read the GoBaz <a href=\"../privacy.html#consent\" target=\"_blank\">Privacy notice</a> and <a href=\"../terms.html\" target=\"_blank\">Terms</a>, and I agree that GoBaz may use my name, mobile number and listing details to create my account, show my listing and send me orders.",
       consentNeed: "Please tick the box to agree and confirm you are 18 or older.", custNotice: "Your name, number (and address, for delivery) go only to this seller so they can reply. <a href=\"../privacy.html\" target=\"_blank\">Privacy</a>",
       privacy: "Privacy notice", delAcc: "Delete my account", delQ: "Delete your GoBaz account?\n\nYour listings, price lists, and the orders and questions you received will be removed. This cannot be undone.", delQ2: "Are you sure? Type DELETE to confirm.", delDone: "Your account and data have been deleted.",
+      listT: "Send your shopping list", listT2: "Can't find something? Send your list", listS: "Type what you need, one item per line. The shop checks prices and stock, and replies on WhatsApp or by call.", listL: "Your list", listPh: "e.g.\nSona masoori rice 5 kg\nToor dal 1 kg\nSunflower oil 1 L\nSurf Excel 1 kg",
+      sendList: "Send list on WhatsApp", listSent: "List sent!", listSentP: "The shop has your list in GoBaz too. They will reply with the total.", deliverHome: "Deliver to my home", pickMyself: "I'll pick up", svc: "Which service?", svcAny: "Something else / not sure",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
       whatSell: "What do you want to list?", kShop: "Shop", kShopS: "Kirana, bakery, store", kHome: "Home business", kHomeS: "No shop needed",
@@ -102,6 +104,8 @@
       consentL: "ನನಗೆ 18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು. GoBaz <a href=\"../privacy.html#k-consent\" target=\"_blank\">ಗೌಪ್ಯತಾ ಸೂಚನೆ</a> ಮತ್ತು <a href=\"../terms.html\" target=\"_blank\">ನಿಯಮಗಳನ್ನು</a> ಓದಿದ್ದೇನೆ. ನನ್ನ ಖಾತೆ ತೆರೆಯಲು, ಪಟ್ಟಿ ತೋರಿಸಲು ಮತ್ತು ಆರ್ಡರ್ ಕಳುಹಿಸಲು GoBaz ನನ್ನ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಟ್ಟಿಯ ವಿವರಗಳನ್ನು ಬಳಸಲು ಒಪ್ಪುತ್ತೇನೆ.",
       consentNeed: "ದಯವಿಟ್ಟು ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ ಒಪ್ಪಿಗೆ ನೀಡಿ ಮತ್ತು 18 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರು ಎಂದು ಖಚಿತಪಡಿಸಿ.", custNotice: "ನಿಮ್ಮ ಹೆಸರು, ಸಂಖ್ಯೆ (ಮತ್ತು ಡೆಲಿವರಿಗೆ ವಿಳಾಸ) ಉತ್ತರಿಸಲು ಈ ಮಾರಾಟಗಾರರಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ. <a href=\"../privacy.html\" target=\"_blank\">ಗೌಪ್ಯತೆ</a>",
       privacy: "ಗೌಪ್ಯತಾ ಸೂಚನೆ", delAcc: "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ", delQ: "ನಿಮ್ಮ GoBaz ಖಾತೆ ಅಳಿಸಬೇಕೆ?\n\nನಿಮ್ಮ ಪಟ್ಟಿಗಳು, ಬೆಲೆ ಪಟ್ಟಿಗಳು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಆರ್ಡರ್, ಪ್ರಶ್ನೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", delQ2: "ಖಚಿತವೇ? ದೃಢಪಡಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ.", delDone: "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಮಾಹಿತಿ ಅಳಿಸಲಾಗಿದೆ.",
+      listT: "ನಿಮ್ಮ ಸಾಮಾನು ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listT2: "ಬೇಕಾದದ್ದು ಸಿಗಲಿಲ್ಲವೇ? ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listS: "ಬೇಕಾದದ್ದನ್ನು ಒಂದು ಸಾಲಿಗೆ ಒಂದರಂತೆ ಬರೆಯಿರಿ. ಅಂಗಡಿಯವರು ಬೆಲೆ ಮತ್ತು ಸ್ಟಾಕ್ ನೋಡಿ ವಾಟ್ಸಾಪ್ ಅಥವಾ ಕರೆಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಾರೆ.", listL: "ನಿಮ್ಮ ಪಟ್ಟಿ", listPh: "ಉದಾ.\nಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ 5 ಕೆಜಿ\nತೊಗರಿ ಬೇಳೆ 1 ಕೆಜಿ\nಸೂರ್ಯಕಾಂತಿ ಎಣ್ಣೆ 1 ಲೀ",
+      sendList: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listSent: "ಪಟ್ಟಿ ಕಳುಹಿಸಲಾಗಿದೆ!", listSentP: "ಅಂಗಡಿಯವರಿಗೆ GoBaz ನಲ್ಲೂ ನಿಮ್ಮ ಪಟ್ಟಿ ಸಿಗುತ್ತದೆ. ಒಟ್ಟು ಮೊತ್ತದೊಂದಿಗೆ ಉತ್ತರಿಸುತ್ತಾರೆ.", deliverHome: "ಮನೆಗೆ ತಲುಪಿಸಿ", pickMyself: "ನಾನೇ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ", svc: "ಯಾವ ಸೇವೆ?", svcAny: "ಬೇರೆ / ಗೊತ್ತಿಲ್ಲ",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
       haveAcc: "ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", noAcc: "ಹೊಸಬರೇ? ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ",
       whatSell: "ಏನನ್ನು ಸೇರಿಸಬೇಕು?", kShop: "ಅಂಗಡಿ", kShopS: "ಕಿರಾಣಿ, ಬೇಕರಿ", kHome: "ಮನೆ ಉದ್ಯಮ", kHomeS: "ಅಂಗಡಿ ಬೇಕಿಲ್ಲ",
@@ -157,7 +161,7 @@
   // Shops whose products have fixed prices get a cart; services get "request / book".
   const ORDERABLE = ["grocery", "general", "electrical", "restaurant", "cakes", "bakery", "pickles"];
   const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-  const hm = (x) => { const [h, m] = String(x || "").split(":").map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
+  const hm = (x) => { if (!/^\d{1,2}:\d{2}/.test(String(x || ""))) return null; const [h, m] = String(x).split(":").map(Number); return h * 60 + m; };
   const fmtTime = (x) => { const v = hm(x); if (v == null) return ""; let h = Math.floor(v / 60), m = v % 60; const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
   const openState = (s) => {
     if (s.by_appointment) return { cls: "grey", text: t("byAppt") };
@@ -402,10 +406,42 @@
     try {
       const s = await pb.collection("shops").getOne(id);
       const its = (await pb.collection("items").getFullList({ filter: pb.filter("shop={:id}", { id }), sort: "sort,name" }));
-      if (ORDERABLE.includes(s.category) && s.kind !== "visit" && its.length && s.price_type !== "request") return shopOrder(s, its);
+      if (ORDERABLE.includes(s.category) && s.kind !== "visit") return shopOrder(s, its);
       return shopQuote(s, its);
     } catch (e) { fail(e); }
   }
+
+  // "Send your shopping list": works for any shop, even without a price list in GoBaz.
+  const listForm = (s, hasItems) => {
+    if (BZ.listSent === s.id) return `<div class="note ok"><b>${t("listSent")}</b><br>${t("listSentP")}</div>`;
+    const m = BZ.listMode || (s.delivery ? "delivery" : "pickup");
+    return `<h2>${t(hasItems ? "listT2" : "listT")}</h2>
+      <form class="card" onsubmit="BZ.sendList(event,'${s.id}')"><p class="hint" style="margin:0 0 10px">${t("listS")}</p>
+        <label class="f">${t("listL")} *<textarea name="list" rows="${hasItems ? 3 : 6}" required maxlength="1200" placeholder="${esc(t("listPh"))}">${esc(BZ.listDraft || "")}</textarea></label>
+        ${s.delivery && s.pickup ? `<div class="seg" style="margin-bottom:12px"><button type="button" class="${m === "delivery" ? "on" : ""}" onclick="BZ.lmode('delivery')">${t("deliverHome")}</button><button type="button" class="${m === "pickup" ? "on" : ""}" onclick="BZ.lmode('pickup')">${t("pickMyself")}</button></div>` : ""}
+        ${m === "delivery" && s.delivery ? `<label class="f">${t("address")} *<textarea name="address" rows="2" required maxlength="300">${esc(LS.get("addr", ""))}</textarea></label>` : ""}
+        ${custFields()}
+        <button class="btn" id="golist">${icon("chat")}${t("sendList")}</button></form>`;
+  };
+  BZ.lmode = (m) => { const f = document.querySelector('form[onsubmit^="BZ.sendList"]'); if (f) { BZ.listDraft = f.list.value; LS.set("cust", { name: f.cname.value, phone: f.cphone.value }); if (f.address) LS.set("addr", f.address.value); }
+    BZ.listMode = m; const y = scrollY; route(); setTimeout(() => scrollTo(0, y), 50); };
+  BZ.sendList = async (ev, sid) => {
+    ev.preventDefault(); const f = ev.target; const c = custValues(f); if (!c) return;
+    const list = f.list.value.trim(); if (!list) return alertBox(t("required"));
+    const address = f.address ? f.address.value.trim() : ""; if (f.address && !address) return alertBox(t("required"));
+    if (address) LS.set("addr", address);
+    document.getElementById("golist").disabled = true;
+    const w = window.open("about:blank", "_blank");
+    try {
+      const s = await pb.collection("shops").getOne(sid);
+      const how = address ? "Deliver to: " + address : (s.pickup || !s.delivery ? "I will pick up" : "");
+      const msg = "Shopping list:\n" + list + (how ? "\n" + how : "");
+      await pb.collection("enquiries").create({ shop: sid, name: c.name, phone: c.phone, message: reqMessage(msg).slice(0, 1500) });
+      const text = `Hello ${s.name}, my shopping list from GoBaz:\n${list}${how ? "\n" + how : ""}\nName: ${c.name}, phone: ${c.phone}\nPlease tell me the total.`;
+      if (w) w.location.href = waLink(s.whatsapp, text); else location.href = waLink(s.whatsapp, text);
+      BZ.listSent = sid; BZ.listDraft = ""; const y = scrollY; route(); setTimeout(() => scrollTo(0, y), 50);
+    } catch (e) { if (w) w.close(); document.getElementById("golist").disabled = false; alertBox(errMsg(e)); }
+  };
 
   function shopOrder(s, its) {
     const draw = () => {
@@ -422,11 +458,7 @@
             <small>${money(it.price)}${it.unit ? " / " + esc(it.unit) : ""}${it.in_stock ? "" : " · out of stock"}</small></div>
             ${!it.in_stock || s.sample ? "" : cart[it.id] ? `<div class="step"><button onclick="BZ.qty('${s.id}','${it.id}',-1)" aria-label="Less">−</button><b>${cart[it.id]}</b><button onclick="BZ.qty('${s.id}','${it.id}',1)" aria-label="More">+</button></div>`
               : `<button class="add" onclick="BZ.qty('${s.id}','${it.id}',1)">${t("add")}</button>`}</div>`).join("")}</div>`).join("")}
-        ${its.length ? "" : `<div class="empty">${t("empty")}</div>`}
-        <h2>${t("question")}</h2>
-        ${BZ.qSent === s.id ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div>` : `<form class="card" onsubmit="BZ.ask(event,'${s.id}')"><p class="hint" style="margin:0 0 10px">${t("questionS")}</p>
-          ${custFields()}${prefField()}<label class="f">${t("message")} *<textarea name="message" rows="2" required maxlength="400"></textarea></label>
-          <button class="btn alt" id="go">${t("sendMsg")}</button></form>`}
+        ${s.sample ? "" : listForm(s, its.length)}
         <div style="height:70px"></div></main>
         ${n ? `<a class="btn cartbar" href="#/checkout/${s.id}"><span>${n} ${t(n === 1 ? "item" : "items")} · ${money(total)}</span><span>${t("viewCart")} ›</span></a>` : ""}` + nav("home"));
     };
@@ -449,6 +481,7 @@
         ${s.sample ? "" : st.sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div><a class="btn alt" href="#/">${t("backHome")}</a>` : `
         <h2>${t(["salon", "beauty", "mehendi"].includes(s.category) ? "bookT" : ["repairs", "cook", "other"].includes(s.category) ? "callbackT" : "askQuote")}</h2>
         <form class="card" onsubmit="BZ.sendQuote(event)">
+          ${its.length ? `<label class="f">${t("svc")}<select name="svc"><option value="">${t("svcAny")}</option>${its.map((it) => `<option value="${esc(it.id)}" ${st.svc === it.id ? "selected" : ""}>${esc(lang === "kn" && it.name_kn ? it.name_kn : it.name)} · ${money(it.price)}${it.unit ? " / " + esc(it.unit) : ""}</option>`).join("")}</select></label>` : ""}
           <label class="f">${t("howMany")}<input name="qty" inputmode="numeric" value="${esc(st.qty)}" placeholder="e.g. 200"></label>
           <div class="f" style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">${t("when")}</div>
           <div class="seg">${["today", "tomorrow", "thisWeek", "later"].map((w) => `<button type="button" class="${st.when === w ? "on" : ""}" onclick="BZ.when('${w}')">${t(w)}</button>`).join("")}</div>
@@ -460,12 +493,12 @@
         ${["home_food", "pickles", "catering"].includes(s.category) ? `<div class="note">${t("fssai")}${s.fssai ? " FSSAI: " + esc(s.fssai) : ""}</div>` : ""}
       </main>` + nav("home"));
     };
-    BZ.when = (w) => { const f = document.querySelector("form"); st.qty = f ? f.qty.value : st.qty; st.when = w; draw(); };
+    BZ.when = (w) => { const f = document.querySelector("form"); st.qty = f ? f.qty.value : st.qty; if (f && f.svc) st.svc = f.svc.value; st.when = w; draw(); };
     BZ.sendQuote = async (ev) => {
       ev.preventDefault(); const f = ev.target;
       const c = custValues(f); if (!c) return;
       document.getElementById("go").disabled = true;
-      try { await pb.collection("enquiries").create({ shop: s.id, name: c.name, phone: c.phone, qty: Number(f.qty.value) || 0, when: T.en[st.when], message: reqMessage(f.message.value) }); st.sent = true; draw(); }
+      try { await pb.collection("enquiries").create({ shop: s.id, name: c.name, phone: c.phone, qty: Number(f.qty.value) || 0, when: T.en[st.when], message: reqMessage((f.svc && f.svc.value ? "Service: " + (() => { const it = its.find((x) => x.id === f.svc.value); return it.name + " (" + money(it.price) + (it.unit ? " / " + it.unit : "") + ")"; })() + "\n" : "") + f.message.value) }); st.sent = true; draw(); }
       catch (e) { document.getElementById("go").disabled = false; alertBox(errMsg(e)); }
     };
     draw();

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GoBaz poster</title>
+<link rel="icon" href="../app/icons/icon-192.png">
+<script src="../app/config.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #E9E5DC; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Kannada", sans-serif; color: #1C1B19; }
+  .bar { position: sticky; top: 0; z-index: 3; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 12px; background: #1C1B19; color: #fff; font-size: 14px; }
+  .bar button, .bar a { border: 0; border-radius: 12px; padding: 11px 18px; font: 700 15px inherit; cursor: pointer; text-decoration: none; }
+  .bar .pr { background: #E8650A; color: #fff; } .bar .bk { background: rgba(255,255,255,.12); color: #fff; }
+  .bar .hint { width: 100%; text-align: center; color: #BDB8AD; font-size: 12.5px; }
+  .wrap { padding: 18px 0 40px; display: flex; justify-content: center; overflow: hidden; }
+  /* The A4 sheet: 210 x 297 mm. Scaled to fit narrow phone screens; printed at full size. */
+  .sheet { flex: none; width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.18); transform-origin: top center; }
+  .top { height: 18mm; background: #0E8F4E; }
+  .top i { display: block; height: 4mm; background: #E8650A; }
+  .in { padding: 10mm 16mm 0; text-align: center; }
+  .logo { font-weight: 800; font-size: 26pt; letter-spacing: -.02em; line-height: 1; }
+  .logo .g { color: #0E8F4E; } .logo .b { color: #E8650A; }
+  .tag { font-size: 11.5pt; color: #5E5A52; margin-top: 2mm; }
+  .head { margin: 8mm 0 0; font-size: 15pt; font-weight: 700; color: #5E5A52; }
+  .name { font-size: 34pt; font-weight: 800; line-height: 1.08; margin: 2mm 0 1.5mm; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .name.l { font-size: 27pt; } .name.xl { font-size: 22pt; }
+  .meta { font-size: 12.5pt; color: #5E5A52; }
+  .qrbox { margin: 7mm auto 0; width: 112mm; padding: 5mm; border: 1.2mm solid #E8650A; border-radius: 8mm; }
+  .qr { width: 100%; aspect-ratio: 1; display: block; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .scan { font-size: 21pt; font-weight: 800; margin-top: 6mm; line-height: 1.15; }
+  .scan small { display: block; font-size: 14pt; font-weight: 700; color: #0E8F4E; margin-top: 1.5mm; }
+  .steps { display: flex; justify-content: center; gap: 6mm; margin-top: 7mm; font-size: 10.5pt; color: #3D3A34; }
+  .steps div { width: 52mm; } .steps b { display: inline-flex; width: 7mm; height: 7mm; border-radius: 50%; background: #FCEBD9; color: #B54D05; align-items: center; justify-content: center; font-size: 10pt; margin-bottom: 1.5mm; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; background: #1C1B19; color: #fff; text-align: center; padding: 5mm 10mm 6mm; font-size: 11pt; }
+  .foot b { color: #FFB27A; } .foot .u { font-size: 15pt; font-weight: 800; letter-spacing: .01em; }
+  .err { max-width: 520px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 14px; text-align: center; }
+  @media print {
+    html, body { background: #fff; }
+    .bar { display: none; }
+    .wrap { padding: 0; display: block; }
+    .sheet { box-shadow: none; transform: none !important; margin: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="bk" href="./">‹ Admin</a>
+  <button class="pr" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <div class="hint">In the print window choose <b>A4</b>, <b>Portrait</b>, scale <b>100%</b>, and turn on <b>Background graphics</b>. On iPhone: Share → Print, or pinch out on the preview to save a PDF.</div>
+</div>
+<div class="wrap"><div id="sheet"></div></div>
+<script>
+(function () {
+  var ORDERABLE = ["grocery", "general", "electrical", "restaurant", "cakes", "bakery", "pickles"];
+  var CAT = { grocery: ["Grocery / kirana", "ದಿನಸಿ / ಕಿರಾಣಿ"], general: ["General store", "ಜನರಲ್ ಸ್ಟೋರ್"], electrical: ["Electricals", "ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್"],
+    restaurant: ["Restaurant & pizza", "ಹೋಟೆಲ್ ಮತ್ತು ಪಿಜ್ಜಾ"], cakes: ["Cakes & bakery", "ಕೇಕ್ ಮತ್ತು ಬೇಕರಿ"], bakery: ["Bakery", "ಬೇಕರಿ"], home_food: ["Home food", "ಮನೆ ಊಟ"],
+    pickles: ["Pickles", "ಉಪ್ಪಿನಕಾಯಿ"], catering: ["Catering", "ಕ್ಯಾಟರಿಂಗ್"], salon: ["Salon & parlour", "ಸಲೂನ್ ಮತ್ತು ಪಾರ್ಲರ್"], beauty: ["Beauty at home", "ಮನೆಯಲ್ಲೇ ಬ್ಯೂಟಿ"],
+    mehendi: ["Mehendi", "ಮೆಹಂದಿ"], repairs: ["Electrician, plumber & repairs", "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್, ರಿಪೇರಿ"], tailoring: ["Tailoring", "ಟೈಲರಿಂಗ್"],
+    cook: ["Cooks & helpers", "ಅಡುಗೆಯವರು ಮತ್ತು ಸಹಾಯಕರು"], other: ["Services", "ಸೇವೆಗಳು"] };
+  var DEAL = { rent: ["For rent", "ಬಾಡಿಗೆಗೆ"], buy: ["For sale", "ಮಾರಾಟಕ್ಕೆ"], plot: ["Plot for sale", "ಸೈಟ್ ಮಾರಾಟಕ್ಕೆ"] };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var q = new URLSearchParams(location.search), id = q.get("id") || "", type = q.get("type") === "property" ? "property" : "shop";
+  var el = document.getElementById("sheet");
+  if (!/^[a-z0-9]{15}$/.test(id)) { el.outerHTML = '<div class="err">Open this page from GoBaz Admin → a live listing → <b>Poster</b>.</div>'; return; }
+
+  function qrSvg(text) {
+    var qr = qrcode(0, "M"); qr.addData(text); qr.make();
+    return qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+  }
+  function fit() {
+    var s = document.querySelector(".sheet"); if (!s) return;
+    var avail = document.documentElement.clientWidth - 16, w = s.offsetWidth;
+    var k = Math.min(1, avail / w); s.style.transform = k < 1 ? "scale(" + k + ")" : "";
+    s.parentNode.style.height = k < 1 ? (s.offsetHeight * k + 40) + "px" : "";
+  }
+
+  fetch(window.GOBAZ_API + "/api/collections/" + (type === "shop" ? "shops" : "properties") + "/records/" + id)
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (x) {
+      var url = "https://go2bazar.in/app/#/" + type + "/" + x.id;
+      var name = type === "shop" ? x.name : x.title, len = (name || "").length;
+      var meta, head, scan, sub, steps;
+      if (type === "shop") {
+        var c = CAT[x.category] || CAT.other;
+        var order = ORDERABLE.indexOf(x.category) >= 0 && x.kind !== "visit";
+        meta = esc(c[0]) + " · " + esc(c[1]) + (x.area ? " · " + esc(x.area) : "");
+        head = order ? "Order from us on GoBaz · GoBaz ನಲ್ಲಿ ನಮ್ಮಿಂದ ಆರ್ಡರ್ ಮಾಡಿ" : "Book us on GoBaz · GoBaz ನಲ್ಲಿ ನಮ್ಮನ್ನು ಬುಕ್ ಮಾಡಿ";
+        scan = order ? "Scan to see our prices and order" : "Scan to see our prices and book";
+        sub = order ? "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಬೆಲೆ ನೋಡಿ, ಆರ್ಡರ್ ಮಾಡಿ" : "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಬೆಲೆ ನೋಡಿ, ಬುಕ್ ಮಾಡಿ";
+        steps = order ? [["Open your phone camera", "ಫೋನ್ ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ"], ["Scan this code", "ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"], ["Order on WhatsApp", "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ"]]
+                      : [["Open your phone camera", "ಫೋನ್ ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ"], ["Scan this code", "ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"], ["Call or WhatsApp us", "ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ"]];
+      } else {
+        var d = DEAL[x.deal] || DEAL.buy;
+        meta = esc(d[0]) + " · " + esc(d[1]) + (x.area ? " · " + esc(x.area) : "");
+        head = "On GoBaz · GoBaz ನಲ್ಲಿ";
+        scan = "Scan to see photos, price and details"; sub = "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ಫೋಟೋ ಮತ್ತು ಬೆಲೆ ನೋಡಿ";
+        steps = [["Open your phone camera", "ಫೋನ್ ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ"], ["Scan this code", "ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"], ["Call or WhatsApp the owner", "ಮಾಲೀಕರಿಗೆ ಕರೆ ಮಾಡಿ"]];
+      }
+      document.title = "GoBaz poster · " + name;
+      el.outerHTML = '<div class="sheet"><div class="top"></div><div class="top" style="height:4mm;background:#E8650A"></div><div class="in">' +
+        '<div class="logo"><span class="g">Go</span><span class="b">Baz</span></div>' +
+        '<div class="tag">Your bazaar, one tap away · ನಿಮ್ಮ ಬಜಾರ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ</div>' +
+        '<div class="head">' + head + '</div>' +
+        '<div class="name' + (len > 38 ? " xl" : len > 22 ? " l" : "") + '">' + esc(name) + '</div>' +
+        '<div class="meta">' + meta + '</div>' +
+        '<div class="qrbox"><div class="qr">' + qrSvg(url) + '</div></div>' +
+        '<div class="scan">' + esc(scan) + '<small>' + esc(sub) + '</small></div>' +
+        '<div class="steps">' + steps.map(function (s, i) { return '<div><b>' + (i + 1) + '</b><br>' + esc(s[0]) + '<br><span style="color:#5E5A52">' + esc(s[1]) + '</span></div>'; }).join("") + '</div>' +
+        '</div><div class="foot"><div class="u">go2bazar.in</div>Your local marketplace · <b>ನಿಮ್ಮ ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ</b> · Vijayapura</div></div>';
+      fit(); window.addEventListener("resize", fit);
+    })
+    .catch(function () { el.outerHTML = '<div class="err">This listing is not live yet, or could not be loaded. Approve it in GoBaz Admin first.</div>'; });
+})();
+</script>
+</body>
+</html>

@@ -18,6 +18,7 @@
     chat: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
     check: ic('<path d="m5 12 5 5L20 7"/>'), shield: ic('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
     hide: ic('<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.6M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/>'),
+    qr: ic('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>'),
     refresh: ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   };
   let tab = "pending", busy = false;
@@ -83,12 +84,13 @@
       <button class="abtn ${tab === "pin" ? "go" : ""}" onclick="ADM.tab('${tab === "pin" ? "pending" : "pin"}')">🔑 Reset a PIN</button></div>`;
   const mobileOf = (v) => { let p = String(v || "").replace(/\D/g, ""); if (p.length === 12 && p.startsWith("91")) p = p.slice(2); if (p.length === 11 && p[0] === "0") p = p.slice(1); return p; };
   const newPin = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); };
-  const pinBox = (name, phone, pin, isNew) => {
+  const pinBox = (name, phone, pin, isNew, shopId) => {
     const msg = (isNew ? `Namaskara ${name}, your business is now on GoBaz.\n` : `Namaskara ${name}, here is your new GoBaz PIN.\n`) +
       `Log in at https://go2bazar.in/app/#/me\nMobile: ${phone}\nPIN: ${pin}\nPlease keep this PIN private.` + (isNew ? `\nHow GoBaz uses your details: https://go2bazar.in/privacy.html` : "");
     return `<div class="card pinok"><div class="m">${isNew ? "Listing created and live." : "New PIN for"} <b>${esc(name)}</b> · ${esc(phone)}</div>
       <div class="pinbig">${esc(pin)}</div><p class="hint">Send it only to this number. It is shown once and not saved.</p>
-      <a class="abtn go2" href="https://wa.me/91${esc(phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.chat}Send PIN on WhatsApp</a></div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="abtn go2" href="https://wa.me/91${esc(phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.chat}Send PIN on WhatsApp</a>
+      ${shopId ? `<a class="abtn" href="poster.html?type=shop&id=${esc(shopId)}" target="_blank" rel="noopener">${I.qr}Print poster</a>` : ""}</div></div>`;
   };
   function pinForm() {
     return `<div class="card"><h2 style="margin-top:0">Reset a seller's PIN</h2>
@@ -143,6 +145,7 @@
         ${st !== "approved" ? btn("Approve", I.check, "go", "approved", x.verified) : ""}
         ${st !== "approved" ? btn("Approve + verified", I.shield, "go2", "approved", true) : ""}
         ${st === "approved" ? btn(x.verified ? "Remove ✓" : "Mark verified", I.shield, "", "approved", !x.verified) : ""}
+        ${st === "approved" ? `<a class="abtn go2" href="poster.html?type=${isShop ? "shop" : "property"}&id=${esc(x.id)}" target="_blank" rel="noopener">${I.qr}Poster</a>` : ""}
         ${st !== "hidden" ? btn("Hide", I.hide, "no", "hidden", x.verified) : ""}
       </div></div>`;
   }
@@ -199,7 +202,7 @@
           await owner.collection("items").create({ shop: shop.id, name: name.slice(0, 80), price: pr, unit: (unit || "").slice(0, 20), in_stock: true, sort: i++ });
         }
         await pb.collection("shops").update(shop.id, { status: "approved", verified: false });
-        document.getElementById("addout").innerHTML = pinBox(f.owner.value.trim(), phone, pin, true); f.reset(); toast("Live in GoBaz");
+        document.getElementById("addout").innerHTML = pinBox(f.owner.value.trim(), phone, pin, true, shop.id); f.reset(); toast("Live in GoBaz");
       } catch (e) { toast((e.response && e.response.message) || e.message || "Failed", true); }
       owner.authStore.clear(); busy = false; btn.disabled = false; btn.textContent = "Create and put live";
     },
