@@ -9,7 +9,7 @@
   const waNum = (n) => { const d = String(n || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
   const when = (d) => new Date(String(d).replace(" ", "T")).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const KIND = { shop: "Shop", home: "Works from home", visit: "Comes to your home" };
-  const CAT = { grocery: "Grocery", bakery: "Bakery", home_food: "Home food", pickles: "Pickles", catering: "Catering", tailoring: "Tailoring", mehendi: "Mehendi", beauty: "Beauty", other: "Other" };
+  const CAT = { general: "General store", electrical: "Electricals", restaurant: "Restaurant & pizza", cakes: "Cakes & bakery", salon: "Salon & parlour", repairs: "Repairs", cook: "Cooks & helpers", grocery: "Grocery", bakery: "Bakery", home_food: "Home food", pickles: "Pickles", catering: "Catering", tailoring: "Tailoring", mehendi: "Mehendi", beauty: "Beauty", other: "Other" };
   const DEAL = { rent: "Rent", buy: "For sale", plot: "Plot" };
   const ic = (p) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   const I = {
@@ -45,6 +45,7 @@
   async function render() {
     if (!pb.authStore.isValid) return login();
     const who = pb.authStore.record || {};
+    if (tab === "add" || tab === "pin") { $.className = ""; $.innerHTML = head(who) + `<main>${tools()}${tab === "add" ? addForm() : pinForm()}</main>`; return; }
     $.className = "";
     $.innerHTML = head(who) + `<main class="loading">…</main>`;
     try {
@@ -56,12 +57,15 @@
         .sort((a, b) => (a.created < b.created ? 1 : -1));
       const count = (st) => all.filter((x) => (x.status || "pending") === st).length;
       const rows = all.filter((x) => (x.status || "pending") === tab);
+      const liveSamples = all.filter((x) => x.sample && x.status === "approved");
       $.innerHTML = head(who) + `<main>
         <div class="stats">
           <button class="${tab === "pending" ? "on" : ""}" onclick="ADM.tab('pending')"><b>${count("pending")}</b>Waiting</button>
           <button class="${tab === "approved" ? "on" : ""}" onclick="ADM.tab('approved')"><b>${count("approved")}</b>Live</button>
           <button class="${tab === "hidden" ? "on" : ""}" onclick="ADM.tab('hidden')"><b>${count("hidden")}</b>Hidden</button>
         </div>
+        ${tools()}
+        ${liveSamples.length ? `<div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span><b>${liveSamples.length} sample listings are live.</b> Hide them before you announce GoBaz.</span><button class="abtn no" onclick="ADM.hideSamples()">Hide all samples</button></div>` : ""}
         ${rows.map(card).join("") || `<div class="empty">${tab === "pending" ? "Nothing waiting for approval. 🎉" : "Nothing here."}</div>`}
       </main>`;
     } catch (e) {
@@ -72,6 +76,48 @@
   const head = (who) => `<header class="top"><div class="row"><div class="tt"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span> <span class="adm">Admin</span>
     <div class="sub">${esc(who.name || who.email || "")}</div></div>
     <button class="back" onclick="ADM.render()" aria-label="Refresh">${I.refresh}</button><button class="back" onclick="ADM.logout()" aria-label="Log out">${I.out}</button></div></header>`;
+
+  const isMod = () => pb.authStore.record && pb.authStore.record.collectionName === "moderators";
+  const tools = () => `<div class="tools">
+      <button class="abtn ${tab === "add" ? "go" : ""}" onclick="ADM.tab('${tab === "add" ? "pending" : "add"}')">＋ Add a shop for someone</button>
+      <button class="abtn ${tab === "pin" ? "go" : ""}" onclick="ADM.tab('${tab === "pin" ? "pending" : "pin"}')">🔑 Reset a PIN</button></div>`;
+  const mobileOf = (v) => { let p = String(v || "").replace(/\D/g, ""); if (p.length === 12 && p.startsWith("91")) p = p.slice(2); if (p.length === 11 && p[0] === "0") p = p.slice(1); return p; };
+  const newPin = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); };
+  const pinBox = (name, phone, pin, isNew) => {
+    const msg = (isNew ? `Namaskara ${name}, your business is now on GoBaz.\n` : `Namaskara ${name}, here is your new GoBaz PIN.\n`) +
+      `Log in at https://go2bazar.in/app/#/me\nMobile: ${phone}\nPIN: ${pin}\nPlease keep this PIN private.`;
+    return `<div class="card pinok"><div class="m">${isNew ? "Listing created and live." : "New PIN for"} <b>${esc(name)}</b> · ${esc(phone)}</div>
+      <div class="pinbig">${esc(pin)}</div><p class="hint">Send it only to this number. It is shown once and not saved.</p>
+      <a class="abtn go2" href="https://wa.me/91${esc(phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.chat}Send PIN on WhatsApp</a></div>`;
+  };
+  function pinForm() {
+    return `<div class="card"><h2 style="margin-top:0">Reset a seller's PIN</h2>
+      <p class="hint" style="margin:0 0 12px">When a seller forgets their PIN. GoBaz makes a new 6-digit PIN that you send to them on WhatsApp.</p>
+      ${isMod() ? `<form onsubmit="ADM.resetPin(event)"><label class="f">Seller's mobile number<input name="phone" inputmode="tel" required placeholder="98xxxxxxxx"></label>
+      <button class="btn dark">Make new PIN</button></form><div id="pinout"></div>` : `<div class="note">Log in with a moderator account to reset PINs.</div>`}</div>`;
+  }
+  const opts = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  function addForm() {
+    const day = (d) => `<label class="chk"><input type="checkbox" name="days" value="${d}" checked>${d[0].toUpperCase() + d.slice(1)}</label>`;
+    return `<div class="card"><h2 style="margin-top:0">Add a shop for someone</h2>
+      <p class="hint" style="margin:0 0 12px">For sellers who sent their details on WhatsApp. This makes their GoBaz account (mobile + new PIN), creates the listing and puts it live.</p>
+      <form onsubmit="ADM.addShop(event)" id="addf">
+      <label class="f">Owner's name *<input name="owner" required maxlength="60"></label>
+      <label class="f">Owner's mobile (WhatsApp) *<input name="phone" inputmode="tel" required placeholder="98xxxxxxxx"></label>
+      <label class="f">Business name *<input name="name" required maxlength="100"></label>
+      <label class="f">Category *<select name="category" required><option value="">Choose…</option>${opts({ grocery: "Grocery / kirana", general: "General store", electrical: "Electricals", restaurant: "Restaurant & pizza", cakes: "Cakes & bakery", home_food: "Home food", pickles: "Pickles", catering: "Catering", salon: "Salon & parlour", beauty: "Beauty at home", mehendi: "Mehendi", repairs: "Electrician, plumber & repairs", tailoring: "Tailoring", cook: "Cooks & helpers", other: "Other" })}</select></label>
+      <label class="f">How they work<select name="kind">${opts(KIND)}</select></label>
+      <label class="f">Area in Vijayapura *<input name="area" required maxlength="60"></label>
+      <div class="row2"><label class="f">Opens<input name="open_time" type="time" value="09:00"></label><label class="f">Closes<input name="close_time" type="time" value="21:00"></label></div>
+      <div class="f">Days open<div class="dayrow">${["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map(day).join("")}</div></div>
+      <label class="f">Prices<select name="price_type" onchange="document.getElementById('pf').style.display=this.value==='from'?'':'none'"><option value="list">Price list (below)</option><option value="from">Starting price</option><option value="request">Price on request</option></select></label>
+      <label class="f" id="pf" style="display:none">Starting price<input name="price_from" placeholder="₹200"></label>
+      <label class="f">Price list <small>(one per line: Name - price - unit)</small><textarea name="items" rows="4" placeholder="Sona masoori rice - 62 - kg&#10;Toor dal - 140 - kg"></textarea></label>
+      <label class="chk"><input type="checkbox" name="delivery">Home delivery</label> <label class="chk"><input type="checkbox" name="pickup" checked>Pickup</label>
+      <label class="f">About<textarea name="about" rows="2" maxlength="500"></textarea></label>
+      <label class="f">Photo<input name="photo" type="file" accept="image/*"></label>
+      <button class="btn dark" id="addbtn">Create and put live</button></form><div id="addout"></div></div>`;
+  }
 
   function card(x) {
     const isShop = x._c === "shops";
@@ -87,7 +133,7 @@
       <div class="head">${img ? `<span class="av" style="width:56px;height:56px"><img src="${esc(img)}" alt=""></span>` : `<span class="av" style="width:56px;height:56px">${esc((title || "?").slice(0, 2).toUpperCase())}</span>`}
         <div style="flex:1;min-width:0"><div class="t">${esc(title)}</div><div class="m">${meta}</div>
         <div class="m">Added ${when(x.created)}${owner ? ` by ${esc(owner.name || "")}` : ""}${x.verified ? ' · <b style="color:var(--green)">✓ verified</b>' : ""}</div></div>
-        <span class="bd ${isShop ? "" : "o"}">${isShop ? "Seller" : "Property"}</span></div>
+        <span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="bd ${isShop ? "" : "o"}">${isShop ? "Seller" : "Property"}</span>${x.sample ? '<span class="bd sample">Sample</span>' : ""}</span></div>
       ${extra.length ? `<div class="m" style="margin-top:8px;white-space:pre-line">${extra.map(esc).join("\n")}</div>` : ""}
       ${isShop ? `<details style="margin-top:8px" ontoggle="ADM.items(this,'${x.id}')"><summary class="m" style="cursor:pointer;font-weight:600">Price list</summary><div class="m">…</div></details>` : ""}
       <div class="contact"><a class="chip" href="tel:+${esc(waNum(x.whatsapp))}">${I.phone}Call ${esc(x.whatsapp)}</a>
@@ -110,6 +156,52 @@
       catch (e) { toast("Failed: " + (e.message || e), true); }
       busy = false;
     },
+    hideSamples: async () => {
+      if (busy || !confirm("Hide all sample listings? You can show them again from the Hidden tab.")) return; busy = true;
+      let n = 0;
+      for (const c of ["shops", "properties"]) {
+        const list = await pb.collection(c).getFullList({ filter: "sample=true && status='approved'" });
+        for (const x of list) { try { await pb.collection(c).update(x.id, { status: "hidden", verified: x.verified }); n++; } catch (e) {} }
+      }
+      busy = false; toast(n + " sample listings hidden"); render();
+    },
+    resetPin: async (ev) => {
+      ev.preventDefault(); const phone = mobileOf(ev.target.phone.value); const out = document.getElementById("pinout");
+      if (!/^[6-9][0-9]{9}$/.test(phone)) return toast("Enter a 10-digit mobile number", true);
+      try { const r = await pb.send("/api/collections/users/gobaz-reset-pin", { method: "POST", body: { phone } }); out.innerHTML = pinBox(r.name || "", r.phone, r.pin, false); ev.target.reset(); }
+      catch (e) { toast((e.response && e.response.message) || e.message || "Failed", true); }
+    },
+    addShop: async (ev) => {
+      ev.preventDefault(); if (busy) return; const f = ev.target; const phone = mobileOf(f.phone.value);
+      if (!/^[6-9][0-9]{9}$/.test(phone)) return toast("Enter a 10-digit mobile number", true);
+      if (!f.category.value) return toast("Choose a category", true);
+      busy = true; const btn = document.getElementById("addbtn"); btn.disabled = true; btn.textContent = "Creating…";
+      const pin = newPin(); const owner = new PocketBase(window.GOBAZ_API, new (pb.authStore.constructor)("gobaz_assist_tmp")); owner.autoCancellation(false);
+      try {
+        try { await owner.collection("users").create({ name: f.owner.value.trim(), phone, password: pin, passwordConfirm: pin, lang: "kn" }); }
+        catch (e) { const d = e.response && e.response.data; if (d && d.phone && d.phone.code === "validation_not_unique") throw new Error("This mobile number already has a GoBaz account. Ask the owner to log in, or use Reset a PIN."); throw e; }
+        await owner.collection("users").authWithPassword(phone, pin);
+        const fd = new FormData();
+        for (const n of ["name", "category", "kind", "area", "open_time", "close_time", "price_type", "about"]) fd.append(n, f[n].value.trim());
+        if (f.price_type.value === "from") fd.append("price_from", f.price_from.value.trim());
+        fd.append("whatsapp", "91" + phone); fd.append("comes_home", f.kind.value === "visit" ? "true" : "false");
+        fd.append("delivery", f.delivery.checked ? "true" : "false"); fd.append("pickup", f.pickup.checked ? "true" : "false");
+        f.querySelectorAll('input[name="days"]:checked').forEach((x) => fd.append("days", x.value));
+        if (f.photo.files[0]) fd.append("photo", f.photo.files[0]);
+        const shop = await owner.collection("shops").create(fd);
+        const lines = f.items.value.split("\n").map((l) => l.trim()).filter(Boolean);
+        let i = 0;
+        for (const l of lines) {
+          const [name, price, unit] = l.split(/\s+[-–]\s+/);
+          const pr = Number(String(price || "").replace(/[^0-9.]/g, ""));
+          if (!name || !(pr >= 0) || price === undefined) continue;
+          await owner.collection("items").create({ shop: shop.id, name: name.slice(0, 80), price: pr, unit: (unit || "").slice(0, 20), in_stock: true, sort: i++ });
+        }
+        await pb.collection("shops").update(shop.id, { status: "approved", verified: false });
+        document.getElementById("addout").innerHTML = pinBox(f.owner.value.trim(), phone, pin, true); f.reset(); toast("Live in GoBaz");
+      } catch (e) { toast((e.response && e.response.message) || e.message || "Failed", true); }
+      owner.authStore.clear(); busy = false; btn.disabled = false; btn.textContent = "Create and put live";
+    },
     items: async (el, shopId) => {
       if (!el.open || el.dataset.loaded) return; el.dataset.loaded = 1;
       try {
@@ -122,5 +214,7 @@
     const n = document.createElement("div"); n.className = "toast" + (err ? " err" : ""); n.textContent = msg; document.body.appendChild(n);
     setTimeout(() => n.remove(), 2200);
   }
-  render();
+  // Stay logged in: refresh the moderator's session each time the admin app opens.
+  if (pb.authStore.isValid && pb.authStore.record) pb.collection(pb.authStore.record.collectionName).authRefresh().catch(() => {}).finally(render);
+  else render();
 })();

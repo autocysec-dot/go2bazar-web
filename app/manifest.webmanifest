@@ -1,6 +1,6 @@
 {
   "id": "/app/",
-  "name": "GoBaz · Your town's bazaar",
+  "name": "GoBaz · Your bazaar, one tap away",
   "short_name": "GoBaz",
   "start_url": "./",
   "scope": "./",

@@ -3,17 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GoBaz · Your town's bazaar, on the go · Vijayapura</title>
-<meta name="description" content="Local shops, home cooks, helpers and homes in Vijayapura, all in one app. In English and Kannada.">
+<title>GoBaz · Your bazaar, one tap away</title>
+<meta name="description" content="GoBaz: your town's shops, food, beauty and home services, home cooks and real estate in one app, in English and Kannada. Now live in Vijayapura.">
 <link rel="canonical" href="https://go2bazar.in/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GoBaz · Everything you need from your bazaar, on your phone">
-<meta property="og:description" content="Local shops, services and homes in Vijayapura, all in one app.">
+<meta property="og:title" content="GoBaz · Your bazaar, one tap away · ನಿಮ್ಮ ಬಜಾರ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ">
+<meta property="og:description" content="Shops, food, beauty, home services and real estate in one app. Now live in Vijayapura. · ಅಂಗಡಿಗಳು, ಆಹಾರ, ಸೌಂದರ್ಯ, ಮನೆ ಸೇವೆಗಳು ಮತ್ತು ರಿಯಲ್ ಎಸ್ಟೇಟ್ ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ.">
 <meta property="og:url" content="https://go2bazar.in/">
 <meta property="og:image" content="https://go2bazar.in/app/icons/icon-512.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="app/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<script>
+  // Language: ?lang=kn|en in the link, else the visitor's last choice, else the phone's language.
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang"), saved = null;
+    try { saved = JSON.parse(localStorage.getItem("lang")); } catch (e) {}
+    var l = q === "kn" || q === "en" ? q : saved === "kn" || saved === "en" ? saved : (/^kn\b/i.test(navigator.language || "") ? "kn" : "en");
+    document.documentElement.setAttribute("data-l", l); document.documentElement.lang = l;
+  })();
+</script>
 <style>
   :root { --orange:#E8650A; --orange-soft:#FFF1E6; --green:#0E8F4E; --green-soft:#E6F4EC; --ink:#1C1B19; --muted:#6E695F; --line:#ECE8E0; --bg:#F7F6F3; }
   * { box-sizing:border-box; }
@@ -31,7 +40,6 @@
   .eyebrow { display:inline-flex; align-items:center; gap:8px; background:var(--green-soft); color:var(--green); font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; margin-bottom:18px; }
   .hero h1 { font-size:clamp(34px,5vw,52px); line-height:1.08; margin:0 0 12px; letter-spacing:-1.2px; }
   .hero h1 em { font-style:normal; color:var(--orange); }
-  .kn { font-size:19px; color:var(--green); font-weight:600; margin:0 0 18px; }
   .lead { color:#4A463F; font-size:18px; margin:0 0 28px; max-width:560px; }
   .cta { display:inline-flex; align-items:center; gap:10px; background:var(--orange); color:#fff; padding:16px 26px; border-radius:16px; font-weight:800; font-size:17px; text-decoration:none; box-shadow:0 10px 24px rgba(232,101,10,.28); }
   .cta:hover { background:#C4530A; }
@@ -60,72 +68,137 @@
   .sellers { background:var(--ink); color:#fff; border-radius:28px; padding:40px; display:grid; grid-template-columns:1.4fr 1fr; gap:30px; align-items:center; }
   .sellers h2 { color:#fff; } .sellers p, .sellers li { color:#d9d5cc; } .sellers ul { padding-left:20px; margin:12px 0 0; } .sellers li { margin:6px 0; }
   .sellers .cta { box-shadow:none; }
+  .trust { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:16px; font-size:14px; color:var(--green); font-weight:600; }
+  .faq { display:grid; gap:10px; max-width:780px; }
+  .faq details { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  .faq summary::after { content:"+"; color:var(--orange); font-size:22px; line-height:1; } .faq details[open] summary::after { content:"−"; }
+  .faq summary::-webkit-details-marker { display:none; } .faq p { margin:10px 0 0; color:var(--muted); }
+  .spread { background:var(--green-soft); border-radius:24px; padding:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; }
+  .spread h2 { margin:0; font-size:24px; } .spread p { margin:6px 0 0; color:#3F5A4A; }
+  .cta.wa { background:#1FA855; box-shadow:none; } .cta.wa:hover { background:#178A45; }
+  .sticky { display:none; }
   footer { padding:30px 0 50px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:30px; }
   @media (max-width:820px) {
     .hero, .sellers { grid-template-columns:1fr; } header nav { display:none; }
     .hero { padding-top:12px; gap:32px; } .sellers { padding:26px; } .cta { width:100%; justify-content:center; }
+    .sticky { display:block; position:fixed; left:12px; right:12px; bottom:12px; text-align:center; background:var(--orange); color:#fff; font-weight:800; padding:14px; border-radius:16px; text-decoration:none; box-shadow:0 10px 24px rgba(232,101,10,.35); z-index:10; transform:translateY(120%); transition:transform .25s; }
+    .sticky.show { transform:none; } body { padding-bottom:70px; }
   }
+  html[data-l="kn"] .en, html:not([data-l="kn"]) .kn { display:none !important; }
+  .lang { margin-left:auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; color:var(--ink); }
+  header nav + .lang { margin-left:18px; }
+  html[data-l="kn"] body { font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif; }
+  html[data-l="kn"] .hero h1 { letter-spacing:0; line-height:1.25; font-size:clamp(30px,4.4vw,46px); }
+  .alt { font-size:19px; color:var(--green); font-weight:600; margin:0 0 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="logo" href="./"><img src="app/icons/icon-192.png" width="36" height="36" alt=""><span><span class="g">Go</span><span class="b">Baz</span></span></a>
-    <nav><a href="#what">What is GoBaz</a><a href="#how">How it works</a><a href="#sell">List on GoBaz</a></nav>
+    <nav>
+      <a href="#what"><span class="en">What is GoBaz</span><span class="kn">GoBaz ಎಂದರೇನು</span></a>
+      <a href="#how"><span class="en">How it works</span><span class="kn">ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ</span></a>
+      <a href="#sell"><span class="en">List on GoBaz</span><span class="kn">GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ</span></a>
+      <a href="#faq"><span class="en">FAQ</span><span class="kn">ಪ್ರಶ್ನೆಗಳು</span></a>
+    </nav>
+    <button class="lang" onclick="setLang()" aria-label="Change language / ಭಾಷೆ ಬದಲಿಸಿ"><span class="en">ಕನ್ನಡ</span><span class="kn">English</span></button>
   </header>
 
   <div class="hero">
     <div>
-      <span class="eyebrow">📍 Vijayapura's local marketplace</span>
-      <h1>Everything you need from your <em>bazaar</em>, on your phone.</h1>
-      <p class="kn" lang="kn">ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ.</p>
-      <p class="lead">GoBaz brings Vijayapura's kirana shops, home cooks, helpers and property owners into one simple app. Find what you need, send your order or request, and deal directly with the people who offer it.</p>
-      <a class="cta" href="app/?install=1">📲 Get the GoBaz app</a>
-      <div class="sub">Android and iPhone · no Play Store needed · or <a href="app/">use it in your browser</a></div>
+      <span class="eyebrow"><span class="en">📍 Your local marketplace · now live in Vijayapura</span><span class="kn">📍 ನಿಮ್ಮ ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ · ಈಗ ವಿಜಯಪುರದಲ್ಲಿ</span></span>
+      <h1 class="en">Everything you need from your <em>bazaar</em>, on your phone.</h1>
+      <h1 class="kn">ನಿಮ್ಮ <em>ಬಜಾರ್‌</em>ನಲ್ಲಿ ಬೇಕಾದ ಎಲ್ಲವೂ, ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ.</h1>
+      <p class="alt en" lang="kn">ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ.</p>
+      <p class="alt kn" lang="en">Everything you need from your bazaar, on your phone.</p>
+      <p class="lead en">GoBaz brings your town's shops, food, beauty and home services, home cooks and real estate into one simple app. Find what you need, send your order or request, and deal directly with the people who offer it.</p>
+      <p class="lead kn">GoBaz ನಿಮ್ಮ ಊರಿನ ಅಂಗಡಿಗಳು, ಆಹಾರ, ಸೌಂದರ್ಯ ಮತ್ತು ಮನೆ ಸೇವೆಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ರಿಯಲ್ ಎಸ್ಟೇಟ್ ಅನ್ನು ಒಂದೇ ಸರಳ ಆಪ್‌ನಲ್ಲಿ ತರುತ್ತದೆ. ಬೇಕಾದ್ದನ್ನು ಹುಡುಕಿ, ಆರ್ಡರ್ ಅಥವಾ ವಿನಂತಿ ಕಳುಹಿಸಿ, ಅವರೊಂದಿಗೆ ನೇರವಾಗಿ ವ್ಯವಹರಿಸಿ.</p>
+      <a class="cta" href="app/?install=1"><span class="en">📲 Get the GoBaz app</span><span class="kn">📲 GoBaz ಆಪ್ ಪಡೆಯಿರಿ</span></a>
+      <div class="sub"><span class="en">Android and iPhone · no Play Store needed · or <a href="app/">use it in your browser</a></span><span class="kn">ಆಂಡ್ರಾಯ್ಡ್ ಮತ್ತು ಐಫೋನ್ · ಪ್ಲೇ ಸ್ಟೋರ್ ಬೇಕಿಲ್ಲ · ಅಥವಾ <a href="app/">ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಬಳಸಿ</a></span></div>
+      <div class="trust"><span class="en">✓ Checked listings</span><span class="kn">✓ ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು</span><span>✓ English &amp; ಕನ್ನಡ</span><span class="en">✓ No commission</span><span class="kn">✓ ಯಾವುದೇ ಕಮಿಷನ್ ಇಲ್ಲ</span></div>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="hd"><img src="app/icons/icon-192.png" width="40" height="40" alt=""><span><span class="g">Go</span><span class="b">Baz</span></span></div>
-      <div class="tg">Your town's bazaar, on the go</div>
-      <div class="row"><span>🛒 Sri Basaveshwar Kirana</span><b>Delivery</b></div>
-      <div class="row"><span>🍲 Jolada rotti, made at home</span><b>₹10</b></div>
-      <div class="row"><span>👩‍🍳 Cook comes to your home</span><b>₹6/rotti</b></div>
-      <div class="row"><span>⌂ 2 BHK house, Jalnagar</span><b>₹9,000/mo</b></div>
+      <div class="tg"><span class="en">Your bazaar, one tap away</span><span class="kn">ನಿಮ್ಮ ಬಜಾರ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ</span></div>
+      <div class="row"><span>🛒 Sri Basaveshwar Kirana</span><b><span class="en">Delivery</span><span class="kn">ಡೆಲಿವರಿ</span></b></div>
+      <div class="row"><span class="en">🍲 Jolada rotti, made at home</span><span class="kn">🍲 ಮನೆಯಲ್ಲೇ ಮಾಡಿದ ಜೋಳದ ರೊಟ್ಟಿ</span><b>₹10</b></div>
+      <div class="row"><span class="en">👩‍🍳 Cook comes to your home</span><span class="kn">👩‍🍳 ಮನೆಗೆ ಬರುವ ಅಡುಗೆಯವರು</span><b><span class="en">₹6/rotti</span><span class="kn">₹6/ರೊಟ್ಟಿ</span></b></div>
+      <div class="row"><span class="en">🍕 Pizza Corner</span><span class="kn">🍕 ಪಿಜ್ಜಾ ಕಾರ್ನರ್</span><b>₹149</b></div>
+      <div class="row"><span class="en">⌂ 2 BHK house, Jalnagar</span><span class="kn">⌂ 2 BHK ಮನೆ, ಜಲನಗರ</span><b><span class="en">₹9,000/mo</span><span class="kn">₹9,000/ತಿಂಗಳು</span></b></div>
     </div>
   </div>
 
   <section id="what">
-    <h2>What is GoBaz?</h2>
-    <p class="intro">An online bazaar for Vijayapura. Whether you need groceries, a cook for a function, a tailor or a house to rent, GoBaz puts you in touch with the people nearby who offer it. The deal happens directly between you.</p>
+    <h2><span class="en">What is GoBaz?</span><span class="kn">GoBaz ಎಂದರೇನು?</span></h2>
+    <p class="intro en">An online bazaar for your town, now live in Vijayapura. Whether you need groceries, a cook for a function, a tailor or a house to rent, GoBaz puts you in touch with the people nearby who offer it. The deal happens directly between you.</p>
+    <p class="intro kn">ನಿಮ್ಮ ಊರಿಗಾಗಿ ಆನ್‌ಲೈನ್ ಬಜಾರ್, ಈಗ ವಿಜಯಪುರದಲ್ಲಿ ಲಭ್ಯ. ದಿನಸಿ, ಸಮಾರಂಭಕ್ಕೆ ಅಡುಗೆಯವರು, ಟೈಲರ್ ಅಥವಾ ಬಾಡಿಗೆ ಮನೆ, ಯಾವುದೇ ಬೇಕಿರಲಿ, GoBaz ನಿಮ್ಮನ್ನು ಹತ್ತಿರದಲ್ಲಿ ಅದನ್ನು ನೀಡುವವರೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ. ವ್ಯವಹಾರ ನೇರವಾಗಿ ನಿಮ್ಮಿಬ್ಬರ ನಡುವೆ.</p>
     <div class="grid">
-      <div class="card"><div class="ic">🛒</div><h3>Grocery</h3><p>Order from kirana shops near you, for home delivery or pickup.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">🍲</div><h3>Made at home</h3><p>Jolada rotti, pickles, tiffin, function catering, tailoring, mehendi. Or a cook who comes to your home.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">⌂</div><h3>Homes and plots</h3><p>Houses to rent or buy and plots, straight from the owners.</p><span class="tag">Live</span></div>
-      <div class="card"><div class="ic">✂</div><h3>Beauty, food, local ads</h3><p>Salons, local restaurants and cakes, classes and sports in town.</p><span class="tag soon">Coming soon</span></div>
+      <div class="card"><div class="ic">🛒</div><h3><span class="en">Grocery &amp; shops</span><span class="kn">ದಿನಸಿ ಮತ್ತು ಅಂಗಡಿಗಳು</span></h3><p class="en">Kirana, general stores and electricals, with home delivery or pickup.</p><p class="kn">ಕಿರಾಣಿ, ಜನರಲ್ ಸ್ಟೋರ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್, ಮನೆಗೆ ಡೆಲಿವರಿ ಅಥವಾ ಪಿಕಪ್.</p></div>
+      <div class="card"><div class="ic">🍕</div><h3><span class="en">Food &amp; cakes</span><span class="kn">ಆಹಾರ ಮತ್ತು ಕೇಕ್</span></h3><p class="en">Restaurants and pizza, cakes and bakeries, home food and function catering.</p><p class="kn">ಹೋಟೆಲ್ ಮತ್ತು ಪಿಜ್ಜಾ, ಕೇಕ್ ಮತ್ತು ಬೇಕರಿ, ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸಮಾರಂಭದ ಅಡುಗೆ.</p></div>
+      <div class="card"><div class="ic">💇</div><h3><span class="en">Beauty &amp; salon</span><span class="kn">ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್</span></h3><p class="en">Salons and parlours, mehendi, and beauty services at your home.</p><p class="kn">ಸಲೂನ್ ಮತ್ತು ಪಾರ್ಲರ್, ಮೆಹೆಂದಿ ಮತ್ತು ಮನೆಯಲ್ಲೇ ಸೌಂದರ್ಯ ಸೇವೆಗಳು.</p></div>
+      <div class="card"><div class="ic">🔧</div><h3><span class="en">Home services</span><span class="kn">ಮನೆ ಸೇವೆಗಳು</span></h3><p class="en">Electricians, plumbers, AC repair, tailors, cooks and helpers who come to you.</p><p class="kn">ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್, ಎಸಿ ರಿಪೇರಿ, ಟೈಲರ್, ಮನೆಗೆ ಬರುವ ಅಡುಗೆಯವರು ಮತ್ತು ಸಹಾಯಕರು.</p></div>
+      <div class="card"><div class="ic">⌂</div><h3><span class="en">Real estate</span><span class="kn">ರಿಯಲ್ ಎಸ್ಟೇಟ್</span></h3><p class="en">Houses and flats to rent or buy, and plots, straight from the owners.</p><p class="kn">ಬಾಡಿಗೆ ಅಥವಾ ಖರೀದಿಗೆ ಮನೆ, ಫ್ಲ್ಯಾಟ್ ಮತ್ತು ಪ್ಲಾಟ್‌ಗಳು, ನೇರವಾಗಿ ಮಾಲೀಕರಿಂದ.</p></div>
+      <div class="card"><div class="ic">🍲</div><h3><span class="en">Made at home</span><span class="kn">ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು</span></h3><p class="en">Jolada rotti, pickles, tiffin and cakes from people who work from home. No shop needed.</p><p class="kn">ಮನೆಯಿಂದ ಕೆಲಸ ಮಾಡುವವರಿಂದ ಜೋಳದ ರೊಟ್ಟಿ, ಉಪ್ಪಿನಕಾಯಿ, ಟಿಫಿನ್ ಮತ್ತು ಕೇಕ್. ಅಂಗಡಿ ಬೇಕಿಲ್ಲ.</p></div>
     </div>
   </section>
 
   <section id="how">
-    <h2>How it works</h2>
-    <p class="intro">Three steps, in English or Kannada.</p>
+    <h2><span class="en">How it works</span><span class="kn">ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ</span></h2>
+    <p class="intro"><span class="en">Three steps, in English or Kannada.</span><span class="kn">ಮೂರು ಹಂತಗಳು, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಕನ್ನಡದಲ್ಲಿ.</span></p>
     <div class="grid steps">
-      <div class="card"><span class="n">1</span><h3>Find</h3><p>Browse shops, home cooks and homes near your area, with prices.</p></div>
-      <div class="card"><span class="n">2</span><h3>Connect</h3><p>Send your order or request. It reaches them on WhatsApp or in GoBaz.</p></div>
-      <div class="card"><span class="n">3</span><h3>Deal directly</h3><p>They confirm with you, and you pay them directly by cash or UPI.</p></div>
+      <div class="card"><span class="n">1</span><h3><span class="en">Find</span><span class="kn">ಹುಡುಕಿ</span></h3><p class="en">Browse shops, home cooks and homes near your area, with prices.</p><p class="kn">ನಿಮ್ಮ ಪ್ರದೇಶದ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳನ್ನು ಬೆಲೆಗಳೊಂದಿಗೆ ನೋಡಿ.</p></div>
+      <div class="card"><span class="n">2</span><h3><span class="en">Connect</span><span class="kn">ಸಂಪರ್ಕಿಸಿ</span></h3><p class="en">Send your order or request. It reaches them on WhatsApp or in GoBaz.</p><p class="kn">ನಿಮ್ಮ ಆರ್ಡರ್ ಅಥವಾ ವಿನಂತಿ ಕಳುಹಿಸಿ. ಅದು ಅವರಿಗೆ ವಾಟ್ಸಾಪ್ ಅಥವಾ GoBaz ನಲ್ಲಿ ತಲುಪುತ್ತದೆ.</p></div>
+      <div class="card"><span class="n">3</span><h3><span class="en">Deal directly</span><span class="kn">ನೇರ ವ್ಯವಹಾರ</span></h3><p class="en">They confirm with you, and you pay them directly by cash or UPI.</p><p class="kn">ಅವರು ನಿಮ್ಮೊಂದಿಗೆ ಖಚಿತಪಡಿಸುತ್ತಾರೆ, ನೀವು ನಗದು ಅಥವಾ UPI ಮೂಲಕ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತೀರಿ.</p></div>
     </div>
   </section>
 
   <section id="sell"><div class="sellers">
-    <div><h2>Offer your shop, service or home</h2>
-      <p>Reach customers across Vijayapura. Orders and requests come straight to your WhatsApp and your GoBaz account.</p>
-      <ul><li>Kirana shops and bakeries</li><li>Home businesses: rotti, pickles, tiffin, catering, tailoring, mehendi</li><li>Cooks and helpers who work at customers' homes</li><li>Houses, flats and plots for rent or sale</li></ul></div>
-    <div><a class="cta" href="app/#/sell">List on GoBaz</a></div>
+    <div><h2><span class="en">Offer your shop, service or home</span><span class="kn">ನಿಮ್ಮ ಅಂಗಡಿ, ಸೇವೆ ಅಥವಾ ಮನೆಯನ್ನು ಸೇರಿಸಿ</span></h2>
+      <p class="en">Reach customers across your town. Orders and requests come straight to your WhatsApp and your GoBaz account.</p>
+      <p class="kn">ನಿಮ್ಮ ಊರಿನಾದ್ಯಂತ ಗ್ರಾಹಕರನ್ನು ತಲುಪಿ. ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳು ನೇರವಾಗಿ ನಿಮ್ಮ ವಾಟ್ಸಾಪ್ ಮತ್ತು GoBaz ಖಾತೆಗೆ ಬರುತ್ತವೆ.</p>
+      <ul class="en"><li>Kirana, general and electrical shops</li><li>Restaurants, pizza places, cake shops and bakeries</li><li>Salons, parlours and mehendi artists</li><li>Electricians, plumbers, tailors, cooks and helpers</li><li>Home businesses, and houses, flats and plots for rent or sale</li></ul>
+      <ul class="kn"><li>ಕಿರಾಣಿ, ಜನರಲ್ ಮತ್ತು ಎಲೆಕ್ಟ್ರಿಕಲ್ ಅಂಗಡಿಗಳು</li><li>ಹೋಟೆಲ್, ಪಿಜ್ಜಾ, ಕೇಕ್ ಅಂಗಡಿ ಮತ್ತು ಬೇಕರಿಗಳು</li><li>ಸಲೂನ್, ಪಾರ್ಲರ್ ಮತ್ತು ಮೆಹೆಂದಿ ಕಲಾವಿದರು</li><li>ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್, ಟೈಲರ್, ಅಡುಗೆಯವರು ಮತ್ತು ಸಹಾಯಕರು</li><li>ಮನೆ ಉದ್ಯಮಗಳು, ಮತ್ತು ಬಾಡಿಗೆ ಅಥವಾ ಮಾರಾಟಕ್ಕೆ ಮನೆ, ಫ್ಲ್ಯಾಟ್, ಪ್ಲಾಟ್</li></ul></div>
+    <div><a class="cta" href="app/#/sell"><span class="en">List on GoBaz</span><span class="kn">GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ</span></a></div>
   </div></section>
+
+  <section id="faq">
+    <h2><span class="en">Questions people ask</span><span class="kn">ಜನರು ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು</span></h2>
+    <div class="faq">
+      <details open><summary><span class="en">Do I need to download anything from the Play Store?</span><span class="kn">ಪ್ಲೇ ಸ್ಟೋರ್‌ನಿಂದ ಏನಾದರೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕೇ?</span></summary><p class="en">No. Tap "Get the GoBaz app" and it installs straight from the website, on Android and iPhone. It opens like any other app from your home screen.</p><p class="kn">ಬೇಡ. “GoBaz ಆಪ್ ಪಡೆಯಿರಿ” ಒತ್ತಿದರೆ ವೆಬ್‌ಸೈಟ್‌ನಿಂದಲೇ ಆಂಡ್ರಾಯ್ಡ್ ಮತ್ತು ಐಫೋನ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತದೆ. ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಇತರ ಆಪ್‌ಗಳಂತೆ ತೆರೆಯುತ್ತದೆ.</p></details>
+      <details><summary><span class="en">How do I pay?</span><span class="kn">ಹೇಗೆ ಪಾವತಿಸುವುದು?</span></summary><p class="en">You pay the shop or person directly, by cash or UPI, when they confirm your order. GoBaz never handles your money and takes no commission.</p><p class="kn">ಅವರು ಆರ್ಡರ್ ಖಚಿತಪಡಿಸಿದಾಗ ನೀವು ಅಂಗಡಿ ಅಥವಾ ವ್ಯಕ್ತಿಗೆ ನಗದು ಅಥವಾ UPI ಮೂಲಕ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತೀರಿ. GoBaz ನಿಮ್ಮ ಹಣವನ್ನು ಮುಟ್ಟುವುದಿಲ್ಲ, ಯಾವುದೇ ಕಮಿಷನ್ ಪಡೆಯುವುದಿಲ್ಲ.</p></details>
+      <details><summary><span class="en">Can I list my home business without a shop?</span><span class="kn">ಅಂಗಡಿ ಇಲ್ಲದೆ ಮನೆ ಉದ್ಯಮವನ್ನು ಸೇರಿಸಬಹುದೇ?</span></summary><p class="en">Yes. Rotti, pickles, tiffin, catering, tailoring, mehendi, or cooking at customers' homes: create an account under "List on GoBaz" and add your prices. We check every new listing before it goes live.</p><p class="kn">ಹೌದು. ರೊಟ್ಟಿ, ಉಪ್ಪಿನಕಾಯಿ, ಟಿಫಿನ್, ಅಡುಗೆ, ಟೈಲರಿಂಗ್, ಮೆಹೆಂದಿ ಅಥವಾ ಗ್ರಾಹಕರ ಮನೆಯಲ್ಲಿ ಅಡುಗೆ: “GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ” ಯಲ್ಲಿ ಖಾತೆ ತೆರೆದು ಬೆಲೆಗಳನ್ನು ಸೇರಿಸಿ. ಪ್ರತಿ ಹೊಸ ಪಟ್ಟಿಯನ್ನು ಲೈವ್ ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.</p></details>
+      <details><summary><span class="en">Is it available in Kannada?</span><span class="kn">ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿದೆಯೇ?</span></summary><p class="en">Yes. Tap ಕನ್ನಡ at the top of this page or the app. Phones set to Kannada open in Kannada automatically.</p><p class="kn">ಹೌದು. ಈ ಪುಟ ಅಥವಾ ಆಪ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಭಾಷೆ ಬದಲಿಸಬಹುದು. ಕನ್ನಡಕ್ಕೆ ಹೊಂದಿಸಿದ ಫೋನ್‌ಗಳಲ್ಲಿ ತಾನಾಗಿಯೇ ಕನ್ನಡದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.</p></details>
+      <details><summary><span class="en">Which areas do you cover?</span><span class="kn">ಯಾವ ಪ್ರದೇಶಗಳಲ್ಲಿ ಲಭ್ಯ?</span></summary><p class="en">GoBaz is live in Vijayapura now, and more towns are coming. Want GoBaz in yours? Write to hello.gobaz@gmail.com.</p><p class="kn">GoBaz ಈಗ ವಿಜಯಪುರದಲ್ಲಿ ಲಭ್ಯ, ಇನ್ನಷ್ಟು ಊರುಗಳು ಶೀಘ್ರದಲ್ಲಿ. ನಿಮ್ಮ ಊರಿನಲ್ಲಿ GoBaz ಬೇಕೇ? hello.gobaz@gmail.com ಗೆ ಬರೆಯಿರಿ.</p></details>
+    </div>
+  </section>
+
+  <section class="spread">
+    <div><h2><span class="en">Spread the word</span><span class="kn">ಎಲ್ಲರಿಗೂ ತಿಳಿಸಿ</span></h2><p class="en">Share GoBaz with your family, friends and local shops on WhatsApp.</p><p class="kn">GoBaz ಅನ್ನು ನಿಮ್ಮ ಕುಟುಂಬ, ಸ್ನೇಹಿತರು ಮತ್ತು ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳೊಂದಿಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.</p></div>
+    <a class="cta wa" id="wa" href="#" target="_blank" rel="noopener"><span class="en">Share on WhatsApp</span><span class="kn">ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ</span></a>
+  </section>
 
   <footer>
     <a class="logo" href="./" style="font-size:20px"><span><span class="g">Go</span><span class="b">Baz</span></span></a>
-    <p>Your town's bazaar, on the go · ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ · Vijayapura, Karnataka · go2bazar.in</p>
-    <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Contact: <a href="mailto:hello@go2bazar.in">hello@go2bazar.in</a></p>
+    <p>Your bazaar, one tap away · ನಿಮ್ಮ ಬಜಾರ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ · Vijayapura, Karnataka · go2bazar.in</p>
+    <p><a href="privacy.html"><span class="en">Privacy</span><span class="kn">ಗೌಪ್ಯತೆ</span></a> · <a href="terms.html"><span class="en">Terms</span><span class="kn">ನಿಯಮಗಳು</span></a> · <span class="en">Contact</span><span class="kn">ಸಂಪರ್ಕ</span>: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a></p>
   </footer>
 </div>
+<a class="sticky" href="app/?install=1"><span class="en">📲 Get the GoBaz app</span><span class="kn">📲 GoBaz ಆಪ್ ಪಡೆಯಿರಿ</span></a>
+<script>
+  // Switch language; the app on this site reads the same setting, so it opens in the chosen language.
+  function setLang() {
+    var l = document.documentElement.getAttribute("data-l") === "kn" ? "en" : "kn";
+    document.documentElement.setAttribute("data-l", l); document.documentElement.lang = l;
+    try { localStorage.setItem("lang", JSON.stringify(l)); } catch (e) {}
+  }
+  // WhatsApp share message in both languages
+  document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(
+    "GoBaz: Vijayapura's shops, home cooks, helpers and homes in one app.\nGoBaz: ವಿಜಯಪುರದ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು, ಸಹಾಯಕರು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ.\nhttps://go2bazar.in");
+  (function () { var b = document.querySelector('.sticky'), h = document.querySelector('.hero .cta');
+    if (!b || !h || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) { b.classList.toggle('show', !e[0].isIntersecting); }).observe(h); })();
+</script>
 </body>
 </html>

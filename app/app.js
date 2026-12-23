@@ -8,10 +8,10 @@
                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
 
   // ---------- language ----------
-  let lang = LS.get("lang", "en");
+  let lang = LS.get("lang", /^kn\b/i.test(navigator.language || "") ? "kn" : "en");
   const T = {
     en: {
-      tagline: "Your town's bazaar, on the go", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area", allAreas: "All areas", chooseCity: "Choose your city", moreCities: "More cities are coming soon. Want GoBaz in your town? Tell us at hello@go2bazar.in", nearArea: "Showing", liveCity: "Live",
+      tagline: "Your bazaar, one tap away", search: "Search", searchPh: "Search rotti, rice, pickles, houses…", allCity: "All of Vijayapura", chooseArea: "Choose your area", allAreas: "All areas", chooseCity: "Choose your city", moreCities: "More cities are coming soon. Want GoBaz in your town? Tell us at hello@go2bazar.in", nearArea: "Showing", liveCity: "Live",
       shopBy: "Shop by category", popular: "Popular searches", shops: "Shops and services", noResults: "Nothing found. Try another word.",
       o1T: "Sell on GoBaz", o1S: "Offer your shop, service or home to customers across Vijayapura.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
       o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Local people", payDirect: "Deal directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
@@ -33,6 +33,11 @@
       today: "Today", tomorrow: "Tomorrow", thisWeek: "This week", later: "Later", sent: "Request sent!",
       sentP: "They see your request in their GoBaz account and will call or message you.", sendReq: "Send request", orDirect: "Or contact them directly", contactPref: "How should they contact you?", byCall: "Phone call", byWa: "WhatsApp", question: "Have a question?", questionS: "Send a message to the shop. They see it in GoBaz.", sendMsg: "Send message", newReq: "New", replied: "Replied", closed: "Closed", markReplied: "Mark replied", markClosed: "Close", newCount: "new requests", newOne: "new request", call: "Call", interested: "I'm interested",
       fssai: "Home food sellers show their FSSAI basic registration once approved.",
+      mobile: "Mobile number", mobileH: "10 digits, the number you use for WhatsApp", pin: "6-digit PIN", pin2: "Type the PIN again", pinH: "Choose any 6 numbers and remember them. You use this PIN to log in.",
+      forgot: "Forgot your PIN?", forgotNoWa: "Ask the GoBaz team to give you a new PIN.", pinMismatch: "The two PINs are not the same.", pinBad: "Your PIN must be exactly 6 digits.", mobBad: "Enter your 10-digit mobile number.",
+      phoneTaken: "This mobile number already has a GoBaz account. Log in, or ask GoBaz for a new PIN.", wrongPin: "Wrong mobile number or PIN.",
+      helpT: "Finding this hard?", helpP: "Send your shop name, photos, timings and prices on WhatsApp. The GoBaz team will list it for you, free.", helpBtn: "Send details on WhatsApp",
+      helpMsg: "Hello GoBaz, please list my business.\nName:\nCategory:\nArea:\nOpening hours:\nPrices or price list:\n(I will send photos here)", forgotMsg: "Hello GoBaz, I forgot my PIN. Please send me a new one. My mobile number: ",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
       whatSell: "What do you want to list?", kShop: "Shop", kShopS: "Kirana, bakery, store", kHome: "Home business", kHomeS: "No shop needed",
@@ -47,18 +52,28 @@
       inStock: "In stock", accept: "Accept", ready: "Ready", done: "Done", cancel: "Cancel",
       title: "Title (e.g. 2 BHK house)", deal: "Type", priceProp: "Price (₹)", size: "Size (sq ft)", beds: "Bedrooms",
       photos: "Photos (up to 6)", photo: "Photo (optional)", required: "Please fill the required fields.", loadErr: "Could not load. Check your internet and try again.",
-      inst: "Install app", instT: "Get the GoBaz app", instS: "One tap. No Play Store, no download, works like a normal app.", instNow: "Install now", later: "Not now",
+      inst: "Install app", instT: "Get the GoBaz app", instS: "One tap. No Play Store, no download, works like a normal app.", instNow: "Install now", notNow: "Not now",
       iosT: "Add GoBaz to your Home Screen", ios1: "Tap the Share button", ios1s: "at the bottom of Safari (square with an arrow)", ios2: "Choose “Add to Home Screen”", ios2s: "scroll down the list if you don't see it", ios3: "Tap “Add”", ios3s: "GoBaz now opens like an app from your Home Screen",
       andT: "Install GoBaz", and1: "Tap the menu ⋮", and1s: "top right of your browser", and2: "Choose “Install app” or “Add to Home screen”", and3: "Tap “Install”",
       wvT: "Open in your browser first", wvP: "Apps can't be installed from inside WhatsApp, Instagram or Facebook. Open this page in Chrome (Android) or Safari (iPhone), then tap Install again.", copy: "Copy link", copied: "Link copied", installed: "GoBaz is installed. Find it on your home screen.", already: "You're already using the GoBaz app.",
+      openNow: "Open now", closedNow: "Closed", till: "till", opens: "opens", byAppt: "By appointment", everyDay: "Every day", monSat: "Mon–Sat",
+      d_mon: "Mon", d_tue: "Tue", d_wed: "Wed", d_thu: "Thu", d_fri: "Fri", d_sat: "Sat", d_sun: "Sun", onRequest: "Price on request",
+      sampleB: "Sample", sampleT: "This is a sample listing", sampleP: "It shows how GoBaz works. Real shops and services are being added now.",
+      ownOne: "Run a business like this?", bookT: "Request a booking", callbackT: "Request a callback",
+      kVisit: "Service at homes", kVisitS: "Electrician, cook, beauty…", fBiz: "Your business", fHours: "Opening hours", fPrice: "How do you show prices?", fMore: "More details",
+      chooseCat: "Choose a category", howWork: "How do you work?", w_shop: "Shop or office", w_home: "From my home", w_visit: "At customers' homes",
+      tagPh: "e.g. Fresh cakes for every occasion", opensAt: "Opens at", closesAt: "Closes at", byApptL: "By appointment only (no fixed hours)",
+      pt_list: "Price list", pt_listS: "Add your items or services with prices after this step", pt_from: "Starting price", pt_fromS: "Show a 'from' price, e.g. from ₹200",
+      startPrice: "Starting price", pt_request: "Price on request", pt_requestS: "Customers ask you for a quote or a callback",
+      share: "Share", shareApp: "Share GoBaz with friends", shareShop: "Share your page with customers", shareMsgApp: "I found GoBaz: Vijayapura's shops, home cooks, helpers and homes in one app.", shareMsgItem: "Have a look at this on GoBaz:", linkCopied: "Link copied. Paste it in WhatsApp.",
       soonT: "GoBaz is launching soon in Vijayapura", soonP: "Shops, home cooks and homes are joining now. Check back soon.", free: "Local shops, services and homes in one app", payNote: "You pay the shop directly. GoBaz takes no commission.", introT: "Welcome to GoBaz", introP: "Vijayapura's shops, home cooks, helpers and homes in one app. Find what you need and deal directly.", introOk: "Got it", empty: "Nothing here yet.", mode: "Delivery or pickup?",
     },
     kn: {
-      tagline: "ನಿಮ್ಮ ಊರಿನ ಬಜಾರ್, ನಿಮ್ಮ ಕೈಯಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ", allAreas: "ಎಲ್ಲಾ ಪ್ರದೇಶಗಳು", chooseCity: "ನಿಮ್ಮ ನಗರ ಆಯ್ಕೆಮಾಡಿ", moreCities: "ಇನ್ನಷ್ಟು ನಗರಗಳು ಶೀಘ್ರದಲ್ಲೇ. ನಿಮ್ಮ ಊರಿನಲ್ಲಿ GoBaz ಬೇಕೇ? hello@go2bazar.in ಗೆ ತಿಳಿಸಿ", nearArea: "ತೋರಿಸುತ್ತಿದೆ", liveCity: "ಲೈವ್",
+      tagline: "ನಿಮ್ಮ ಬಜಾರ್, ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ", search: "ಹುಡುಕಿ", searchPh: "ರೊಟ್ಟಿ, ಅಕ್ಕಿ, ಉಪ್ಪಿನಕಾಯಿ, ಮನೆ ಹುಡುಕಿ…", allCity: "ಇಡೀ ವಿಜಯಪುರ", chooseArea: "ನಿಮ್ಮ ಪ್ರದೇಶ ಆಯ್ಕೆಮಾಡಿ", allAreas: "ಎಲ್ಲಾ ಪ್ರದೇಶಗಳು", chooseCity: "ನಿಮ್ಮ ನಗರ ಆಯ್ಕೆಮಾಡಿ", moreCities: "ಇನ್ನಷ್ಟು ನಗರಗಳು ಶೀಘ್ರದಲ್ಲೇ. ನಿಮ್ಮ ಊರಿನಲ್ಲಿ GoBaz ಬೇಕೇ? hello@go2bazar.in ಗೆ ತಿಳಿಸಿ", nearArea: "ತೋರಿಸುತ್ತಿದೆ", liveCity: "ಲೈವ್",
       shopBy: "ವಿಭಾಗಗಳು", popular: "ಜನಪ್ರಿಯ ಹುಡುಕಾಟಗಳು", shops: "ಅಂಗಡಿಗಳು ಮತ್ತು ಸೇವೆಗಳು", noResults: "ಏನೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ.",
       o1T: "GoBaz ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ", o1S: "ನಿಮ್ಮ ಅಂಗಡಿ, ಸೇವೆ ಅಥವಾ ಮನೆಯನ್ನು ವಿಜಯಪುರದ ಗ್ರಾಹಕರಿಗೆ ನೀಡಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
       o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಸ್ಥಳೀಯ ಜನರು", payDirect: "ನೇರ ವ್ಯವಹಾರ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
-      estate: "ಮನೆ ಮತ್ತು ಜಾಗ", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
+      estate: "ರಿಯಲ್ ಎಸ್ಟೇಟ್", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
       beauty: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
       shopsNear: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು", homeNear: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
       newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ",
@@ -76,6 +91,11 @@
       today: "ಇಂದು", tomorrow: "ನಾಳೆ", thisWeek: "ಈ ವಾರ", later: "ನಂತರ", sent: "ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ!",
       sentP: "ಮಾರಾಟಗಾರರು ನಿಮ್ಮ ವಿನಂತಿಯನ್ನು GoBaz ನಲ್ಲಿ ನೋಡಿ ನಿಮಗೆ ಕರೆ ಅಥವಾ ಸಂದೇಶ ಮಾಡುತ್ತಾರೆ.", sendReq: "ವಿನಂತಿ ಕಳುಹಿಸಿ", orDirect: "ಅಥವಾ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ", contactPref: "ಹೇಗೆ ಸಂಪರ್ಕಿಸಬೇಕು?", byCall: "ಫೋನ್ ಕರೆ", byWa: "ವಾಟ್ಸಾಪ್", question: "ಪ್ರಶ್ನೆ ಇದೆಯೇ?", questionS: "ಅಂಗಡಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಅವರು GoBaz ನಲ್ಲಿ ನೋಡುತ್ತಾರೆ.", sendMsg: "ಸಂದೇಶ ಕಳುಹಿಸಿ", newReq: "ಹೊಸದು", replied: "ಉತ್ತರಿಸಲಾಗಿದೆ", closed: "ಮುಗಿದಿದೆ", markReplied: "ಉತ್ತರಿಸಿದೆ", markClosed: "ಮುಚ್ಚಿ", newCount: "ಹೊಸ ವಿನಂತಿಗಳು", newOne: "ಹೊಸ ವಿನಂತಿ", call: "ಕರೆ ಮಾಡಿ", interested: "ನನಗೆ ಆಸಕ್ತಿ ಇದೆ",
       fssai: "ಮನೆ ಆಹಾರ ಮಾರಾಟಗಾರರು ಅನುಮೋದನೆಯ ನಂತರ FSSAI ನೋಂದಣಿ ತೋರಿಸುತ್ತಾರೆ.",
+      mobile: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ", mobileH: "10 ಅಂಕಿ, ನೀವು ವಾಟ್ಸಾಪ್‌ಗೆ ಬಳಸುವ ಸಂಖ್ಯೆ", pin: "6 ಅಂಕಿಯ ಪಿನ್", pin2: "ಪಿನ್ ಮತ್ತೊಮ್ಮೆ ಹಾಕಿ", pinH: "ಯಾವುದಾದರೂ 6 ಅಂಕಿಗಳನ್ನು ಆರಿಸಿ ಮತ್ತು ನೆನಪಿಡಿ. ಲಾಗಿನ್ ಮಾಡಲು ಈ ಪಿನ್ ಬಳಸುತ್ತೀರಿ.",
+      forgot: "ಪಿನ್ ಮರೆತಿರಾ?", forgotNoWa: "ಹೊಸ ಪಿನ್‌ಗಾಗಿ GoBaz ತಂಡವನ್ನು ಕೇಳಿ.", pinMismatch: "ಎರಡೂ ಪಿನ್‌ಗಳು ಒಂದೇ ಆಗಿಲ್ಲ.", pinBad: "ಪಿನ್ ನಿಖರವಾಗಿ 6 ಅಂಕಿ ಇರಬೇಕು.", mobBad: "ನಿಮ್ಮ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ.",
+      phoneTaken: "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಈಗಾಗಲೇ GoBaz ಖಾತೆ ಇದೆ. ಲಾಗಿನ್ ಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪಿನ್‌ಗಾಗಿ GoBaz ಕೇಳಿ.", wrongPin: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಿನ್ ತಪ್ಪಾಗಿದೆ.",
+      helpT: "ಕಷ್ಟವಾಗುತ್ತಿದೆಯೇ?", helpP: "ನಿಮ್ಮ ಅಂಗಡಿಯ ಹೆಸರು, ಫೋಟೋ, ಸಮಯ ಮತ್ತು ಬೆಲೆಗಳನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ. GoBaz ತಂಡ ಉಚಿತವಾಗಿ ಸೇರಿಸುತ್ತದೆ.", helpBtn: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿವರ ಕಳುಹಿಸಿ",
+      helpMsg: "ನಮಸ್ಕಾರ GoBaz, ದಯವಿಟ್ಟು ನನ್ನ ವ್ಯಾಪಾರವನ್ನು ಸೇರಿಸಿ.\nಹೆಸರು:\nವಿಭಾಗ:\nಏರಿಯಾ:\nಸಮಯ:\nಬೆಲೆಗಳು:\n(ಫೋಟೋಗಳನ್ನು ಇಲ್ಲಿ ಕಳುಹಿಸುತ್ತೇನೆ)", forgotMsg: "ನಮಸ್ಕಾರ GoBaz, ನನ್ನ ಪಿನ್ ಮರೆತಿದ್ದೇನೆ. ಹೊಸ ಪಿನ್ ಕಳುಹಿಸಿ. ನನ್ನ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ: ",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
       haveAcc: "ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", noAcc: "ಹೊಸಬರೇ? ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ",
       whatSell: "ಏನನ್ನು ಸೇರಿಸಬೇಕು?", kShop: "ಅಂಗಡಿ", kShopS: "ಕಿರಾಣಿ, ಬೇಕರಿ", kHome: "ಮನೆ ಉದ್ಯಮ", kHomeS: "ಅಂಗಡಿ ಬೇಕಿಲ್ಲ",
@@ -90,16 +110,59 @@
       inStock: "ಲಭ್ಯವಿದೆ", accept: "ಒಪ್ಪಿಕೊಳ್ಳಿ", ready: "ಸಿದ್ಧ", done: "ಮುಗಿದಿದೆ", cancel: "ರದ್ದು",
       title: "ಶೀರ್ಷಿಕೆ (ಉದಾ. 2 BHK ಮನೆ)", deal: "ವಿಧ", priceProp: "ಬೆಲೆ (₹)", size: "ಅಳತೆ (ಚ.ಅಡಿ)", beds: "ಕೋಣೆಗಳು",
       photos: "ಫೋಟೋಗಳು (6 ವರೆಗೆ)", photo: "ಫೋಟೋ (ಐಚ್ಛಿಕ)", required: "ಅಗತ್ಯ ವಿವರಗಳನ್ನು ತುಂಬಿರಿ.", loadErr: "ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.",
-      inst: "ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", instT: "GoBaz ಆಪ್ ಪಡೆಯಿರಿ", instS: "ಒಂದೇ ಟ್ಯಾಪ್. ಪ್ಲೇ ಸ್ಟೋರ್ ಬೇಕಿಲ್ಲ, ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.", instNow: "ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", later: "ನಂತರ",
+      inst: "ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", instT: "GoBaz ಆಪ್ ಪಡೆಯಿರಿ", instS: "ಒಂದೇ ಟ್ಯಾಪ್. ಪ್ಲೇ ಸ್ಟೋರ್ ಬೇಕಿಲ್ಲ, ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.", instNow: "ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", notNow: "ಈಗ ಬೇಡ",
       iosT: "GoBaz ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", ios1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ios1s: "Safari ಕೆಳಭಾಗದಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ios2: "“Add to Home Screen” ಆಯ್ಕೆಮಾಡಿ", ios2s: "ಕಾಣದಿದ್ದರೆ ಪಟ್ಟಿಯನ್ನು ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ", ios3: "“Add” ಒತ್ತಿ", ios3s: "ಈಗ GoBaz ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ",
       andT: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", and1: "ಮೆನು ⋮ ಒತ್ತಿ", and1s: "ಬ್ರೌಸರ್‌ನ ಮೇಲಿನ ಬಲಭಾಗ", and2: "“Install app” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ", and3: "“Install” ಒತ್ತಿ",
       wvT: "ಮೊದಲು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", wvP: "ವಾಟ್ಸಾಪ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಅಥವಾ ಫೇಸ್‌ಬುಕ್ ಒಳಗಿನಿಂದ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome (ಆಂಡ್ರಾಯ್ಡ್) ಅಥವಾ Safari (ಐಫೋನ್) ನಲ್ಲಿ ತೆರೆದು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿ.", copy: "ಲಿಂಕ್ ನಕಲಿಸಿ", copied: "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ", installed: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನೋಡಿ.", already: "ನೀವು ಈಗಾಗಲೇ GoBaz ಆಪ್ ಬಳಸುತ್ತಿದ್ದೀರಿ.",
+      openNow: "ಈಗ ತೆರೆದಿದೆ", closedNow: "ಮುಚ್ಚಿದೆ", till: "ವರೆಗೆ", opens: "ತೆರೆಯುವ ಸಮಯ", byAppt: "ಮುಂಚಿತ ಬುಕಿಂಗ್ ಮೇಲೆ", everyDay: "ಪ್ರತಿದಿನ", monSat: "ಸೋಮ–ಶನಿ",
+      d_mon: "ಸೋಮ", d_tue: "ಮಂಗಳ", d_wed: "ಬುಧ", d_thu: "ಗುರು", d_fri: "ಶುಕ್ರ", d_sat: "ಶನಿ", d_sun: "ಭಾನು", onRequest: "ಬೆಲೆ ಕೇಳಿ ತಿಳಿಯಿರಿ",
+      sampleB: "ಮಾದರಿ", sampleT: "ಇದು ಮಾದರಿ ಪಟ್ಟಿ", sampleP: "GoBaz ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ನಿಜವಾದ ಅಂಗಡಿಗಳು ಮತ್ತು ಸೇವೆಗಳನ್ನು ಈಗ ಸೇರಿಸಲಾಗುತ್ತಿದೆ.",
+      ownOne: "ಇಂತಹ ಉದ್ಯಮ ನಿಮ್ಮದೇ?", bookT: "ಬುಕಿಂಗ್ ವಿನಂತಿಸಿ", callbackT: "ಕರೆ ಮಾಡಲು ವಿನಂತಿಸಿ",
+      kVisit: "ಮನೆಗಳಿಗೆ ಸೇವೆ", kVisitS: "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಅಡುಗೆ, ಸೌಂದರ್ಯ…", fBiz: "ನಿಮ್ಮ ಉದ್ಯಮ", fHours: "ತೆರೆಯುವ ಸಮಯ", fPrice: "ಬೆಲೆ ಹೇಗೆ ತೋರಿಸುತ್ತೀರಿ?", fMore: "ಇನ್ನಷ್ಟು ವಿವರ",
+      chooseCat: "ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ", howWork: "ನೀವು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತೀರಿ?", w_shop: "ಅಂಗಡಿ ಅಥವಾ ಕಚೇರಿ", w_home: "ನನ್ನ ಮನೆಯಿಂದ", w_visit: "ಗ್ರಾಹಕರ ಮನೆಗೆ ಹೋಗಿ",
+      tagPh: "ಉದಾ. ಪ್ರತಿ ಸಂದರ್ಭಕ್ಕೂ ತಾಜಾ ಕೇಕ್", opensAt: "ತೆರೆಯುವ ಸಮಯ", closesAt: "ಮುಚ್ಚುವ ಸಮಯ", byApptL: "ಮುಂಚಿತ ಬುಕಿಂಗ್ ಮೇಲೆ ಮಾತ್ರ (ನಿಗದಿತ ಸಮಯವಿಲ್ಲ)",
+      pt_list: "ದರ ಪಟ್ಟಿ", pt_listS: "ಈ ಹಂತದ ನಂತರ ನಿಮ್ಮ ವಸ್ತು ಅಥವಾ ಸೇವೆಗಳನ್ನು ಬೆಲೆಯೊಂದಿಗೆ ಸೇರಿಸಿ", pt_from: "ಆರಂಭಿಕ ಬೆಲೆ", pt_fromS: "'ಇಂದ' ಬೆಲೆ ತೋರಿಸಿ, ಉದಾ. ₹200 ಇಂದ",
+      startPrice: "ಆರಂಭಿಕ ಬೆಲೆ", pt_request: "ಬೆಲೆ ಕೇಳಿ ತಿಳಿಯಿರಿ", pt_requestS: "ಗ್ರಾಹಕರು ನಿಮ್ಮಿಂದ ದರ ಅಥವಾ ಕರೆ ಕೇಳುತ್ತಾರೆ",
+      share: "ಹಂಚಿಕೊಳ್ಳಿ", shareApp: "GoBaz ಅನ್ನು ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ", shareShop: "ನಿಮ್ಮ ಪುಟವನ್ನು ಗ್ರಾಹಕರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ", shareMsgApp: "GoBaz ನೋಡಿ: ವಿಜಯಪುರದ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು, ಸಹಾಯಕರು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ.", shareMsgItem: "GoBaz ನಲ್ಲಿ ಇದನ್ನು ನೋಡಿ:", linkCopied: "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ. ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಅಂಟಿಸಿ.",
       soonT: "GoBaz ಶೀಘ್ರದಲ್ಲೇ ವಿಜಯಪುರದಲ್ಲಿ", soonP: "ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು ಮತ್ತು ಮನೆಗಳು ಈಗ ಸೇರುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದಲ್ಲಿ ಮತ್ತೆ ನೋಡಿ.", free: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ", payNote: "ನೀವು ಅಂಗಡಿಗೆ ನೇರವಾಗಿ ಪಾವತಿಸುತ್ತೀರಿ. GoBaz ಯಾವುದೇ ಕಮಿಷನ್ ಪಡೆಯುವುದಿಲ್ಲ.", introT: "GoBaz ಗೆ ಸ್ವಾಗತ", introP: "ವಿಜಯಪುರದ ಅಂಗಡಿಗಳು, ಮನೆ ಅಡುಗೆಯವರು, ಸಹಾಯಕರು ಮತ್ತು ಮನೆಗಳು ಒಂದೇ ಆಪ್‌ನಲ್ಲಿ. ಬೇಕಾದ್ದನ್ನು ಹುಡುಕಿ, ಅವರೊಂದಿಗೆ ನೇರವಾಗಿ ವ್ಯವಹರಿಸಿ.", introOk: "ಸರಿ", empty: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.", mode: "ತಲುಪಿಸಬೇಕೇ ಅಥವಾ ಬಂದು ತೆಗೆದುಕೊಳ್ಳುವಿರಾ?",
     },
   };
   const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
   const CAT = { grocery: "grocery", bakery: "Bakery", home_food: "homeFood", pickles: "pickles", catering: "catering", tailoring: "tailoring", mehendi: "Mehendi", beauty: "beauty", other: "Other" };
-  const catName = (c) => t(CAT[c] || c);
+  // Five main groups (like Justdial / Urban Company / Swiggy group theirs). "Made at home" is a cross-cutting filter.
+  const GROUPS = [
+    { id: "shops", icon: "cart", tone: "t-gr", en: "Grocery & shops", kn: "ದಿನಸಿ ಮತ್ತು ಅಂಗಡಿಗಳು", subs: ["grocery", "general", "electrical"] },
+    { id: "food", icon: "food", tone: "t-or", en: "Food & cakes", kn: "ಆಹಾರ ಮತ್ತು ಕೇಕ್", subs: ["restaurant", "cakes", "home_food", "pickles", "catering"], alias: { bakery: "cakes" } },
+    { id: "beauty", icon: "scissors", tone: "t-pk", en: "Beauty & salon", kn: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", subs: ["salon", "beauty", "mehendi"] },
+    { id: "services", icon: "tool", tone: "t-vi", en: "Home services", kn: "ಮನೆ ಸೇವೆಗಳು", subs: ["repairs", "tailoring", "cook", "other"] },
+    { id: "homes", icon: "house", tone: "t-bl", en: "Real estate", kn: "ರಿಯಲ್ ಎಸ್ಟೇಟ್", href: "#/property" },
+  ];
+  const SUBS = {
+    grocery: ["Kirana & grocery", "ಕಿರಾಣಿ ಮತ್ತು ದಿನಸಿ"], general: ["General stores", "ಜನರಲ್ ಸ್ಟೋರ್"], electrical: ["Electricals & electronics", "ಎಲೆಕ್ಟ್ರಿಕಲ್ಸ್"],
+    restaurant: ["Restaurants & pizza", "ಹೋಟೆಲ್ ಮತ್ತು ಪಿಜ್ಜಾ"], cakes: ["Cakes & bakery", "ಕೇಕ್ ಮತ್ತು ಬೇಕರಿ"], bakery: ["Cakes & bakery", "ಕೇಕ್ ಮತ್ತು ಬೇಕರಿ"],
+    home_food: ["Home food & rotti", "ಮನೆ ಅಡುಗೆ ಮತ್ತು ರೊಟ್ಟಿ"], pickles: ["Pickles & snacks", "ಉಪ್ಪಿನಕಾಯಿ ಮತ್ತು ತಿಂಡಿ"], catering: ["Function catering", "ಸಮಾರಂಭದ ಅಡುಗೆ"],
+    salon: ["Salon & parlour", "ಸಲೂನ್ ಮತ್ತು ಪಾರ್ಲರ್"], beauty: ["Beauty at home", "ಮನೆಯಲ್ಲೇ ಸೌಂದರ್ಯ ಸೇವೆ"], mehendi: ["Mehendi", "ಮೆಹೆಂದಿ"],
+    repairs: ["Electrician, plumber & repairs", "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್, ಪ್ಲಂಬರ್ ಮತ್ತು ರಿಪೇರಿ"], tailoring: ["Tailoring", "ಟೈಲರಿಂಗ್"], cook: ["Cooks & helpers", "ಅಡುಗೆಯವರು ಮತ್ತು ಸಹಾಯಕರು"], other: ["Other services", "ಇತರ ಸೇವೆಗಳು"],
+  };
+  const catName = (c) => (SUBS[c] ? SUBS[c][lang === "kn" ? 1 : 0] : t(CAT[c] || c));
+  const gName = (g) => (lang === "kn" ? g.kn : g.en);
+  const groupOf = (c) => GROUPS.find((g) => g.subs && (g.subs.includes(c) || (g.alias && g.alias[c])));
+  const inGroup = (g, c) => g.subs.includes(c) || !!(g.alias && g.alias[c]);
+  // Shops whose products have fixed prices get a cart; services get "request / book".
+  const ORDERABLE = ["grocery", "general", "electrical", "restaurant", "cakes", "bakery", "pickles"];
+  const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  const hm = (x) => { const [h, m] = String(x || "").split(":").map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
+  const fmtTime = (x) => { const v = hm(x); if (v == null) return ""; let h = Math.floor(v / 60), m = v % 60; const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return h + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap; };
+  const openState = (s) => {
+    if (s.by_appointment) return { cls: "grey", text: t("byAppt") };
+    const o = hm(s.open_time), c = hm(s.close_time); if (o == null || c == null) return null;
+    const now = new Date(), d = DAYS[now.getDay()], mins = now.getHours() * 60 + now.getMinutes();
+    const days = s.days && s.days.length ? s.days : DAYS;
+    const open = days.includes(d) && (c > o ? mins >= o && mins < c : mins >= o || mins < c);
+    return open ? { cls: "", text: t("openNow") + " · " + t("till") + " " + fmtTime(s.close_time) } : { cls: "grey", text: t("closedNow") + " · " + t("opens") + " " + fmtTime(s.open_time) };
+  };
+  const daysText = (s) => { const d = s.days || []; if (!d.length || d.length === 7) return t("everyDay"); if (d.length === 6 && !d.includes("sun")) return t("monSat"); return d.map((x) => t("d_" + x)).join(", "); };
+  const priceLabel = (s) => s.price_type === "request" ? t("onRequest") : (s.price_from || "");
 
   // ---------- icons (inline SVG, no external files) ----------
   const ICONS = {
@@ -120,6 +183,8 @@
     shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
     chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
   };
   const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
   const LOGO = `<span class="logo"><span class="g">Go</span><span class="b">Baz</span></span>`;
@@ -162,6 +227,8 @@
   };
   const shopBadges = (s) => {
     const b = [];
+    if (s.sample) b.push(`<span class="bd sample">${t("sampleB")}</span>`);
+    const os = openState(s); if (os) b.push(`<span class="bd ${os.cls}">${esc(os.text)}</span>`);
     if (s.kind === "visit" || s.comes_home) b.push(`<span class="bd">${t("comesHome")}</span>`);
     if (s.kind === "home") b.push(`<span class="bd o">${t("worksHome")}</span>`);
     if (s.kind === "shop" && s.delivery) b.push(`<span class="bd">${t("delivery")}</span>`);
@@ -172,15 +239,35 @@
   };
   const shopCard = (s) => `<a class="card" href="#/shop/${s.id}"><div class="head">${avatar(s)}
     <div style="flex:1"><div class="t">${esc(s.name)}</div><div class="m">${esc(s.tagline)}</div>
-    <div class="m">${esc(s.area)}${s.note ? " · " + esc(s.note) : ""}${s.hours ? " · " + esc(s.hours) : ""}</div></div>
-    ${s.price_from ? `<div class="price">${esc(s.price_from)}</div>` : ""}</div>${shopBadges(s)}</a>`;
+    <div class="m">${esc(catName(s.category))} · ${esc(s.area)}${s.note ? " · " + esc(s.note) : ""}</div></div>
+    ${priceLabel(s) ? `<div class="price">${esc(priceLabel(s))}</div>` : ""}</div>${shopBadges(s)}</a>`;
   const propPrice = (p) => money(p.price) + (p.price_unit === "month" ? " " + t("perMonth") : "");
   const propCard = (p) => `<a class="card" href="#/property/${p.id}"><div class="head">
     ${p.photos && p.photos.length ? `<span class="av" style="width:64px;height:64px"><img src="${esc(fileUrl(p, p.photos[0], "600x400"))}" alt=""></span>` : `<span class="av" style="width:64px;height:64px">${icon("house")}</span>`}
-    <div style="flex:1"><span class="bd o">${t(p.deal)}</span><div class="t" style="margin-top:4px">${esc(p.title)}</div>
+    <div style="flex:1"><span class="bd o">${t(p.deal)}</span>${p.sample ? ` <span class="bd sample">${t("sampleB")}</span>` : ""}<div class="t" style="margin-top:4px">${esc(p.title)}</div>
     <div class="m">${esc(p.area)}${p.size_sqft ? " · " + p.size_sqft.toLocaleString("en-IN") + " " + t("sqft") : ""}</div>
     <div style="font-weight:700;color:var(--orange-dark)">${propPrice(p)}</div></div></div></a>`;
   const list = (c, o) => pb.collection(c).getList(1, (o && o.per) || 50, Object.assign({ sort: "-created" }, o || {}));
+
+  // ---------- share + quick actions ----------
+  const appUrl = (hash) => "https://go2bazar.in/app/" + (hash || "");
+  ICONS.share = '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>';
+  ICONS.phone = '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>';
+  BZ.share = async (text, hash) => {
+    const url = appUrl(hash);
+    if (navigator.share) { try { await navigator.share({ title: "GoBaz", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);   // WhatsApp share sheet
+  };
+  const quick = (num, shareText, hash, sample) => `<div class="quick">
+    ${sample ? "" : `<a class="qa" href="tel:+${esc(waNum(num))}">${icon("phone")}<span>${t("call")}</span></a>
+    <a class="qa" href="${esc(waLink(num, "Hello, I found you on GoBaz."))}" target="_blank" rel="noopener">${icon("chat")}<span>WhatsApp</span></a>`}
+    <button class="qa" onclick='BZ.share(${JSON.stringify(shareText).replace(/'/g, "&#39;")}, "${hash}")'>${icon("share")}<span>${t("share")}</span></button></div>`;
+  const infoRow = (s) => `<div class="info">
+    <div>${icon("tag")}<span>${esc(catName(s.category))}${priceLabel(s) ? " · <b>" + esc(priceLabel(s)) + "</b>" : ""}</span></div>
+    ${s.open_time || s.by_appointment ? `<div>${icon("clock")}<span>${s.by_appointment ? t("byAppt") : esc(fmtTime(s.open_time) + " – " + fmtTime(s.close_time))} · ${esc(daysText(s))}</span></div>` : ""}
+    <div>${icon("pin")}<span>${esc(s.area)}, ${esc(cityName())}</span></div></div>`;
+  const sampleNote = () => `<div class="note sample-note"><b>${t("sampleT")}</b><br>${t("sampleP")}</div>`;
+  const skeleton = (n) => `<main>${Array.from({ length: n || 4 }, () => `<div class="card sk"><div class="head"><span class="av"></span><div style="flex:1"><div class="ln"></div><div class="ln s"></div></div></div></div>`).join("")}</main>`;
 
   // ---------- cart (kept on the phone) ----------
   const cartOf = (shopId) => LS.get("cart:" + shopId, {});
@@ -191,10 +278,10 @@
   const areaChip = (back) => `<a class="chip ${myArea() ? "on" : ""}" href="#/area?back=${encodeURIComponent(back)}">${icon("pin")}${esc(myArea() || t("allAreas"))} ▾</a>`;
   const byArea = (arr) => { const a = myArea().toLowerCase(); return a ? [...arr].sort((x, y) => (y.area.toLowerCase() === a) - (x.area.toLowerCase() === a)) : arr; };
   async function home() {
-    page(homeTop() + `<main class="loading">…</main>` + nav("home"));
+    page(homeTop() + skeleton(4) + nav("home"));
     try {
       const [shops, homes, props] = await Promise.all([
-        list("shops", { filter: "status='approved' && kind='shop'", per: 20 }),
+        list("shops", { filter: "status='approved' && kind='shop'", per: 30 }),
         list("shops", { filter: "status='approved' && kind!='shop'", per: 20 }),
         list("properties", { filter: "status='approved'", per: 3 }),
       ]);
@@ -212,14 +299,10 @@
         ${installCard()}
         <h2>${t("shopBy")}</h2>
         <div class="cats">
-          ${cat("#/grocery", "cart", "t-gr", t("grocery"), "")}
-          ${cat("#/property", "house", "t-bl", t("estate"), "")}
-          ${cat("#/homemade", "pot", "t-or", t("homemade"), "")}
-          ${cat("", "scissors", "t-pk", t("beauty"), "", true)}
-          ${cat("", "food", "t-pe", t("food"), "", true)}
-          ${cat("", "ball", "t-vi", t("classes"), "", true)}
+          ${GROUPS.map((g) => cat(g.href || "#/cat/" + g.id, g.icon, g.tone, gName(g), "")).join("")}
+          ${cat("#/homemade", "pot", "t-pe", t("homemade"), "")}
         </div>
-        <h2>${t("shopsNear")} <a href="#/grocery">${t("seeAll")}</a></h2>
+        <h2>${t("shopsNear")} <a href="#/cat/shops">${t("seeAll")}</a></h2>
         <div class="hscroll">${shops.items.map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
         <h2>${t("homeNear")} <a href="#/homemade">${t("seeAll")}</a></h2><div class="hint">${t("homeNearS")}</div>
         <div class="hscroll">${homes.items.map(mini).join("") || `<div class="empty">${t("empty")}</div>`}</div>
@@ -255,7 +338,7 @@
   async function search(q) {
     const term = (q.q || "").trim();
     page(top(t("search"), "") + `<main>${searchBox(term)}<div id="res" class="loading">${term ? "…" : ""}</div></main>` + nav("search"));
-    const input = document.querySelector(".search input"); if (!term) { input.focus(); document.getElementById("res").innerHTML = `<h2>${t("popular")}</h2><div class="chips" style="flex-wrap:wrap">${["rotti", "rice", "dal", "pickle", "catering", "mehendi", "2 BHK", "plot"].map((w) => `<a class="chip" href="#/search?q=${encodeURIComponent(w)}">${esc(w)}</a>`).join("")}</div>`; return; }
+    const input = document.querySelector(".search input"); if (!term) { input.focus(); document.getElementById("res").innerHTML = `<h2>${t("popular")}</h2><div class="chips" style="flex-wrap:wrap">${["pizza", "cake", "salon", "electrician", "rotti", "rice", "2 BHK", "plot"].map((w) => `<a class="chip" href="#/search?q=${encodeURIComponent(w)}">${esc(w)}</a>`).join("")}</div>`; return; }
     try {
       const like = (fields) => pb.filter(fields.map((f) => f + "~{:q}").join(" || "), { q: term });
       const [shops, items, props] = await Promise.all([
@@ -263,6 +346,8 @@
         pb.collection("items").getList(1, 30, { filter: "shop.status='approved' && (" + like(["name", "name_kn", "section"]) + ")", expand: "shop" }),
         pb.collection("properties").getList(1, 20, { filter: "status='approved' && (" + like(["title", "area", "about"]) + ")" }),
       ]);
+      const low = term.toLowerCase(), cats = Object.keys(SUBS).filter((c) => SUBS[c].some((l) => l.toLowerCase().includes(low)));
+      if (cats.length) { const extra = await pb.collection("shops").getList(1, 30, { filter: "status='approved' && (" + cats.map((c) => pb.filter("category={:c}", { c })).join(" || ") + ")" }); extra.items.forEach((x) => { if (!shops.items.find((y) => y.id === x.id)) shops.items.push(x); }); }
       const seen = new Set(shops.items.map((x) => x.id));
       const viaItems = []; items.items.forEach((it) => { const sh = it.expand && it.expand.shop; if (sh && !seen.has(sh.id)) { seen.add(sh.id); viaItems.push(Object.assign({}, sh, { tagline: it.name + " · " + money(it.price) + (it.unit ? " / " + it.unit : "") })); } });
       const all = [...shops.items, ...viaItems];
@@ -273,24 +358,34 @@
     } catch (e) { fail(e); }
   }
 
-  async function grocery(q) {
-    const f = q.f || "all";
+  async function catList(gid, q) {
+    const g = GROUPS.find((x) => x.id === gid); if (!g || !g.subs) { location.hash = "#/"; return; }
+    const sub = q.sub || "all", f = q.f || "";
+    page(top(gName(g), esc(cityName())) + skeleton(4) + nav("home"));
     try {
-      const r = await list("shops", { filter: "status='approved' && kind='shop'", sort: "name" });
-      const items = inArea(r.items).filter((s) => f === "all" || (f === "delivery" && s.delivery) || (f === "pickup" && s.pickup) || (f === "upi" && s.upi_id));
-      const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/grocery?f=${k}">${t(k)}</a>`;
-      page(top(t("grocery"), t("groceryS")) + `<main><div class="chips">${areaChip("#/grocery")}${["all", "delivery", "pickup", "upi"].map(chip).join("")}</div>
-        ${items.map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}</main>` + nav("home"));
+      const r = await list("shops", { filter: "status='approved'", sort: "sample,name", per: 200 });
+      let items = inArea(r.items).filter((x) => inGroup(g, x.category) && (sub === "all" || x.category === sub || (g.alias && g.alias[x.category] === sub)));
+      if (f === "open") items = items.filter((x) => { const o = openState(x); return o && o.cls === ""; });
+      if (f === "delivery") items = items.filter((x) => x.delivery);
+      if (f === "home") items = items.filter((x) => x.kind !== "shop");
+      const base = "#/cat/" + g.id;
+      const chip = (label, href, on) => `<a class="chip ${on ? "on" : ""}" href="${href}">${label}</a>`;
+      const qs = (o) => base + "?" + new URLSearchParams(Object.assign({ sub, f }, o)).toString();
+      page(top(gName(g), esc(cityName())) + `<main>
+        <div class="chips">${areaChip(qs({}))}${chip(t("openNow"), qs({ f: f === "open" ? "" : "open" }), f === "open")}${g.id === "shops" || g.id === "food" ? chip(t("delivery"), qs({ f: f === "delivery" ? "" : "delivery" }), f === "delivery") : chip(t("comesHome"), qs({ f: f === "home" ? "" : "home" }), f === "home")}</div>
+        <div class="chips">${chip(t("all"), qs({ sub: "all" }), sub === "all")}${g.subs.map((c) => chip(esc(catName(c)), qs({ sub: c }), sub === c)).join("")}</div>
+        ${items.map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}
+        <div class="banner"><b>${t("ownOne")}</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell">${t("startSelling")}</a></div></main>` + nav("home"));
     } catch (e) { fail(e); }
   }
 
   async function homemade(q) {
     const f = q.f || "all";
-    const match = { all: () => true, visit: (s) => s.kind === "visit" || s.comes_home, homeFood: (s) => s.category === "home_food",
-      pickles: (s) => s.category === "pickles", catering: (s) => s.category === "catering", tailoring: (s) => ["tailoring", "mehendi"].includes(s.category) };
+    const match = { all: () => true, visit: (s) => s.kind === "visit" || s.comes_home };
+    GROUPS.filter((g) => g.subs).forEach((g) => { match[g.id] = (x) => inGroup(g, x.category); });
     try {
       const r = await list("shops", { filter: "status='approved' && kind!='shop'" });
-      const chip = (k) => `<a class="chip ${f === k ? "on" : ""}" href="#/homemade?f=${k}">${t(k)}</a>`;
+      const chip = (k) => { const g = GROUPS.find((x) => x.id === k); return `<a class="chip ${f === k ? "on" : ""}" href="#/homemade?f=${k}">${g ? esc(gName(g)) : t(k)}</a>`; };
       page(top(t("homemade"), t("homeNearS")) + `<main><div class="chips">${areaChip("#/homemade")}${Object.keys(match).map(chip).join("")}</div>
         ${inArea(r.items).filter(match[f] || match.all).map(shopCard).join("") || `<div class="empty">${t("empty")}</div>`}
         <div class="banner"><b>${t("kHome")}?</b><p>${t("sellP")}</p><a class="btn" style="display:inline-flex;width:auto;padding:10px 18px" href="#/sell?k=home">${t("startSelling")}</a></div></main>` + nav("home"));
@@ -301,7 +396,7 @@
     try {
       const s = await pb.collection("shops").getOne(id);
       const its = (await pb.collection("items").getFullList({ filter: pb.filter("shop={:id}", { id }), sort: "sort,name" }));
-      if (s.kind === "shop") return shopOrder(s, its);
+      if (ORDERABLE.includes(s.category) && s.kind !== "visit" && its.length && s.price_type !== "request") return shopOrder(s, its);
       return shopQuote(s, its);
     } catch (e) { fail(e); }
   }
@@ -313,13 +408,13 @@
       const total = its.reduce((a, it) => a + (cart[it.id] || 0) * it.price, 0);
       const sections = {};
       its.forEach((it) => (sections[it.section || ""] = sections[it.section || ""] || []).push(it));
-      page(top(esc(s.name), esc(s.area) + (s.hours ? " · " + esc(s.hours) : "")) + `<main>
+      page(top(esc(s.name), esc(catName(s.category)) + " · " + esc(s.area)) + `<main>${s.sample ? sampleNote() : ""}
         <div class="card"><div class="head">${avatar(s)}<div><div class="t">${esc(s.tagline || s.name)}</div>${shopBadges(s)}</div></div>
-        ${s.about ? `<p class="m">${esc(s.about)}</p>` : ""}</div>
+        ${infoRow(s)}${s.about ? `<p class="m">${esc(s.about)}</p>` : ""}${quick(s.whatsapp, t("shareMsgItem") + " " + s.name + " (" + s.area + ")", "#/shop/" + s.id, s.sample)}</div>
         ${Object.entries(sections).map(([sec, arr]) => `${sec ? `<h2>${esc(sec)}</h2>` : ""}<div class="card" style="padding:0 14px">
           ${arr.map((it) => `<div class="item"><div class="n"><b>${esc(lang === "kn" && it.name_kn ? it.name_kn : it.name)}</b>
             <small>${money(it.price)}${it.unit ? " / " + esc(it.unit) : ""}${it.in_stock ? "" : " · out of stock"}</small></div>
-            ${!it.in_stock ? "" : cart[it.id] ? `<div class="step"><button onclick="BZ.qty('${s.id}','${it.id}',-1)" aria-label="Less">−</button><b>${cart[it.id]}</b><button onclick="BZ.qty('${s.id}','${it.id}',1)" aria-label="More">+</button></div>`
+            ${!it.in_stock || s.sample ? "" : cart[it.id] ? `<div class="step"><button onclick="BZ.qty('${s.id}','${it.id}',-1)" aria-label="Less">−</button><b>${cart[it.id]}</b><button onclick="BZ.qty('${s.id}','${it.id}',1)" aria-label="More">+</button></div>`
               : `<button class="add" onclick="BZ.qty('${s.id}','${it.id}',1)">${t("add")}</button>`}</div>`).join("")}</div>`).join("")}
         ${its.length ? "" : `<div class="empty">${t("empty")}</div>`}
         <h2>${t("question")}</h2>
@@ -340,13 +435,13 @@
   function shopQuote(s, its) {
     const st = { qty: "", when: "thisWeek", sent: false };
     const draw = () => {
-      page(top(esc(s.name), esc(s.area) + " · " + (s.kind === "visit" || s.comes_home ? t("comesHome") : t("worksHome"))) + `<main>
-        <div class="card"><div class="head">${avatar(s)}<div><div class="t">${esc(s.tagline)}</div>${shopBadges(s)}</div></div>
+      page(top(esc(s.name), esc(catName(s.category)) + " · " + esc(s.area)) + `<main>${s.sample ? sampleNote() : ""}
+        <div class="card"><div class="head">${avatar(s)}<div><div class="t">${esc(s.tagline)}</div>${shopBadges(s)}</div></div>${infoRow(s)}
         ${s.about ? `<h2 style="margin-top:12px">${t("about")}</h2><p class="m" style="margin:0">${esc(s.about)}</p>` : ""}
-        ${s.note ? `<p style="color:var(--peach-ink);font-weight:600;font-size:13px;margin:8px 0 0">${esc(s.note)}</p>` : ""}</div>
+        ${s.note ? `<p style="color:var(--peach-ink);font-weight:600;font-size:13px;margin:8px 0 0">${esc(s.note)}</p>` : ""}${quick(s.whatsapp, t("shareMsgItem") + " " + s.name + " (" + s.area + ")", "#/shop/" + s.id, s.sample)}</div>
         ${its.length ? `<h2>${t("priceList")}</h2><div class="card" style="padding:0 14px">${its.map((it) => `<div class="item"><div class="n">${esc(lang === "kn" && it.name_kn ? it.name_kn : it.name)}</div><b>${money(it.price)}${it.unit ? `<small style="color:var(--muted);font-weight:400"> / ${esc(it.unit)}</small>` : ""}</b></div>`).join("")}</div>` : ""}
-        ${st.sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div><a class="btn alt" href="#/homemade">${t("backHome")}</a>` : `
-        <h2>${t("askQuote")}</h2>
+        ${s.sample ? "" : st.sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div><a class="btn alt" href="#/">${t("backHome")}</a>` : `
+        <h2>${t(["salon", "beauty", "mehendi"].includes(s.category) ? "bookT" : ["repairs", "cook", "other"].includes(s.category) ? "callbackT" : "askQuote")}</h2>
         <form class="card" onsubmit="BZ.sendQuote(event)">
           <label class="f">${t("howMany")}<input name="qty" inputmode="numeric" value="${esc(st.qty)}" placeholder="e.g. 200"></label>
           <div class="f" style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px">${t("when")}</div>
@@ -454,11 +549,12 @@
       let sent = false;
       const draw = () => page(top(esc(p.title), esc(p.area)) + `<main>
         ${p.photos && p.photos.length ? `<div class="hscroll">${p.photos.map((f) => `<img class="photo" style="width:85%" src="${esc(fileUrl(p, f, "600x400"))}" alt="">`).join("")}</div>` : `<div class="photo">${icon("house")}</div>`}
-        <div style="margin-top:12px"><span class="bd o">${t(p.deal)}</span>${p.verified ? ` <span class="bd grey">✓ ${t("verified")}</span>` : ""}</div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:6px"><span class="bd o">${t(p.deal)}</span>${p.verified ? `<span class="bd grey">✓ ${t("verified")}</span>` : ""}
+          <button class="chip" style="margin-left:auto" onclick='BZ.share(${JSON.stringify("").replace(/'/g, "&#39;")} + ${JSON.stringify(t("shareMsgItem") + " ")} + ${JSON.stringify(p.title + ", " + p.area + " (" + propPrice(p) + ")").replace(/'/g, "&#39;")}, "#/property/${p.id}")'>${icon("share")}${t("share")}</button></div>
         <div style="font-size:22px;font-weight:800;color:var(--orange-dark);margin-top:6px">${propPrice(p)}</div>
         <div class="kv">${p.bedrooms ? `<div>${t("bhk")}<b>${p.bedrooms}</b></div>` : ""}${p.size_sqft ? `<div>${t("sqft")}<b>${p.size_sqft.toLocaleString("en-IN")}</b></div>` : ""}</div>
         ${p.about ? `<p>${esc(p.about)}</p>` : ""}
-        ${sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div>` : `
+        ${p.sample ? sampleNote() : sent ? `<div class="note ok"><b>${t("sent")}</b><br>${t("sentP")}</div>` : `
         <form class="card" onsubmit="BZ.interest(event)"><b>${t("interested")}</b><div style="height:10px"></div>${custFields()}
           ${prefField()}
           <label class="f">${t("message")}<textarea name="message" rows="2"></textarea></label>
@@ -476,25 +572,48 @@
   }
 
   // ---------- account ----------
+  const HELP_WA = String(window.GOBAZ_HELP_WA || "").replace(/\D/g, "");
+  const helpLink = (text) => "https://wa.me/" + HELP_WA + "?text=" + encodeURIComponent(text);
+  const mobileOf = (v) => { let p = String(v || "").replace(/\D/g, ""); if (p.length === 12 && p.startsWith("91")) p = p.slice(2); if (p.length === 11 && p[0] === "0") p = p.slice(1); return p; };
+  const helpCard = () => HELP_WA ? `<div class="card help"><b>${t("helpT")}</b><p class="m">${t("helpP")}</p>
+      <a class="btn alt" href="${esc(helpLink(t("helpMsg")))}" target="_blank" rel="noopener">${icon("chat")}${t("helpBtn")}</a></div>` : "";
   function authScreen(next, mode) {
-    page(top(mode === "signup" ? t("signup") : t("login"), t("free")) + `<main>
-      <form class="card" onsubmit="BZ.auth(event,'${mode}','${next}')">
-        ${mode === "signup" ? `<label class="f">${t("yourName")} *<input name="name" required maxlength="60"></label>
-          <label class="f">${t("phone")} *<input name="phone" required inputmode="tel" pattern="[0-9+ ]{10,15}"></label>` : ""}
-        <label class="f">${t("email")} *<input name="email" type="email" required autocomplete="email"></label>
-        <label class="f">${t("password")} *<input name="password" type="password" minlength="8" required autocomplete="${mode === "signup" ? "new-password" : "current-password"}"></label>
-        <button class="btn">${mode === "signup" ? t("signup") : t("login")}</button></form>
-      <p style="text-align:center"><a style="color:var(--orange-dark);font-weight:600" href="#/${next}?auth=${mode === "signup" ? "login" : "signup"}">${mode === "signup" ? t("haveAcc") : t("noAcc")}</a></p>
+    const su = mode === "signup";
+    const pinIn = (name, label, ac) => `<label class="f">${label} *<input name="${name}" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required autocomplete="${ac}" class="pin"></label>`;
+    page(top(su ? t("signup") : t("login"), t("free")) + `<main>
+      <form class="card" onsubmit="BZ.auth(event,'${mode}','${next}')" novalidate>
+        ${su ? `<label class="f">${t("yourName")} *<input name="name" required maxlength="60" autocomplete="name"></label>` : ""}
+        <label class="f">${t("mobile")} *<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98xxxxxxxx">${su ? `<small class="fh">${t("mobileH")}</small>` : ""}</label>
+        ${pinIn("pin", t("pin"), su ? "new-password" : "current-password")}
+        ${su ? pinIn("pin2", t("pin2"), "new-password") + `<small class="fh" style="margin-top:-6px;display:block">${t("pinH")}</small>` : ""}
+        <button class="btn">${su ? t("signup") : t("login")}</button>
+        ${su ? "" : `<p style="text-align:center;margin:12px 0 0">${HELP_WA ? `<a style="color:var(--orange-dark);font-weight:600" href="#" onclick="BZ.forgot(this);return false">${t("forgot")}</a>` : `<span class="m">${t("forgot")} ${t("forgotNoWa")}${window.GOBAZ_HELP_EMAIL ? ` <a href="mailto:${esc(window.GOBAZ_HELP_EMAIL)}">${esc(window.GOBAZ_HELP_EMAIL)}</a>` : ""}</span>`}</p>`}
+      </form>
+      <p style="text-align:center"><a style="color:var(--orange-dark);font-weight:600" href="#/${next}?auth=${su ? "login" : "signup"}">${su ? t("haveAcc") : t("noAcc")}</a></p>
+      ${next === "sell" ? helpCard() : ""}
       ${canOfferInstall() ? `<button class="btn alt" onclick="BZ.install()">${t("inst")}</button>` : ""}
     </main>` + nav(next));
   }
+  BZ.forgot = (a) => { const f = a.closest("form"); window.open(helpLink(t("forgotMsg") + mobileOf(f.phone.value)), "_blank", "noopener"); };
   BZ.auth = async (ev, mode, next) => {
     ev.preventDefault(); const f = ev.target;
+    const phone = mobileOf(f.phone.value), pin = f.pin.value.trim();
+    if (mode === "signup" && !f.name.value.trim()) return alertBox(t("yourName"));
+    if (!/^[6-9][0-9]{9}$/.test(phone)) return alertBox(t("mobBad"));
+    if (mode === "signup" && !/^[0-9]{6}$/.test(pin)) return alertBox(t("pinBad"));
+    if (mode === "signup" && pin !== f.pin2.value.trim()) return alertBox(t("pinMismatch"));
+    const btn = f.querySelector("button.btn"); btn.disabled = true;
     try {
-      if (mode === "signup") await pb.collection("users").create({ name: f.name.value, phone: f.phone.value.replace(/\s/g, ""), email: f.email.value, password: f.password.value, passwordConfirm: f.password.value, lang });
-      await pb.collection("users").authWithPassword(f.email.value, f.password.value);
+      if (mode === "signup") await pb.collection("users").create({ name: f.name.value.trim(), phone, password: pin, passwordConfirm: pin, lang });
+      await pb.collection("users").authWithPassword(phone, pin);
       location.hash = "#/" + next; route();
-    } catch (e) { alertBox(errMsg(e)); }
+    } catch (e) {
+      btn.disabled = false;
+      const d = e && e.response && e.response.data;
+      if (d && d.phone && d.phone.code === "validation_not_unique") return alertBox(t("phoneTaken"));
+      if (e && e.status === 400 && /authenticate/i.test((e.response && e.response.message) || "")) return alertBox(t("wrongPin"));
+      alertBox(errMsg(e));
+    }
   };
 
   function sell(q) {
@@ -503,8 +622,8 @@
     if (!k) {
       const kind = (key, ic, tone, title, sub, soon) => `<a class="cat ${soon ? "soon" : ""}" ${soon ? "" : `href="#/sell?k=${key}"`}><span class="ic ${tone}">${icon(ic)}</span><b>${t(title)}</b><small>${t(sub)}</small>${soon ? `<span class="tag">${t("soon")}</span>` : ""}</a>`;
       return page(top(t("sell"), t("free")) + `<main><h2>${t("whatSell")}</h2><div class="cats" style="grid-template-columns:1fr 1fr">
-        ${kind("shop", "store", "t-gr", "kShop", "kShopS")}${kind("home", "pot", "t-or", "kHome", "kHomeS")}${kind("property", "house", "t-bl", "kProp", "kPropS")}${kind("", "megaphone", "t-vi", "kAd", "kAdS", true)}</div>
-        <div class="trust"><div>${icon("tag")}${t("freeAll")}</div><div>${icon("chat")}${t("payDirect")}</div><div>${icon("shield")}${t("checked")}</div></div></main>` + nav("sell"));
+        ${kind("shop", "store", "t-gr", "kShop", "kShopS")}${kind("home", "pot", "t-or", "kHome", "kHomeS")}${kind("visit", "tool", "t-vi", "kVisit", "kVisitS")}${kind("property", "house", "t-bl", "kProp", "kPropS")}</div>
+        <div class="trust"><div>${icon("tag")}${t("freeAll")}</div><div>${icon("chat")}${t("payDirect")}</div><div>${icon("shield")}${t("checked")}</div></div>${helpCard()}</main>` + nav("sell"));
     }
     const u = pb.authStore.record || {};
     if (k === "property") {
@@ -520,31 +639,52 @@
         <label class="f">${t("photos")}<input name="photos" type="file" accept="image/*" multiple></label>
         <button class="btn">${t("submit")}</button></form></main>` + nav("sell"));
     }
-    const home = k === "home";
-    const cats = home ? ["home_food", "pickles", "catering", "tailoring", "mehendi", "beauty", "other"] : ["grocery", "bakery", "other"];
-    page(top(home ? t("kHome") : t("kShop"), t("free")) + `<main><form class="card" onsubmit="BZ.saveShop(event,'${home ? "home" : "shop"}')">
+    const kindNow = ["shop", "home", "visit"].includes(k) ? k : "shop";
+    const opts = GROUPS.filter((g) => g.subs).map((g) => `<optgroup label="${esc(gName(g))}">${g.subs.map((c) => `<option value="${c}">${esc(catName(c))}</option>`).join("")}</optgroup>`).join("");
+    const dayBox = DAYS.slice(1).concat("sun").map((d) => `<label class="day"><input type="checkbox" name="days" value="${d}" ${d !== "sun" ? "checked" : ""}><span>${t("d_" + d)}</span></label>`).join("");
+    page(top(t(kindNow === "home" ? "kHome" : kindNow === "visit" ? "kVisit" : "kShop"), t("free")) + `<main><form class="card" onsubmit="BZ.saveShop(event)">
+      <h3 class="fh">1 · ${t("fBiz")}</h3>
       <label class="f">${t("bizName")} *<input name="name" required maxlength="100"></label>
-      <label class="f">${t("category")} *<select name="category">${cats.map((c) => `<option value="${c}">${esc(catName(c))}</option>`).join("")}</select></label>
-      <label class="f">${t("tag")}<input name="tagline" maxlength="120"></label>
+      <label class="f">${t("category")} *<select name="category" required><option value="">${t("chooseCat")}</option>${opts}</select></label>
+      <div class="f">${t("howWork")} *</div>
+      <div class="seg wrap">${["shop", "home", "visit"].map((x) => `<label class="opt"><input type="radio" name="kind" value="${x}" ${x === kindNow ? "checked" : ""}><span>${t("w_" + x)}</span></label>`).join("")}</div>
+      <label class="f">${t("tag")}<input name="tagline" maxlength="120" placeholder="${esc(t("tagPh"))}"></label>
       <label class="f">${t("area")} *<input name="area" required maxlength="60"></label>
       <label class="f">${t("wa")} *<input name="whatsapp" required inputmode="tel" value="${esc(u.phone)}"></label>
-      <label class="f">${t("upiId")}<input name="upi_id" maxlength="60" placeholder="name@okaxis"></label>
-      ${home ? `<label class="ck"><input type="checkbox" name="pickup" checked> ${t("theyPick")}</label>` : `<label class="ck"><input type="checkbox" name="pickup" checked> ${t("theyPick")}</label>`}
+
+      <h3 class="fh">2 · ${t("fHours")}</h3>
+      <div class="row2"><label class="f">${t("opensAt")}<input type="time" name="open_time" value="09:00"></label><label class="f">${t("closesAt")}<input type="time" name="close_time" value="21:00"></label></div>
+      <div class="days">${dayBox}</div>
+      <label class="ck"><input type="checkbox" name="by_appointment"> ${t("byApptL")}</label>
+
+      <h3 class="fh">3 · ${t("fPrice")}</h3>
+      <label class="opt block"><input type="radio" name="price_type" value="list" checked onchange="BZ.pt(this)"><span><b>${t("pt_list")}</b><small>${t("pt_listS")}</small></span></label>
+      <label class="opt block"><input type="radio" name="price_type" value="from" onchange="BZ.pt(this)"><span><b>${t("pt_from")}</b><small>${t("pt_fromS")}</small></span></label>
+      <label class="f" id="pfrom" hidden>${t("startPrice")}<input name="price_from" maxlength="30" placeholder="₹200"></label>
+      <label class="opt block"><input type="radio" name="price_type" value="request" onchange="BZ.pt(this)"><span><b>${t("pt_request")}</b><small>${t("pt_requestS")}</small></span></label>
+
+      <h3 class="fh">4 · ${t("fMore")}</h3>
+      <label class="ck"><input type="checkbox" name="pickup" checked> ${t("theyPick")}</label>
       <label class="ck"><input type="checkbox" name="delivery"> ${t("iDeliver")}</label>
-      ${home ? `<label class="ck"><input type="checkbox" name="comes_home"> ${t("iGo")}</label>` : ""}
+      <label class="f">${t("upiId")}<input name="upi_id" maxlength="60" placeholder="name@okaxis"></label>
       <label class="f">${t("aboutL")}<textarea name="about" rows="3" maxlength="1000"></textarea></label>
       <label class="f">${t("photo")}<input name="photo" type="file" accept="image/*"></label>
-      ${home ? `<div class="note">${t("fssai")}</div>` : ""}
+      <div class="note">${t("fssai")}</div>
       <button class="btn">${t("submit")}</button></form></main>` + nav("sell"));
   }
+  BZ.pt = (el) => { const b = document.getElementById("pfrom"); if (b) b.hidden = el.value !== "from"; };
   const toForm = (f, fields) => { const fd = new FormData(); fields.forEach((n) => { const el = f[n]; if (!el) return;
     if (el.type === "checkbox") fd.append(n, el.checked ? "true" : "false");
     else if (el.type === "file") for (const file of el.files) fd.append(n, file); else fd.append(n, el.value.trim()); }); return fd; };
-  BZ.saveShop = async (ev, home) => {
+  BZ.saveShop = async (ev) => {
     ev.preventDefault(); const f = ev.target;
-    const fd = toForm(f, ["name", "category", "tagline", "area", "whatsapp", "upi_id", "pickup", "delivery", "comes_home", "about", "photo"]);
+    if (!f.category.value) return alertBox(t("chooseCat"));
+    const fd = toForm(f, ["name", "category", "tagline", "area", "whatsapp", "upi_id", "pickup", "delivery", "about", "photo", "open_time", "close_time", "by_appointment"]);
     fd.set("whatsapp", waNum(f.whatsapp.value));
-    fd.append("kind", home === "home" ? (f.comes_home && f.comes_home.checked && !f.pickup.checked && !f.delivery.checked ? "visit" : "home") : "shop");
+    const kind = f.querySelector('input[name="kind"]:checked').value, pt = f.querySelector('input[name="price_type"]:checked').value;
+    fd.append("kind", kind); fd.append("comes_home", kind === "visit" ? "true" : "false"); fd.append("price_type", pt);
+    if (pt === "from") fd.append("price_from", f.price_from.value.trim());
+    f.querySelectorAll('input[name="days"]:checked').forEach((x) => fd.append("days", x.value));
     try { const r = await pb.collection("shops").create(fd); location.hash = "#/me?new=" + r.id; } catch (e) { alertBox(errMsg(e)); }
   };
   BZ.saveProp = async (ev) => {
@@ -582,7 +722,7 @@
           ${st !== "closed" ? `<button class="chip" onclick="BZ.estat('${e.id}','closed')">${t("markClosed")}</button>` : ""}</div></div>`; }).join("") : ""}
         <h2>${t("myListings")}</h2>
         ${shops.map((s) => `<div class="card"><div class="head">${avatar(s)}<div style="flex:1"><div class="t">${esc(s.name)}</div><div class="m">${esc(catName(s.category))} · ${esc(s.area)}</div></div>${stat(s.status)}</div>
-          <div style="margin-top:10px"><a class="chip" href="#/items/${s.id}">${t("priceList")} ›</a> ${s.status === "approved" ? `<a class="chip" href="#/shop/${s.id}">GoBaz ›</a>` : ""}</div></div>`).join("")}
+          <div style="margin-top:10px"><a class="chip" href="#/items/${s.id}">${t("priceList")} ›</a> ${s.status === "approved" ? `<a class="chip" href="#/shop/${s.id}">GoBaz ›</a> <button class="chip on" onclick='BZ.share(${JSON.stringify(t("shareMsgItem") + " " + s.name).replace(/'/g, "&#39;")}, "#/shop/${s.id}")'>${icon("share")}${t("shareShop")}</button>` : ""}</div></div>`).join("")}
         ${props.map((p) => `<div class="card"><div class="head"><span class="av">${icon("house")}</span><div style="flex:1"><div class="t">${esc(p.title)}</div><div class="m">${t(p.deal)} · ${propPrice(p)}</div></div>${stat(p.status)}</div></div>`).join("")}
         ${shops.length || props.length ? "" : `<div class="empty">${t("noListings")}<br><br><a class="btn" href="#/sell">${t("startSelling")}</a></div>`}
         ${orders.items.length ? `<h2>${t("orders")}</h2>` + orders.items.map((o) => `<div class="card"><div class="head"><div style="flex:1"><div class="t">${esc(o.name)} · ${esc(o.phone)}</div>
@@ -590,7 +730,7 @@
           <div class="m">${(o.lines || []).map((l) => esc(l.name) + " × " + l.qty).join(", ")}</div><div class="m">${o.mode === "delivery" ? "→ " + esc(o.address) : t("pickup")}</div></div>
           <div class="price">${money(o.total)}</div></div><div class="chips" style="margin:10px 0 0">${ordBtns(o)}<a class="chip" href="${esc(waLink(o.phone, "Hello " + o.name + ", about your GoBaz order:"))}" target="_blank">WhatsApp</a></div></div>`).join("") : ""}
 
-        <div style="height:16px"></div>${canOfferInstall() ? `<button class="btn alt" style="margin-bottom:10px" onclick="BZ.install()">${t("inst")}</button>` : ""}<button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
+        <div style="height:16px"></div><button class="btn alt" style="margin-bottom:10px" onclick='BZ.share(${JSON.stringify(t("shareMsgApp")).replace(/'/g, "&#39;")}, "")'>${icon("share")}${t("shareApp")}</button>${canOfferInstall() ? `<button class="btn alt" style="margin-bottom:10px" onclick="BZ.install()">${t("inst")}</button>` : ""}<button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
       </main>` + nav("me"));
     } catch (e) { fail(e); }
   }
@@ -635,7 +775,7 @@
       <img src="icons/icon-192.png" width="52" height="52" alt="">
       <div style="flex:1;min-width:0"><b>${t("instT")}</b><span>${t("instS")}</span>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="width:auto;padding:9px 16px;font-size:14px" onclick="BZ.install()">${t("instNow")}</button>
-      <button class="chip" onclick="BZ.instHide(this)">${t("later")}</button></div></div></div>` : "";
+      <button class="chip" onclick="BZ.instHide(this)">${t("notNow")}</button></div></div></div>` : "";
   BZ.instHide = (el) => { LS.set("instHide", Date.now()); const c = el.closest(".inst-card"); if (c) c.remove(); };
   const sheet = (html) => {
     const o = document.createElement("div"); o.className = "sheet-bg"; o.onclick = (e) => { if (e.target === o) o.remove(); };
@@ -672,7 +812,8 @@
     const [, a, b] = path.split("/");
     document.documentElement.lang = lang;
     if (!a) return home();
-    if (a === "grocery") return grocery(q);
+    if (a === "grocery") return catList("shops", q);
+    if (a === "cat" && b) return catList(b, q);
     if (a === "search") return search(q);
     if (a === "area") return areaPick(q);
     if (a === "city") return cityPick();
