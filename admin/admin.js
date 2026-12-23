@@ -18,6 +18,11 @@
     chat: ic('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
     check: ic('<path d="m5 12 5 5L20 7"/>'), shield: ic('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
     hide: ic('<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.6M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.4-1.1"/>'),
+    back: ic('<path d="M15 18l-6-6 6-6"/>'),
+    list: ic('<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>'),
+    plus: ic('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+    key: ic('<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>'),
+    home: ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
     qr: ic('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>'),
     refresh: ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   };
@@ -25,7 +30,7 @@
 
   function login(msg) {
     $.className = "";
-    $.innerHTML = `<header class="top"><div class="row"><div class="tt"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span> <span class="adm">Admin</span></div></div></header>
+    $.innerHTML = `<header class="top"><div class="row"><div class="tt"><div class="ttl"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span><span class="adm">ADMIN</span></div></div></div></header>
       <main><div class="card" style="margin-top:20px"><h2 style="margin-top:0">Log in</h2>
       <p class="hint" style="margin:0 0 14px">Moderator or admin account only. Sellers log in in the normal GoBaz app.</p>
       ${msg ? `<div class="note err">${esc(msg)}</div>` : ""}
@@ -46,9 +51,9 @@
   async function render() {
     if (!pb.authStore.isValid) return login();
     const who = pb.authStore.record || {};
-    if (tab === "add" || tab === "pin") { $.className = ""; $.innerHTML = head(who) + `<main>${tools()}${tab === "add" ? addForm() : pinForm()}</main>`; return; }
+    if (tab === "add" || tab === "pin") { $.className = ""; $.innerHTML = head(who) + `<main>${tab === "add" ? addForm() : pinForm()}</main>` + bnav(); scrollTo(0, 0); return; }
     $.className = "";
-    $.innerHTML = head(who) + `<main class="loading">…</main>`;
+    $.innerHTML = head(who) + `<main class="loading">…</main>` + bnav();
     try {
       const [shops, props] = await Promise.all([
         pb.collection("shops").getFullList({ sort: "-created", expand: "owner" }),
@@ -68,20 +73,29 @@
         ${tools()}
         ${liveSamples.length ? `<div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span><b>${liveSamples.length} sample listings are live.</b> Hide them before you announce GoBaz.</span><button class="abtn no" onclick="ADM.hideSamples()">Hide all samples</button></div>` : ""}
         ${rows.map(card).join("") || `<div class="empty">${tab === "pending" ? "Nothing waiting for approval. 🎉" : "Nothing here."}</div>`}
-      </main>`;
+      </main>` + bnav();
     } catch (e) {
       if (e && e.status === 401) { pb.authStore.clear(); return login("Please log in again."); }
-      $.innerHTML = head(who) + `<main><div class="note err">Could not load: ${esc(e.message || e)}</div></main>`;
+      $.innerHTML = head(who) + `<main><div class="note err">Could not load: ${esc(e.message || e)}</div></main>` + bnav();
     }
   }
-  const head = (who) => `<header class="top"><div class="row"><div class="tt"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span> <span class="adm">Admin</span>
-    <div class="sub">${esc(who.name || who.email || "")}</div></div>
-    <button class="back" onclick="ADM.render()" aria-label="Refresh">${I.refresh}</button><button class="back" onclick="ADM.logout()" aria-label="Log out">${I.out}</button></div></header>`;
+  const TITLES = { add: "Add a shop for someone", pin: "Reset a PIN" };
+  const head = (who) => {
+    const tool = tab === "add" || tab === "pin";
+    return `<header class="top"><div class="row">
+      ${tool ? `<button class="back" onclick="ADM.tab('pending')" aria-label="Back">${I.back}</button>` : ""}
+      <div class="tt"><div class="ttl">${tool ? `<span class="pg">${TITLES[tab]}</span>` : `<a href="#" onclick="ADM.tab('pending');return false" class="logo"><span class="g">Go</span><span class="b">Baz</span></a><span class="adm">ADMIN</span>`}</div>
+        <div class="sub">${esc(who.name || who.email || "")}</div></div>
+      <button class="back" onclick="ADM.render()" aria-label="Refresh">${I.refresh}</button><button class="back" onclick="ADM.logout()" aria-label="Log out">${I.out}</button></div></header>`;
+  };
+  const bnav = () => `<nav class="bottom" aria-label="Admin menu">
+      <button class="${tab !== "add" && tab !== "pin" ? "on" : ""}" onclick="ADM.tab('pending')">${I.list}<span>Listings</span></button>
+      <button class="${tab === "add" ? "on" : ""}" onclick="ADM.tab('add')">${I.plus}<span>Add shop</span></button>
+      <button class="${tab === "pin" ? "on" : ""}" onclick="ADM.tab('pin')">${I.key}<span>Reset PIN</span></button>
+      <button onclick="location.href='../app/'">${I.home}<span>GoBaz app</span></button></nav>`;
 
   const isMod = () => pb.authStore.record && pb.authStore.record.collectionName === "moderators";
-  const tools = () => `<div class="tools">
-      <button class="abtn ${tab === "add" ? "go" : ""}" onclick="ADM.tab('${tab === "add" ? "pending" : "add"}')">＋ Add a shop for someone</button>
-      <button class="abtn ${tab === "pin" ? "go" : ""}" onclick="ADM.tab('${tab === "pin" ? "pending" : "pin"}')">🔑 Reset a PIN</button></div>`;
+  const tools = () => "";
   const mobileOf = (v) => { let p = String(v || "").replace(/\D/g, ""); if (p.length === 12 && p.startsWith("91")) p = p.slice(2); if (p.length === 11 && p[0] === "0") p = p.slice(1); return p; };
   const newPin = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); };
   const pinBox = (name, phone, pin, isNew, shopId) => {
@@ -93,7 +107,7 @@
       ${shopId ? `<a class="abtn" href="poster.html?type=shop&id=${esc(shopId)}" target="_blank" rel="noopener">${I.qr}Print poster</a>` : ""}</div></div>`;
   };
   function pinForm() {
-    return `<div class="card"><h2 style="margin-top:0">Reset a seller's PIN</h2>
+    return `<div class="card">
       <p class="hint" style="margin:0 0 12px">When a seller forgets their PIN. GoBaz makes a new 6-digit PIN that you send to them on WhatsApp.</p>
       ${isMod() ? `<form onsubmit="ADM.resetPin(event)"><label class="f">Seller's mobile number<input name="phone" inputmode="tel" required placeholder="98xxxxxxxx"></label>
       <button class="btn dark">Make new PIN</button></form><div id="pinout"></div>` : `<div class="note">Log in with a moderator account to reset PINs.</div>`}</div>`;
@@ -101,7 +115,7 @@
   const opts = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   function addForm() {
     const day = (d) => `<label class="chk"><input type="checkbox" name="days" value="${d}" checked>${d[0].toUpperCase() + d.slice(1)}</label>`;
-    return `<div class="card"><h2 style="margin-top:0">Add a shop for someone</h2>
+    return `<div class="card">
       <p class="hint" style="margin:0 0 12px">For sellers who sent their details on WhatsApp. This makes their GoBaz account (mobile + new PIN), creates the listing and puts it live.</p>
       <form onsubmit="ADM.addShop(event)" id="addf">
       <label class="f">Owner's name *<input name="owner" required maxlength="60"></label>

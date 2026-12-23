@@ -213,7 +213,7 @@
   const fileUrl = (rec, f, thumb) => (f ? pb.files.getURL(rec, f, thumb ? { thumb } : {}) : "");
   const avatar = (r) => r.photo ? `<span class="av"><img src="${esc(fileUrl(r, r.photo, "400x300"))}" alt=""></span>` : `<span class="av">${esc(initials(r.name))}</span>`;
   const langBtn = () => `<button class="lang" onclick="BZ.toggleLang()">${lang === "en" ? "ಕನ್ನಡ" : "EN"}</button>`;
-  const top = (title, sub, back = true) => `<header class="top"><div class="row">${back ? `<button class="back" onclick="history.length>1?history.back():location.hash='#/'" aria-label="Back">${icon("back")}</button>` : ""}
+  const top = (title, sub, back = true) => `<header class="top"><div class="row">${back ? `<button class="back" onclick="BZ.back()" aria-label="Back">${icon("back")}</button>` : ""}
     <div class="tt"><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ""}</div>${langBtn()}</div></header>`;
   const searchBox = (q) => `<form class="search" role="search" onsubmit="event.preventDefault();location.hash='#/search?q='+encodeURIComponent(this.q.value.trim())">${icon("search")}
     <input name="q" type="search" value="${esc(q || "")}" placeholder="${esc(t("searchPh"))}" aria-label="${esc(t("search"))}" enterkeyhint="search"></form>`;
@@ -876,6 +876,13 @@
     if (a === "items" && b) return manageItems(b);
     home();
   }
+  // Back button: go back inside GoBaz; if this page was opened directly (QR code, shared link), go to Home.
+  const trail = [location.hash || "#/"];
+  window.addEventListener("hashchange", () => {
+    const h = location.hash || "#/";
+    if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else if (trail[trail.length - 1] !== h) trail.push(h);
+  });
+  BZ.back = () => { if (trail.length > 1) history.back(); else { trail[0] = "#/"; location.replace("#/"); } };
   window.addEventListener("hashchange", route);
   route();
   if (new URLSearchParams(location.search).get("install")) {
