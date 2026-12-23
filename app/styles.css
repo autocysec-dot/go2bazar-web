@@ -175,3 +175,7 @@ div.f { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6
 input.pin { letter-spacing: .4em; font-size: 20px; font-variant-numeric: tabular-nums; }
 .card.help { background: #FFF6EC; border: 1px solid #F6D7B5; margin-top: 14px; }
 .card.help b { display: block; font-size: 15px; } .card.help .btn { margin-top: 10px; gap: 8px; }
+label.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--muted); margin: 4px 0 14px; font-weight: 500; }
+label.consent input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--orange); }
+label.consent a, .cnote a { color: var(--orange-dark); font-weight: 600; }
+.cnote { font-size: 12px; color: var(--muted); margin: -4px 0 12px; line-height: 1.45; }

@@ -1,10 +1,358 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GoBaz · Privacy</title>
-<style>body{font:16px/1.6 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1C1B19;background:#F6F4EF}.d{background:#FCEBD9;color:#8A3F07;padding:12px;border-radius:12px}a{color:#0E6B5C}</style></head><body>
-<p><a href="./"><b><span style="color:#0E8F4E">Go</span><span style="color:#E8650A">Baz</span></b></a></p>
-<p class="d"><b>DRAFT.</b> Fill in the [brackets] and have a lawyer in India review this before launch.</p><h1>Privacy notice</h1>
-<p>GoBaz is run by [Company name, address, India] ("we"). Contact for privacy questions and grievances: [Grievance officer name], <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a>, [phone].</p>
-<h2>What we collect</h2><ul><li>Buyers: your name, phone number, delivery address and what you ordered or asked about.</li><li>Sellers: your name, phone/WhatsApp number, email, business details, prices and photos you upload.</li></ul>
-<h2>Why</h2><p>Only to pass your order or enquiry to the seller you chose, to show sellers' listings, and to keep the platform safe from misuse. We do not sell your data and show no ads based on it.</p>
-<h2>Who sees it</h2><p>The seller you order from sees your name, phone, address and order. Orders are also sent through WhatsApp, which has its own privacy policy. Our servers are hosted in [country].</p>
-<h2>How long</h2><p>Orders and enquiries are deleted after [12] months. Seller accounts are kept until you delete them.</p>
-<h2>Your rights</h2><p>You can ask to see, correct or delete your data, or withdraw consent, by writing to <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a>. You may also complain to the Data Protection Board of India.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoBaz · Privacy notice and consent</title>
+<meta name="description" content="How GoBaz (go2bazar.in) collects, uses and protects your personal data, and your rights under India's Digital Personal Data Protection Act, 2023.">
+<link rel="icon" href="app/icons/icon-192.png">
+<script>
+  (function () {
+    var l = new URLSearchParams(location.search).get("lang");
+    try { if (!l) l = JSON.parse(localStorage.getItem("lang") || "null"); } catch (e) {}
+    if (!l) l = /^kn/i.test(navigator.language || "") ? "kn" : "en";
+    document.documentElement.setAttribute("data-l", l === "kn" ? "kn" : "en"); document.documentElement.lang = l === "kn" ? "kn" : "en";
+  })();
+</script>
+<style>
+  :root { --g:#0E8F4E; --o:#E8650A; --ink:#1C1B19; --muted:#5E5A52; --line:#E7E2D8; --bg:#F6F4EF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  html[data-l="kn"] body { font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif; line-height:1.75; }
+  html[data-l="kn"] .en, html:not([data-l="kn"]) .kn { display:none !important; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:5; }
+  header .in { max-width:820px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:12px; }
+  .logo { font-weight:800; font-size:22px; text-decoration:none; letter-spacing:-.02em; }
+  .logo .g { color:var(--g); } .logo .b { color:var(--o); }
+  .sp { flex:1; }
+  .lang { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font:600 14px inherit; cursor:pointer; color:var(--ink); }
+  main { max-width:820px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:30px; line-height:1.2; margin:8px 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:20px; margin:34px 0 8px; padding-top:6px; }
+  h3 { font-size:16px; margin:18px 0 4px; }
+  .meta { color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:14px 0; }
+  .sum { background:#EAF6EF; border-color:#BFE3CD; }
+  .sum ul { margin:6px 0 0; padding-left:20px; }
+  .consent { background:#FFF6EC; border-color:#F6D7B5; }
+  table { width:100%; border-collapse:collapse; font-size:15px; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { background:#FBFAF7; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:0; }
+  .tw { overflow-x:auto; }
+  a { color:#0E6B5C; }
+  nav.toc { font-size:15px; } nav.toc ol { margin:6px 0 0; padding-left:22px; columns:2; column-gap:28px; }
+  @media (max-width:600px) { nav.toc ol { columns:1; } h1 { font-size:26px; } th, td { padding:9px 10px; } }
+  footer { color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:40px; padding-top:16px; }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="./"><span class="g">Go</span><span class="b">Baz</span></a>
+  <span class="sp"></span>
+  <button class="lang" onclick="setLang()" aria-label="Change language / ಭಾಷೆ ಬದಲಿಸಿ"><span class="en">ಕನ್ನಡ</span><span class="kn">English</span></button>
+</div></header>
+
+<main>
+<!-- ======================= ENGLISH ======================= -->
+<div class="en">
+  <h1>Privacy notice and consent</h1>
+  <p class="meta">Version 1.0 · Effective 23 December 2026 · Applies to go2bazar.in, the GoBaz app (go2bazar.in/app) and GoBaz on WhatsApp</p>
+
+  <div class="box sum"><b>In short</b>
+    <ul>
+      <li>GoBaz connects people in Vijayapura with local shops, services and homes. GoBaz is free and never handles your money.</li>
+      <li>We collect only what is needed: for example your name, mobile number and, for delivery, your address.</li>
+      <li>When you order or ask a question, your details go to <b>the seller you chose</b> so they can serve you. Nobody else.</li>
+      <li>We <b>never sell</b> your data and do not use it for advertising.</li>
+      <li>You can see, correct or delete your data at any time, and withdraw your consent. Write to us on WhatsApp or email (section 12).</li>
+    </ul>
+  </div>
+
+  <nav class="toc box"><b>Contents</b><ol>
+    <li><a href="#who">Who we are</a></li><li><a href="#what">What data we collect and why</a></li>
+    <li><a href="#basis">Why we are allowed to use it</a></li><li><a href="#share">Who can see your data</a></li>
+    <li><a href="#public">What is public in a listing</a></li><li><a href="#where">Where your data is stored</a></li>
+    <li><a href="#keep">How long we keep it</a></li><li><a href="#security">How we protect it</a></li>
+    <li><a href="#device">Data kept only on your phone</a></li><li><a href="#children">Children</a></li>
+    <li><a href="#rights">Your rights</a></li><li><a href="#grievance">Grievance Officer and complaints</a></li>
+    <li><a href="#consent">Your consent</a></li><li><a href="#breach">If something goes wrong</a></li>
+    <li><a href="#changes">Changes to this notice</a></li>
+  </ol></nav>
+
+  <h2 id="who">1. Who we are</h2>
+  <p><b>GoBaz</b> (website <a href="https://go2bazar.in">go2bazar.in</a>) is run by <b>Go2Bazar</b>, Vijayapura, Karnataka, India. Go2Bazar is not yet a registered company. In this notice, "GoBaz", "we" and "us" mean Go2Bazar. "You" means anyone who uses GoBaz.</p>
+  <p>Under India's <b>Digital Personal Data Protection Act, 2023</b> ("DPDP Act") and the DPDP Rules, 2025, GoBaz is the <b>Data Fiduciary</b> for the personal data described here. You are the <b>Data Principal</b>.</p>
+  <p>Contact: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a> · WhatsApp <a href="https://wa.me/917411889838">+91 74118 89838</a> · Vijayapura, Karnataka, India.</p>
+  <p>GoBaz is a meeting place, not a shop. Sellers, service providers and property owners sell directly to you. Each seller is responsible for the personal data you give them outside GoBaz, for example in a WhatsApp chat or a phone call.</p>
+
+  <h2 id="what">2. What data we collect and why</h2>
+  <div class="tw"><table>
+    <tr><th>Who</th><th>What we collect</th><th>Why</th></tr>
+    <tr><td><b>Customers</b> who order, book or ask a question (no account needed)</td>
+      <td>Name, mobile number, delivery address (only for home delivery), the items or service you want, your message, and whether you prefer a call or WhatsApp.</td>
+      <td>To pass your order or question to the seller you chose, so they can contact you and serve you.</td></tr>
+    <tr><td><b>Sellers, service providers and property owners</b> (account)</td>
+      <td>Name, mobile number, a 6-digit PIN (stored only in scrambled, hashed form), email if you choose to give it, area, preferred language, and the date and version of your consent.</td>
+      <td>To create your account, let you log in, show your listings, send you orders and requests, and help you if you forget your PIN.</td></tr>
+    <tr><td>Listing details</td>
+      <td>Business or property name, category, area, WhatsApp number, opening hours, prices, photos, description, UPI ID (if given), FSSAI number (if given).</td>
+      <td>To show your business or property to customers. These details become <b>public</b> once approved (see section 5).</td></tr>
+    <tr><td>People who send their details to GoBaz on WhatsApp</td>
+      <td>What you send us: name, mobile, business details, photos and prices.</td>
+      <td>So the GoBaz team can create your account and listing for you, at your request.</td></tr>
+    <tr><td>Everyone (technical)</td>
+      <td>IP address, browser or phone type, date and time of requests, and records of failed logins.</td>
+      <td>To keep GoBaz secure, stop misuse and spam, and fix problems.</td></tr>
+  </table></div>
+  <p>We do <b>not</b> collect payment card or bank details, Aadhaar, your contacts, your exact GPS location, or health, caste or religion data. GoBaz does not use advertising or tracking cookies, and has no analytics trackers.</p>
+
+  <h2 id="basis">3. Why we are allowed to use it</h2>
+  <ul>
+    <li><b>Your consent</b>, which you give when you create a seller account (section 13).</li>
+    <li><b>Your own request</b>: when you send an order, booking or question, you choose to give us your details for that purpose. This is a legitimate use under Section 7(a) of the DPDP Act.</li>
+    <li><b>Legal duties</b>: when a law, court or government authority in India requires it.</li>
+  </ul>
+  <p>We use your data only for the purposes in this notice. If we ever want to use it for something new, we will ask you first.</p>
+
+  <h2 id="share">4. Who can see your data</h2>
+  <ul>
+    <li><b>The seller you contact</b> sees your name, mobile number, message and, for delivery, your address.</li>
+    <li><b>GoBaz moderators</b>, a small team that checks listings and helps users. They are bound to keep data confidential.</li>
+    <li><b>Service providers</b> who help us run GoBaz and only process data on our instructions: Cloudflare (secure connection to our server), GitHub Pages (hosts the website pages; no account data is stored there).</li>
+    <li><b>WhatsApp (Meta)</b>, only when <i>you</i> tap a WhatsApp button. Your chat is then covered by WhatsApp's own privacy policy.</li>
+    <li><b>Authorities</b>, only when Indian law requires it.</li>
+  </ul>
+  <p>We <b>do not sell, rent or trade</b> your personal data.</p>
+
+  <h2 id="public">5. What is public in a listing</h2>
+  <p>When a listing is approved, anyone can see its name, category, area, WhatsApp number, hours, prices, photos, description and UPI ID (if given). Your PIN, email and the login mobile number in your account are <b>never</b> shown publicly. If your listing's WhatsApp number is your personal number, it will be public. You can use a business number instead.</p>
+
+  <h2 id="where">6. Where your data is stored</h2>
+  <p>GoBaz data is stored on a server controlled by GoBaz, currently located in Germany (European Union). The DPDP Act allows this unless the Government of India restricts transfers to that country. We protect the data in the same way wherever it is stored. We may move it to a server in India in the future.</p>
+
+  <h2 id="keep">7. How long we keep it</h2>
+  <div class="tw"><table>
+    <tr><th>Data</th><th>Kept for</th></tr>
+    <tr><td>Orders, bookings and questions</td><td>12 months from the day you sent them, then deleted automatically.</td></tr>
+    <tr><td>Seller accounts and listings</td><td>Until you delete your account or ask us to. After deletion we keep a minimal record (name, mobile, dates) for 180 days, as Indian IT rules require, then delete it.</td></tr>
+    <tr><td>Server security logs (IP address etc.)</td><td>Up to 7 days, unless needed to investigate misuse.</td></tr>
+    <tr><td>Messages to GoBaz on WhatsApp or email</td><td>As long as needed to help you, and no longer than 12 months.</td></tr>
+  </table></div>
+
+  <h2 id="security">8. How we protect it</h2>
+  <ul>
+    <li>All connections use HTTPS encryption.</li>
+    <li>PINs are never stored in readable form. After 5 wrong PINs, the number is locked for 15 minutes.</li>
+    <li>The full database is not reachable from the internet. Moderators can only approve or hide listings.</li>
+    <li>Prices and order totals are checked on our server, and new listings are reviewed before going live.</li>
+  </ul>
+  <p>No system is perfectly secure, but we take reasonable security safeguards as the DPDP Act requires.</p>
+
+  <h2 id="device">9. Data kept only on your phone</h2>
+  <p>To save you typing, the GoBaz app remembers your language, city, cart, and the name, number and address you last used. This is stored in your phone's browser storage, <b>not on our server</b>. You can remove it by clearing the website data for go2bazar.in in your browser settings.</p>
+
+  <h2 id="children">10. Children</h2>
+  <p>GoBaz is meant for adults. You must be <b>18 or older</b> to create a seller account. Children under 18 should use GoBaz only with a parent or guardian, who places orders for them. We do not knowingly collect data from children or track or target them. If you believe a child has given us personal data, contact us and we will delete it.</p>
+
+  <h2 id="rights">11. Your rights</h2>
+  <p>Under the DPDP Act you have the right to:</p>
+  <ul>
+    <li><b>Access</b>: ask what personal data we hold about you and who we shared it with.</li>
+    <li><b>Correct and update</b>: change your details. Sellers can update their price list in the app under <i>My GoBaz</i>; for other changes, message us.</li>
+    <li><b>Erase</b>: ask us to delete your data. Sellers can tap <i>Delete my account</i> in the app.</li>
+    <li><b>Withdraw consent</b>, as easily as you gave it, by deleting your account or writing to us. This does not affect what was done before you withdrew.</li>
+    <li><b>Complain</b> to our Grievance Officer (section 12).</li>
+    <li><b>Nominate</b> someone to use these rights for you if you die or cannot act yourself. Tell us their name and mobile number.</li>
+  </ul>
+  <p><b>How to ask:</b> send a WhatsApp message to +91 74118 89838 or an email to hello.gobaz@gmail.com, <b>from your registered mobile number</b> or including it. To protect you, we confirm that the request is really from you, usually through that number. We reply as soon as possible and always within the time the law allows.</p>
+  <p>Your duties under the DPDP Act: give true information, do not pretend to be someone else, and do not make false complaints.</p>
+
+  <h2 id="grievance">12. Grievance Officer and complaints</h2>
+  <div class="box">
+    <b>Grievance Officer, GoBaz (Go2Bazar)</b><br>
+    Email: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a><br>
+    WhatsApp / phone: <a href="https://wa.me/917411889838">+91 74118 89838</a><br>
+    Address: Vijayapura, Karnataka, India
+  </div>
+  <p>We <b>acknowledge your complaint within 24 hours</b> and <b>resolve it within 15 days</b>, giving reasons for our decision. This meets the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Consumer Protection (E-Commerce) Rules, 2020 and the DPDP Rules, 2025.</p>
+  <p>If you are not satisfied after using our grievance process, you may complain to the <b>Data Protection Board of India</b> (privacy matters) or to the consumer commission or National Consumer Helpline (consumer matters).</p>
+
+  <h2 id="consent">13. Your consent</h2>
+  <div class="box consent">
+    <p style="margin-top:0">When you create a seller account, you tick a box that says:</p>
+    <p><b>"I am 18 or older. I have read the GoBaz Privacy notice and Terms, and I agree that GoBaz may use my name, mobile number and listing details to create my account, show my listing and send me orders, as described."</b></p>
+    <p>We record the date and version of your consent. Your consent is:</p>
+    <ul style="margin-bottom:0">
+      <li><b>Free</b>: you can still browse and order without an account.</li>
+      <li><b>Specific</b>: only for the purposes listed in this notice.</li>
+      <li><b>Easy to withdraw</b>: tap <i>Delete my account</i> in <i>My GoBaz</i>, or message us. Once withdrawn, we stop using your data, delete it (except what the law requires us to keep, see section 7) and remove your listings.</li>
+    </ul>
+  </div>
+  <p>When you send an order or question <i>without</i> an account, a short note on the form tells you that your details go to that seller. Sending the form is your choice and your request.</p>
+
+  <h2 id="breach">14. If something goes wrong</h2>
+  <p>If there is a personal data breach, we will inform affected users without delay and report it to the Data Protection Board of India, as the DPDP Act and Rules require. We will tell you what happened, what it means for you and what you can do.</p>
+
+  <h2 id="changes">15. Changes to this notice</h2>
+  <p>We may update this notice as GoBaz grows or the law changes. We will show the new version and date here, and tell users in the app. If a change affects what you agreed to, we will ask for your consent again.</p>
+
+  <footer>GoBaz · run by Go2Bazar · Vijayapura, Karnataka, India · <a href="terms.html">Terms</a> · <a href="./">go2bazar.in</a></footer>
+</div>
+
+<!-- ======================= KANNADA ======================= -->
+<div class="kn">
+  <h1>ಗೌಪ್ಯತಾ ಸೂಚನೆ ಮತ್ತು ಸಮ್ಮತಿ</h1>
+  <p class="meta">ಆವೃತ್ತಿ 1.0 · 23 ಡಿಸೆಂಬರ್ 2026 ರಿಂದ ಜಾರಿ · go2bazar.in, GoBaz ಆಪ್ (go2bazar.in/app) ಮತ್ತು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ GoBaz ಗೆ ಅನ್ವಯಿಸುತ್ತದೆ</p>
+
+  <div class="box sum"><b>ಸಂಕ್ಷಿಪ್ತವಾಗಿ</b>
+    <ul>
+      <li>GoBaz ವಿಜಯಪುರದ ಜನರನ್ನು ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು, ಸೇವೆಗಳು ಮತ್ತು ಮನೆಗಳೊಂದಿಗೆ ಜೋಡಿಸುತ್ತದೆ. ಇದು ಉಚಿತ, ಮತ್ತು GoBaz ನಿಮ್ಮ ಹಣವನ್ನು ಎಂದಿಗೂ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ.</li>
+      <li>ಅಗತ್ಯವಿರುವಷ್ಟು ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಸಂಗ್ರಹಿಸುತ್ತೇವೆ: ಉದಾಹರಣೆಗೆ ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಡೆಲಿವರಿಗೆ ವಿಳಾಸ.</li>
+      <li>ನೀವು ಆರ್ಡರ್ ಮಾಡಿದಾಗ ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿದಾಗ, ನಿಮ್ಮ ವಿವರಗಳು <b>ನೀವು ಆರಿಸಿದ ಮಾರಾಟಗಾರರಿಗೆ</b> ಮಾತ್ರ ಹೋಗುತ್ತವೆ.</li>
+      <li>ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಾವು <b>ಎಂದಿಗೂ ಮಾರುವುದಿಲ್ಲ</b> ಮತ್ತು ಜಾಹೀರಾತಿಗೆ ಬಳಸುವುದಿಲ್ಲ.</li>
+      <li>ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ನೋಡಬಹುದು, ತಿದ್ದಬಹುದು ಅಥವಾ ಅಳಿಸಬಹುದು ಮತ್ತು ಸಮ್ಮತಿಯನ್ನು ಹಿಂಪಡೆಯಬಹುದು. ವಾಟ್ಸಾಪ್ ಅಥವಾ ಇಮೇಲ್ ಮೂಲಕ ಬರೆಯಿರಿ (ವಿಭಾಗ 12).</li>
+    </ul>
+  </div>
+
+  <nav class="toc box"><b>ಪರಿವಿಡಿ</b><ol>
+    <li><a href="#k-who">ನಾವು ಯಾರು</a></li><li><a href="#k-what">ಯಾವ ಮಾಹಿತಿ, ಏಕೆ</a></li>
+    <li><a href="#k-basis">ಬಳಸಲು ಕಾನೂನು ಆಧಾರ</a></li><li><a href="#k-share">ನಿಮ್ಮ ಮಾಹಿತಿ ಯಾರಿಗೆ ಕಾಣುತ್ತದೆ</a></li>
+    <li><a href="#k-public">ಪಟ್ಟಿಯಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗಿ ಏನು ಕಾಣುತ್ತದೆ</a></li><li><a href="#k-where">ಮಾಹಿತಿ ಎಲ್ಲಿ ಸಂಗ್ರಹವಾಗಿದೆ</a></li>
+    <li><a href="#k-keep">ಎಷ್ಟು ಕಾಲ ಇಡುತ್ತೇವೆ</a></li><li><a href="#k-security">ಹೇಗೆ ರಕ್ಷಿಸುತ್ತೇವೆ</a></li>
+    <li><a href="#k-device">ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುವ ಮಾಹಿತಿ</a></li><li><a href="#k-children">ಮಕ್ಕಳು</a></li>
+    <li><a href="#k-rights">ನಿಮ್ಮ ಹಕ್ಕುಗಳು</a></li><li><a href="#k-grievance">ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ ಮತ್ತು ದೂರುಗಳು</a></li>
+    <li><a href="#k-consent">ನಿಮ್ಮ ಸಮ್ಮತಿ</a></li><li><a href="#k-breach">ಏನಾದರೂ ತಪ್ಪಾದರೆ</a></li>
+    <li><a href="#k-changes">ಈ ಸೂಚನೆಯಲ್ಲಿ ಬದಲಾವಣೆಗಳು</a></li>
+  </ol></nav>
+
+  <h2 id="k-who">1. ನಾವು ಯಾರು</h2>
+  <p><b>GoBaz</b> (ವೆಬ್‌ಸೈಟ್ <a href="https://go2bazar.in">go2bazar.in</a>) ಅನ್ನು ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತದ <b>Go2Bazar</b> ನಡೆಸುತ್ತದೆ. Go2Bazar ಇನ್ನೂ ನೋಂದಾಯಿತ ಕಂಪನಿಯಾಗಿಲ್ಲ. ಈ ಸೂಚನೆಯಲ್ಲಿ "GoBaz", "ನಾವು" ಎಂದರೆ Go2Bazar. "ನೀವು" ಎಂದರೆ GoBaz ಬಳಸುವ ಯಾರಾದರೂ.</p>
+  <p>ಭಾರತದ <b>ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಕಾಯ್ದೆ, 2023</b> ("DPDP ಕಾಯ್ದೆ") ಮತ್ತು DPDP ನಿಯಮಗಳು, 2025 ರ ಪ್ರಕಾರ, ಇಲ್ಲಿ ವಿವರಿಸಿದ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಗೆ GoBaz <b>ಡೇಟಾ ಫಿಡ್ಯೂಷಿಯರಿ</b> (ಮಾಹಿತಿ ಜವಾಬ್ದಾರ). ನೀವು <b>ಡೇಟಾ ಪ್ರಿನ್ಸಿಪಲ್</b> (ಮಾಹಿತಿಯ ಮಾಲೀಕರು).</p>
+  <p>ಸಂಪರ್ಕ: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a> · ವಾಟ್ಸಾಪ್ <a href="https://wa.me/917411889838">+91 74118 89838</a> · ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತ.</p>
+  <p>GoBaz ಒಂದು ಭೇಟಿಯ ಸ್ಥಳ, ಅಂಗಡಿಯಲ್ಲ. ಮಾರಾಟಗಾರರು, ಸೇವೆ ನೀಡುವವರು ಮತ್ತು ಮನೆ ಮಾಲೀಕರು ನೇರವಾಗಿ ನಿಮಗೆ ಮಾರುತ್ತಾರೆ. GoBaz ಹೊರಗೆ, ಉದಾಹರಣೆಗೆ ವಾಟ್ಸಾಪ್ ಚಾಟ್ ಅಥವಾ ಫೋನ್ ಕರೆಯಲ್ಲಿ ನೀವು ಕೊಡುವ ಮಾಹಿತಿಗೆ ಆಯಾ ಮಾರಾಟಗಾರರೇ ಜವಾಬ್ದಾರರು.</p>
+
+  <h2 id="k-what">2. ಯಾವ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸುತ್ತೇವೆ, ಏಕೆ</h2>
+  <div class="tw"><table>
+    <tr><th>ಯಾರು</th><th>ಏನು ಸಂಗ್ರಹಿಸುತ್ತೇವೆ</th><th>ಏಕೆ</th></tr>
+    <tr><td>ಆರ್ಡರ್, ಬುಕಿಂಗ್ ಅಥವಾ ಪ್ರಶ್ನೆ ಕಳುಹಿಸುವ <b>ಗ್ರಾಹಕರು</b> (ಖಾತೆ ಬೇಕಿಲ್ಲ)</td>
+      <td>ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ಡೆಲಿವರಿ ವಿಳಾಸ (ಮನೆಗೆ ಡೆಲಿವರಿಗೆ ಮಾತ್ರ), ನಿಮಗೆ ಬೇಕಾದ ವಸ್ತು ಅಥವಾ ಸೇವೆ, ನಿಮ್ಮ ಸಂದೇಶ, ಮತ್ತು ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಆಯ್ಕೆ.</td>
+      <td>ನಿಮ್ಮ ಆರ್ಡರ್ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ನೀವು ಆರಿಸಿದ ಮಾರಾಟಗಾರರಿಗೆ ತಲುಪಿಸಲು, ಅವರು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ ಸೇವೆ ನೀಡಲು.</td></tr>
+    <tr><td><b>ಮಾರಾಟಗಾರರು, ಸೇವೆ ನೀಡುವವರು ಮತ್ತು ಮನೆ ಮಾಲೀಕರು</b> (ಖಾತೆ)</td>
+      <td>ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, 6 ಅಂಕಿಯ ಪಿನ್ (ಓದಲಾಗದ ಹ್ಯಾಶ್ ರೂಪದಲ್ಲಿ ಮಾತ್ರ), ನೀವು ಕೊಟ್ಟರೆ ಇಮೇಲ್, ಏರಿಯಾ, ಭಾಷೆ, ಮತ್ತು ನಿಮ್ಮ ಸಮ್ಮತಿಯ ದಿನಾಂಕ ಹಾಗೂ ಆವೃತ್ತಿ.</td>
+      <td>ಖಾತೆ ತೆರೆಯಲು, ಲಾಗಿನ್ ಮಾಡಲು, ನಿಮ್ಮ ಪಟ್ಟಿ ತೋರಿಸಲು, ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳನ್ನು ಕಳುಹಿಸಲು, ಪಿನ್ ಮರೆತರೆ ಸಹಾಯ ಮಾಡಲು.</td></tr>
+    <tr><td>ಪಟ್ಟಿಯ ವಿವರಗಳು</td>
+      <td>ವ್ಯಾಪಾರ ಅಥವಾ ಆಸ್ತಿಯ ಹೆಸರು, ವಿಭಾಗ, ಏರಿಯಾ, ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ, ಸಮಯ, ಬೆಲೆಗಳು, ಫೋಟೋಗಳು, ವಿವರಣೆ, UPI ID (ಕೊಟ್ಟರೆ), FSSAI ಸಂಖ್ಯೆ (ಕೊಟ್ಟರೆ).</td>
+      <td>ನಿಮ್ಮ ವ್ಯಾಪಾರ ಅಥವಾ ಆಸ್ತಿಯನ್ನು ಗ್ರಾಹಕರಿಗೆ ತೋರಿಸಲು. ಅನುಮೋದನೆಯ ನಂತರ ಇವು <b>ಸಾರ್ವಜನಿಕ</b> (ವಿಭಾಗ 5 ನೋಡಿ).</td></tr>
+    <tr><td>ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ GoBaz ಗೆ ವಿವರ ಕಳುಹಿಸುವವರು</td>
+      <td>ನೀವು ಕಳುಹಿಸುವುದು: ಹೆಸರು, ಮೊಬೈಲ್, ವ್ಯಾಪಾರದ ವಿವರ, ಫೋಟೋ ಮತ್ತು ಬೆಲೆಗಳು.</td>
+      <td>ನಿಮ್ಮ ವಿನಂತಿಯಂತೆ GoBaz ತಂಡ ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಪಟ್ಟಿ ತಯಾರಿಸಲು.</td></tr>
+    <tr><td>ಎಲ್ಲರೂ (ತಾಂತ್ರಿಕ)</td>
+      <td>IP ವಿಳಾಸ, ಬ್ರೌಸರ್ ಅಥವಾ ಫೋನ್ ಪ್ರಕಾರ, ವಿನಂತಿಗಳ ದಿನಾಂಕ ಮತ್ತು ಸಮಯ, ವಿಫಲ ಲಾಗಿನ್ ದಾಖಲೆಗಳು.</td>
+      <td>GoBaz ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು, ದುರುಪಯೋಗ ಮತ್ತು ಸ್ಪ್ಯಾಮ್ ತಡೆಯಲು, ಸಮಸ್ಯೆ ಸರಿಪಡಿಸಲು.</td></tr>
+  </table></div>
+  <p>ನಾವು ಕಾರ್ಡ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ವಿವರ, ಆಧಾರ್, ನಿಮ್ಮ ಕಾಂಟ್ಯಾಕ್ಟ್‌ಗಳು, ನಿಖರ GPS ಸ್ಥಳ, ಆರೋಗ್ಯ, ಜಾತಿ ಅಥವಾ ಧರ್ಮದ ಮಾಹಿತಿಯನ್ನು <b>ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ</b>. GoBaz ಜಾಹೀರಾತು ಅಥವಾ ಟ್ರ್ಯಾಕಿಂಗ್ ಕುಕೀಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ, ಮತ್ತು ಅನಾಲಿಟಿಕ್ಸ್ ಟ್ರ್ಯಾಕರ್‌ಗಳಿಲ್ಲ.</p>
+
+  <h2 id="k-basis">3. ಬಳಸಲು ಕಾನೂನು ಆಧಾರ</h2>
+  <ul>
+    <li><b>ನಿಮ್ಮ ಸಮ್ಮತಿ</b>: ಮಾರಾಟಗಾರ ಖಾತೆ ತೆರೆಯುವಾಗ ನೀವು ಕೊಡುತ್ತೀರಿ (ವಿಭಾಗ 13).</li>
+    <li><b>ನಿಮ್ಮದೇ ವಿನಂತಿ</b>: ಆರ್ಡರ್, ಬುಕಿಂಗ್ ಅಥವಾ ಪ್ರಶ್ನೆ ಕಳುಹಿಸಿದಾಗ, ಆ ಉದ್ದೇಶಕ್ಕಾಗಿ ನೀವೇ ವಿವರ ಕೊಡುತ್ತೀರಿ. ಇದು DPDP ಕಾಯ್ದೆಯ ವಿಭಾಗ 7(a) ಅಡಿ ನ್ಯಾಯಸಮ್ಮತ ಬಳಕೆ.</li>
+    <li><b>ಕಾನೂನು ಕರ್ತವ್ಯ</b>: ಭಾರತದ ಕಾನೂನು, ನ್ಯಾಯಾಲಯ ಅಥವಾ ಸರ್ಕಾರಿ ಪ್ರಾಧಿಕಾರ ಕೇಳಿದಾಗ.</li>
+  </ul>
+  <p>ಈ ಸೂಚನೆಯಲ್ಲಿರುವ ಉದ್ದೇಶಗಳಿಗೆ ಮಾತ್ರ ಮಾಹಿತಿ ಬಳಸುತ್ತೇವೆ. ಹೊಸ ಉದ್ದೇಶಕ್ಕೆ ಬಳಸಬೇಕಾದರೆ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತೇವೆ.</p>
+
+  <h2 id="k-share">4. ನಿಮ್ಮ ಮಾಹಿತಿ ಯಾರಿಗೆ ಕಾಣುತ್ತದೆ</h2>
+  <ul>
+    <li><b>ನೀವು ಸಂಪರ್ಕಿಸುವ ಮಾರಾಟಗಾರರು</b>: ನಿಮ್ಮ ಹೆಸರು, ಮೊಬೈಲ್, ಸಂದೇಶ ಮತ್ತು ಡೆಲಿವರಿಗೆ ವಿಳಾಸ.</li>
+    <li><b>GoBaz ಮಾಡರೇಟರ್‌ಗಳು</b>: ಪಟ್ಟಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಬಳಕೆದಾರರಿಗೆ ಸಹಾಯ ಮಾಡುವ ಸಣ್ಣ ತಂಡ. ಅವರು ಮಾಹಿತಿಯನ್ನು ಗೌಪ್ಯವಾಗಿಡಬೇಕು.</li>
+    <li><b>ಸೇವಾ ಪೂರೈಕೆದಾರರು</b>: GoBaz ನಡೆಸಲು ಸಹಾಯ ಮಾಡುವವರು, ನಮ್ಮ ಸೂಚನೆಯಂತೆ ಮಾತ್ರ. Cloudflare (ನಮ್ಮ ಸರ್ವರ್‌ಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ), GitHub Pages (ವೆಬ್‌ಸೈಟ್ ಪುಟಗಳು; ಖಾತೆ ಮಾಹಿತಿ ಅಲ್ಲಿ ಇರುವುದಿಲ್ಲ).</li>
+    <li><b>ವಾಟ್ಸಾಪ್ (Meta)</b>: <i>ನೀವೇ</i> ವಾಟ್ಸಾಪ್ ಬಟನ್ ಒತ್ತಿದಾಗ ಮಾತ್ರ. ಆ ಚಾಟ್‌ಗೆ ವಾಟ್ಸಾಪ್‌ನ ಸ್ವಂತ ಗೌಪ್ಯತಾ ನೀತಿ ಅನ್ವಯಿಸುತ್ತದೆ.</li>
+    <li><b>ಅಧಿಕಾರಿಗಳು</b>: ಭಾರತದ ಕಾನೂನು ಕೇಳಿದಾಗ ಮಾತ್ರ.</li>
+  </ul>
+  <p>ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ನಾವು <b>ಮಾರುವುದಿಲ್ಲ, ಬಾಡಿಗೆಗೆ ಕೊಡುವುದಿಲ್ಲ, ವ್ಯಾಪಾರ ಮಾಡುವುದಿಲ್ಲ</b>.</p>
+
+  <h2 id="k-public">5. ಪಟ್ಟಿಯಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗಿ ಏನು ಕಾಣುತ್ತದೆ</h2>
+  <p>ಪಟ್ಟಿ ಅನುಮೋದನೆಯಾದ ನಂತರ ಅದರ ಹೆಸರು, ವಿಭಾಗ, ಏರಿಯಾ, ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ, ಸಮಯ, ಬೆಲೆ, ಫೋಟೋ, ವಿವರಣೆ ಮತ್ತು UPI ID (ಕೊಟ್ಟರೆ) ಯಾರಿಗೂ ಕಾಣುತ್ತವೆ. ನಿಮ್ಮ ಪಿನ್, ಇಮೇಲ್ ಮತ್ತು ಖಾತೆಯ ಲಾಗಿನ್ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ <b>ಎಂದಿಗೂ</b> ಸಾರ್ವಜನಿಕವಾಗಿ ಕಾಣುವುದಿಲ್ಲ. ಪಟ್ಟಿಯ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಸಂಖ್ಯೆಯಾದರೆ ಅದು ಸಾರ್ವಜನಿಕವಾಗುತ್ತದೆ. ಬದಲಿಗೆ ವ್ಯಾಪಾರದ ಸಂಖ್ಯೆ ಬಳಸಬಹುದು.</p>
+
+  <h2 id="k-where">6. ಮಾಹಿತಿ ಎಲ್ಲಿ ಸಂಗ್ರಹವಾಗಿದೆ</h2>
+  <p>GoBaz ಮಾಹಿತಿಯು GoBaz ನಿಯಂತ್ರಣದ ಸರ್ವರ್‌ನಲ್ಲಿದೆ, ಸದ್ಯ ಜರ್ಮನಿಯಲ್ಲಿ (ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟ). ಭಾರತ ಸರ್ಕಾರ ಆ ದೇಶಕ್ಕೆ ವರ್ಗಾವಣೆ ನಿರ್ಬಂಧಿಸದ ಹೊರತು DPDP ಕಾಯ್ದೆ ಇದಕ್ಕೆ ಅನುಮತಿ ನೀಡುತ್ತದೆ. ಎಲ್ಲೇ ಇದ್ದರೂ ಒಂದೇ ರೀತಿಯಲ್ಲಿ ರಕ್ಷಿಸುತ್ತೇವೆ. ಮುಂದೆ ಭಾರತದ ಸರ್ವರ್‌ಗೆ ವರ್ಗಾಯಿಸಬಹುದು.</p>
+
+  <h2 id="k-keep">7. ಎಷ್ಟು ಕಾಲ ಇಡುತ್ತೇವೆ</h2>
+  <div class="tw"><table>
+    <tr><th>ಮಾಹಿತಿ</th><th>ಇಡುವ ಅವಧಿ</th></tr>
+    <tr><td>ಆರ್ಡರ್, ಬುಕಿಂಗ್ ಮತ್ತು ಪ್ರಶ್ನೆಗಳು</td><td>ಕಳುಹಿಸಿದ ದಿನದಿಂದ 12 ತಿಂಗಳು, ನಂತರ ತಾನಾಗಿಯೇ ಅಳಿಸಲಾಗುತ್ತದೆ.</td></tr>
+    <tr><td>ಮಾರಾಟಗಾರರ ಖಾತೆ ಮತ್ತು ಪಟ್ಟಿಗಳು</td><td>ನೀವು ಖಾತೆ ಅಳಿಸುವವರೆಗೆ ಅಥವಾ ಕೇಳುವವರೆಗೆ. ಅಳಿಸಿದ ನಂತರ ಭಾರತದ IT ನಿಯಮಗಳಂತೆ ಕನಿಷ್ಠ ದಾಖಲೆ (ಹೆಸರು, ಮೊಬೈಲ್, ದಿನಾಂಕ) 180 ದಿನ ಇಟ್ಟು ನಂತರ ಅಳಿಸುತ್ತೇವೆ.</td></tr>
+    <tr><td>ಸರ್ವರ್ ಭದ್ರತಾ ದಾಖಲೆಗಳು (IP ವಿಳಾಸ ಇತ್ಯಾದಿ)</td><td>7 ದಿನಗಳವರೆಗೆ, ದುರುಪಯೋಗ ತನಿಖೆಗೆ ಬೇಕಾದರೆ ಮಾತ್ರ ಹೆಚ್ಚು.</td></tr>
+    <tr><td>ವಾಟ್ಸಾಪ್ ಅಥವಾ ಇಮೇಲ್‌ನಲ್ಲಿ GoBaz ಗೆ ಬಂದ ಸಂದೇಶಗಳು</td><td>ಸಹಾಯ ಮಾಡಲು ಬೇಕಾದಷ್ಟು ಕಾಲ, 12 ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚಿಲ್ಲ.</td></tr>
+  </table></div>
+
+  <h2 id="k-security">8. ಹೇಗೆ ರಕ್ಷಿಸುತ್ತೇವೆ</h2>
+  <ul>
+    <li>ಎಲ್ಲ ಸಂಪರ್ಕಗಳು HTTPS ಎನ್‌ಕ್ರಿಪ್ಷನ್ ಬಳಸುತ್ತವೆ.</li>
+    <li>ಪಿನ್‌ಗಳನ್ನು ಓದಬಹುದಾದ ರೂಪದಲ್ಲಿ ಎಂದಿಗೂ ಇಡುವುದಿಲ್ಲ. 5 ತಪ್ಪು ಪಿನ್‌ಗಳ ನಂತರ ಆ ಸಂಖ್ಯೆ 15 ನಿಮಿಷ ಲಾಕ್ ಆಗುತ್ತದೆ.</li>
+    <li>ಪೂರ್ಣ ಡೇಟಾಬೇಸ್ ಇಂಟರ್ನೆಟ್‌ನಿಂದ ತಲುಪಲಾಗುವುದಿಲ್ಲ. ಮಾಡರೇಟರ್‌ಗಳು ಪಟ್ಟಿಗಳನ್ನು ಅನುಮೋದಿಸಲು ಅಥವಾ ಮರೆಮಾಡಲು ಮಾತ್ರ ಸಾಧ್ಯ.</li>
+    <li>ಬೆಲೆ ಮತ್ತು ಆರ್ಡರ್ ಮೊತ್ತವನ್ನು ನಮ್ಮ ಸರ್ವರ್ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಹೊಸ ಪಟ್ಟಿಗಳನ್ನು ಲೈವ್ ಆಗುವ ಮೊದಲು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.</li>
+  </ul>
+  <p>ಯಾವ ವ್ಯವಸ್ಥೆಯೂ ಸಂಪೂರ್ಣ ಸುರಕ್ಷಿತವಲ್ಲ, ಆದರೆ DPDP ಕಾಯ್ದೆ ಕೇಳುವಂತೆ ಸಮಂಜಸ ಭದ್ರತಾ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತೇವೆ.</p>
+
+  <h2 id="k-device">9. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುವ ಮಾಹಿತಿ</h2>
+  <p>ಮತ್ತೆ ಟೈಪ್ ಮಾಡುವುದನ್ನು ತಪ್ಪಿಸಲು GoBaz ಆಪ್ ನಿಮ್ಮ ಭಾಷೆ, ನಗರ, ಕಾರ್ಟ್ ಮತ್ತು ಕೊನೆಯ ಬಾರಿ ಬಳಸಿದ ಹೆಸರು, ಸಂಖ್ಯೆ, ವಿಳಾಸವನ್ನು ನೆನಪಿಡುತ್ತದೆ. ಇದು ನಿಮ್ಮ ಫೋನ್‌ನ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ, <b>ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿ ಅಲ್ಲ</b>. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ go2bazar.in ನ ವೆಬ್‌ಸೈಟ್ ಡೇಟಾ ಅಳಿಸಿ ತೆಗೆಯಬಹುದು.</p>
+
+  <h2 id="k-children">10. ಮಕ್ಕಳು</h2>
+  <p>GoBaz ವಯಸ್ಕರಿಗಾಗಿ. ಮಾರಾಟಗಾರ ಖಾತೆ ತೆರೆಯಲು <b>18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು</b> ಆಗಿರಬೇಕು. 18 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳು ಪೋಷಕರೊಂದಿಗೆ ಮಾತ್ರ GoBaz ಬಳಸಬೇಕು; ಪೋಷಕರೇ ಆರ್ಡರ್ ಮಾಡಬೇಕು. ನಾವು ತಿಳಿದೂ ಮಕ್ಕಳ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ, ಅವರನ್ನು ಟ್ರ್ಯಾಕ್ ಅಥವಾ ಗುರಿ ಮಾಡುವುದಿಲ್ಲ. ಮಗುವೊಂದು ನಮಗೆ ಮಾಹಿತಿ ಕೊಟ್ಟಿದೆ ಎಂದು ಅನಿಸಿದರೆ ಸಂಪರ್ಕಿಸಿ, ನಾವು ಅಳಿಸುತ್ತೇವೆ.</p>
+
+  <h2 id="k-rights">11. ನಿಮ್ಮ ಹಕ್ಕುಗಳು</h2>
+  <p>DPDP ಕಾಯ್ದೆಯಡಿ ನಿಮಗೆ ಈ ಹಕ್ಕುಗಳಿವೆ:</p>
+  <ul>
+    <li><b>ನೋಡುವ ಹಕ್ಕು</b>: ನಿಮ್ಮ ಬಗ್ಗೆ ನಾವು ಯಾವ ಮಾಹಿತಿ ಇಟ್ಟಿದ್ದೇವೆ, ಯಾರಿಗೆ ಕೊಟ್ಟಿದ್ದೇವೆ ಎಂದು ಕೇಳಬಹುದು.</li>
+    <li><b>ತಿದ್ದುವ ಹಕ್ಕು</b>: ವಿವರ ಬದಲಿಸಬಹುದು. ಮಾರಾಟಗಾರರು ಬೆಲೆ ಪಟ್ಟಿಯನ್ನು ಆಪ್‌ನ <i>ನನ್ನ GoBaz</i> ನಲ್ಲಿ ಬದಲಿಸಬಹುದು; ಇತರ ಬದಲಾವಣೆಗಳಿಗೆ ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ.</li>
+    <li><b>ಅಳಿಸುವ ಹಕ್ಕು</b>: ನಿಮ್ಮ ಮಾಹಿತಿ ಅಳಿಸಲು ಕೇಳಬಹುದು. ಮಾರಾಟಗಾರರು ಆಪ್‌ನಲ್ಲಿ <i>ನನ್ನ ಖಾತೆ ಅಳಿಸಿ</i> ಒತ್ತಬಹುದು.</li>
+    <li><b>ಸಮ್ಮತಿ ಹಿಂಪಡೆಯುವ ಹಕ್ಕು</b>: ಕೊಟ್ಟಷ್ಟೇ ಸುಲಭವಾಗಿ, ಖಾತೆ ಅಳಿಸಿ ಅಥವಾ ನಮಗೆ ಬರೆದು. ಹಿಂಪಡೆಯುವ ಮೊದಲು ಆದ ಕೆಲಸಕ್ಕೆ ಇದು ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.</li>
+    <li><b>ದೂರು ನೀಡುವ ಹಕ್ಕು</b>: ನಮ್ಮ ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿಗೆ (ವಿಭಾಗ 12).</li>
+    <li><b>ನಾಮನಿರ್ದೇಶನ</b>: ನೀವು ಮರಣ ಹೊಂದಿದರೆ ಅಥವಾ ಅಸಮರ್ಥರಾದರೆ ನಿಮ್ಮ ಪರವಾಗಿ ಈ ಹಕ್ಕು ಬಳಸಲು ಒಬ್ಬರನ್ನು ನೇಮಿಸಬಹುದು. ಅವರ ಹೆಸರು ಮತ್ತು ಮೊಬೈಲ್ ತಿಳಿಸಿ.</li>
+  </ul>
+  <p><b>ಹೇಗೆ ಕೇಳುವುದು:</b> +91 74118 89838 ಗೆ ವಾಟ್ಸಾಪ್ ಅಥವಾ hello.gobaz@gmail.com ಗೆ ಇಮೇಲ್ ಮಾಡಿ, <b>ನಿಮ್ಮ ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯಿಂದ</b> ಅಥವಾ ಆ ಸಂಖ್ಯೆಯನ್ನು ತಿಳಿಸಿ. ನಿಮ್ಮ ರಕ್ಷಣೆಗಾಗಿ, ವಿನಂತಿ ನಿಜವಾಗಿಯೂ ನಿಮ್ಮದೇ ಎಂದು ಸಾಮಾನ್ಯವಾಗಿ ಆ ಸಂಖ್ಯೆಯ ಮೂಲಕ ಖಚಿತಪಡಿಸುತ್ತೇವೆ. ಸಾಧ್ಯವಾದಷ್ಟು ಬೇಗ, ಕಾನೂನು ಅನುಮತಿಸುವ ಸಮಯದೊಳಗೆ ಉತ್ತರಿಸುತ್ತೇವೆ.</p>
+  <p>DPDP ಕಾಯ್ದೆಯಡಿ ನಿಮ್ಮ ಕರ್ತವ್ಯಗಳು: ಸತ್ಯ ಮಾಹಿತಿ ಕೊಡಿ, ಬೇರೊಬ್ಬರಂತೆ ನಟಿಸಬೇಡಿ, ಸುಳ್ಳು ದೂರು ನೀಡಬೇಡಿ.</p>
+
+  <h2 id="k-grievance">12. ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ ಮತ್ತು ದೂರುಗಳು</h2>
+  <div class="box">
+    <b>ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ, GoBaz (Go2Bazar)</b><br>
+    ಇಮೇಲ್: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a><br>
+    ವಾಟ್ಸಾಪ್ / ಫೋನ್: <a href="https://wa.me/917411889838">+91 74118 89838</a><br>
+    ವಿಳಾಸ: ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತ
+  </div>
+  <p>ನಿಮ್ಮ ದೂರನ್ನು <b>24 ಗಂಟೆಗಳೊಳಗೆ ಸ್ವೀಕರಿಸಿರುವುದಾಗಿ ತಿಳಿಸುತ್ತೇವೆ</b> ಮತ್ತು <b>15 ದಿನಗಳೊಳಗೆ ಬಗೆಹರಿಸುತ್ತೇವೆ</b>, ನಿರ್ಧಾರಕ್ಕೆ ಕಾರಣಗಳೊಂದಿಗೆ. ಇದು ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ (ಮಧ್ಯವರ್ತಿ ಮಾರ್ಗಸೂಚಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಮಾಧ್ಯಮ ನೀತಿಸಂಹಿತೆ) ನಿಯಮಗಳು 2021, ಗ್ರಾಹಕ ಸಂರಕ್ಷಣೆ (ಇ-ಕಾಮರ್ಸ್) ನಿಯಮಗಳು 2020 ಮತ್ತು DPDP ನಿಯಮಗಳು 2025 ಕ್ಕೆ ಅನುಗುಣವಾಗಿದೆ.</p>
+  <p>ನಮ್ಮ ಕುಂದುಕೊರತೆ ವ್ಯವಸ್ಥೆ ಬಳಸಿದ ನಂತರವೂ ತೃಪ್ತಿ ಇಲ್ಲದಿದ್ದರೆ, ಗೌಪ್ಯತೆ ವಿಷಯಗಳಿಗೆ <b>ಭಾರತದ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಮಂಡಳಿ</b>ಗೆ, ಗ್ರಾಹಕ ವಿಷಯಗಳಿಗೆ ಗ್ರಾಹಕ ಆಯೋಗ ಅಥವಾ ರಾಷ್ಟ್ರೀಯ ಗ್ರಾಹಕ ಸಹಾಯವಾಣಿಗೆ ದೂರು ನೀಡಬಹುದು.</p>
+
+  <h2 id="k-consent">13. ನಿಮ್ಮ ಸಮ್ಮತಿ</h2>
+  <div class="box consent">
+    <p style="margin-top:0">ಮಾರಾಟಗಾರ ಖಾತೆ ತೆರೆಯುವಾಗ ನೀವು ಈ ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡುತ್ತೀರಿ:</p>
+    <p><b>"ನನಗೆ 18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು. GoBaz ಗೌಪ್ಯತಾ ಸೂಚನೆ ಮತ್ತು ನಿಯಮಗಳನ್ನು ಓದಿದ್ದೇನೆ. ನನ್ನ ಖಾತೆ ತೆರೆಯಲು, ಪಟ್ಟಿ ತೋರಿಸಲು ಮತ್ತು ಆರ್ಡರ್ ಕಳುಹಿಸಲು GoBaz ನನ್ನ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಟ್ಟಿಯ ವಿವರಗಳನ್ನು ವಿವರಿಸಿದಂತೆ ಬಳಸಲು ಒಪ್ಪುತ್ತೇನೆ."</b></p>
+    <p>ನಿಮ್ಮ ಸಮ್ಮತಿಯ ದಿನಾಂಕ ಮತ್ತು ಆವೃತ್ತಿಯನ್ನು ದಾಖಲಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಸಮ್ಮತಿ:</p>
+    <ul style="margin-bottom:0">
+      <li><b>ಸ್ವತಂತ್ರ</b>: ಖಾತೆ ಇಲ್ಲದೆಯೂ ನೋಡಬಹುದು ಮತ್ತು ಆರ್ಡರ್ ಮಾಡಬಹುದು.</li>
+      <li><b>ನಿರ್ದಿಷ್ಟ</b>: ಈ ಸೂಚನೆಯಲ್ಲಿರುವ ಉದ್ದೇಶಗಳಿಗೆ ಮಾತ್ರ.</li>
+      <li><b>ಹಿಂಪಡೆಯಲು ಸುಲಭ</b>: <i>ನನ್ನ GoBaz</i> ನಲ್ಲಿ <i>ನನ್ನ ಖಾತೆ ಅಳಿಸಿ</i> ಒತ್ತಿ, ಅಥವಾ ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಹಿಂಪಡೆದ ನಂತರ ನಿಮ್ಮ ಮಾಹಿತಿ ಬಳಕೆ ನಿಲ್ಲಿಸಿ, ಅಳಿಸುತ್ತೇವೆ (ಕಾನೂನು ಕೇಳುವಷ್ಟನ್ನು ಹೊರತುಪಡಿಸಿ, ವಿಭಾಗ 7) ಮತ್ತು ನಿಮ್ಮ ಪಟ್ಟಿಗಳನ್ನು ತೆಗೆಯುತ್ತೇವೆ.</li>
+    </ul>
+  </div>
+  <p>ಖಾತೆ <i>ಇಲ್ಲದೆ</i> ಆರ್ಡರ್ ಅಥವಾ ಪ್ರಶ್ನೆ ಕಳುಹಿಸುವಾಗ, ನಿಮ್ಮ ವಿವರಗಳು ಆ ಮಾರಾಟಗಾರರಿಗೆ ಹೋಗುತ್ತವೆ ಎಂದು ಫಾರ್ಮ್‌ನಲ್ಲಿ ಚಿಕ್ಕ ಸೂಚನೆ ಇರುತ್ತದೆ. ಫಾರ್ಮ್ ಕಳುಹಿಸುವುದು ನಿಮ್ಮ ಆಯ್ಕೆ ಮತ್ತು ನಿಮ್ಮ ವಿನಂತಿ.</p>
+
+  <h2 id="k-breach">14. ಏನಾದರೂ ತಪ್ಪಾದರೆ</h2>
+  <p>ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಸೋರಿಕೆಯಾದರೆ, DPDP ಕಾಯ್ದೆ ಮತ್ತು ನಿಯಮಗಳು ಕೇಳುವಂತೆ ಬಾಧಿತ ಬಳಕೆದಾರರಿಗೆ ತಡಮಾಡದೆ ತಿಳಿಸುತ್ತೇವೆ ಮತ್ತು ಭಾರತದ ಡೇಟಾ ಸಂರಕ್ಷಣಾ ಮಂಡಳಿಗೆ ವರದಿ ಮಾಡುತ್ತೇವೆ. ಏನಾಯಿತು, ನಿಮಗೆ ಅದರ ಅರ್ಥವೇನು ಮತ್ತು ನೀವು ಏನು ಮಾಡಬಹುದು ಎಂದು ತಿಳಿಸುತ್ತೇವೆ.</p>
+
+  <h2 id="k-changes">15. ಈ ಸೂಚನೆಯಲ್ಲಿ ಬದಲಾವಣೆಗಳು</h2>
+  <p>GoBaz ಬೆಳೆದಂತೆ ಅಥವಾ ಕಾನೂನು ಬದಲಾದಂತೆ ಈ ಸೂಚನೆಯನ್ನು ನವೀಕರಿಸಬಹುದು. ಹೊಸ ಆವೃತ್ತಿ ಮತ್ತು ದಿನಾಂಕವನ್ನು ಇಲ್ಲಿ ತೋರಿಸಿ ಆಪ್‌ನಲ್ಲಿ ತಿಳಿಸುತ್ತೇವೆ. ನೀವು ಒಪ್ಪಿದ್ದರ ಮೇಲೆ ಬದಲಾವಣೆ ಪರಿಣಾಮ ಬೀರಿದರೆ ಮತ್ತೆ ಸಮ್ಮತಿ ಕೇಳುತ್ತೇವೆ.</p>
+  <p class="meta">ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಆವೃತ್ತಿಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸವಿದ್ದರೆ, ಅರ್ಥ ಸ್ಪಷ್ಟಪಡಿಸಲು ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ.</p>
+
+  <footer>GoBaz · Go2Bazar ನಡೆಸುತ್ತದೆ · ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತ · <a href="terms.html">ನಿಯಮಗಳು</a> · <a href="./">go2bazar.in</a></footer>
+</div>
+</main>
+<script>
+  function setLang() {
+    var l = document.documentElement.getAttribute("data-l") === "kn" ? "en" : "kn";
+    document.documentElement.setAttribute("data-l", l); document.documentElement.lang = l;
+    try { localStorage.setItem("lang", JSON.stringify(l)); } catch (e) {}
+  }
+</script>
+</body>
+</html>

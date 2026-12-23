@@ -85,7 +85,7 @@
   const newPin = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); };
   const pinBox = (name, phone, pin, isNew) => {
     const msg = (isNew ? `Namaskara ${name}, your business is now on GoBaz.\n` : `Namaskara ${name}, here is your new GoBaz PIN.\n`) +
-      `Log in at https://go2bazar.in/app/#/me\nMobile: ${phone}\nPIN: ${pin}\nPlease keep this PIN private.`;
+      `Log in at https://go2bazar.in/app/#/me\nMobile: ${phone}\nPIN: ${pin}\nPlease keep this PIN private.` + (isNew ? `\nHow GoBaz uses your details: https://go2bazar.in/privacy.html` : "");
     return `<div class="card pinok"><div class="m">${isNew ? "Listing created and live." : "New PIN for"} <b>${esc(name)}</b> · ${esc(phone)}</div>
       <div class="pinbig">${esc(pin)}</div><p class="hint">Send it only to this number. It is shown once and not saved.</p>
       <a class="abtn go2" href="https://wa.me/91${esc(phone)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.chat}Send PIN on WhatsApp</a></div>`;
@@ -116,6 +116,7 @@
       <label class="chk"><input type="checkbox" name="delivery">Home delivery</label> <label class="chk"><input type="checkbox" name="pickup" checked>Pickup</label>
       <label class="f">About<textarea name="about" rows="2" maxlength="500"></textarea></label>
       <label class="f">Photo<input name="photo" type="file" accept="image/*"></label>
+      <label class="chk" style="align-items:flex-start;margin:6px 0 12px"><input type="checkbox" name="consent" required style="margin-top:3px"><span>The owner is 18 or older and agreed on WhatsApp that GoBaz may use their name, mobile number and these details to list them (<a href="../privacy.html#consent" target="_blank">Privacy notice</a>).</span></label>
       <button class="btn dark" id="addbtn">Create and put live</button></form><div id="addout"></div></div>`;
   }
 
@@ -178,7 +179,7 @@
       busy = true; const btn = document.getElementById("addbtn"); btn.disabled = true; btn.textContent = "Creating…";
       const pin = newPin(); const owner = new PocketBase(window.GOBAZ_API, new (pb.authStore.constructor)("gobaz_assist_tmp")); owner.autoCancellation(false);
       try {
-        try { await owner.collection("users").create({ name: f.owner.value.trim(), phone, password: pin, passwordConfirm: pin, lang: "kn" }); }
+        try { await owner.collection("users").create({ name: f.owner.value.trim(), phone, password: pin, passwordConfirm: pin, lang: "kn", consent: true, consent_via: "whatsapp" }); }
         catch (e) { const d = e.response && e.response.data; if (d && d.phone && d.phone.code === "validation_not_unique") throw new Error("This mobile number already has a GoBaz account. Ask the owner to log in, or use Reset a PIN."); throw e; }
         await owner.collection("users").authWithPassword(phone, pin);
         const fd = new FormData();

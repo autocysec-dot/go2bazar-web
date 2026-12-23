@@ -38,6 +38,9 @@
       phoneTaken: "This mobile number already has a GoBaz account. Log in, or ask GoBaz for a new PIN.", wrongPin: "Wrong mobile number or PIN.",
       helpT: "Finding this hard?", helpP: "Send your shop name, photos, timings and prices on WhatsApp. The GoBaz team will list it for you, free.", helpBtn: "Send details on WhatsApp",
       helpMsg: "Hello GoBaz, please list my business.\nName:\nCategory:\nArea:\nOpening hours:\nPrices or price list:\n(I will send photos here)", forgotMsg: "Hello GoBaz, I forgot my PIN. Please send me a new one. My mobile number: ",
+      consentL: "I am 18 or older. I have read the GoBaz <a href=\"../privacy.html#consent\" target=\"_blank\">Privacy notice</a> and <a href=\"../terms.html\" target=\"_blank\">Terms</a>, and I agree that GoBaz may use my name, mobile number and listing details to create my account, show my listing and send me orders.",
+      consentNeed: "Please tick the box to agree and confirm you are 18 or older.", custNotice: "Your name, number (and address, for delivery) go only to this seller so they can reply. <a href=\"../privacy.html\" target=\"_blank\">Privacy</a>",
+      privacy: "Privacy notice", delAcc: "Delete my account", delQ: "Delete your GoBaz account?\n\nYour listings, price lists, and the orders and questions you received will be removed. This cannot be undone.", delQ2: "Are you sure? Type DELETE to confirm.", delDone: "Your account and data have been deleted.",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
       whatSell: "What do you want to list?", kShop: "Shop", kShopS: "Kirana, bakery, store", kHome: "Home business", kHomeS: "No shop needed",
@@ -96,6 +99,9 @@
       phoneTaken: "ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಈಗಾಗಲೇ GoBaz ಖಾತೆ ಇದೆ. ಲಾಗಿನ್ ಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪಿನ್‌ಗಾಗಿ GoBaz ಕೇಳಿ.", wrongPin: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಪಿನ್ ತಪ್ಪಾಗಿದೆ.",
       helpT: "ಕಷ್ಟವಾಗುತ್ತಿದೆಯೇ?", helpP: "ನಿಮ್ಮ ಅಂಗಡಿಯ ಹೆಸರು, ಫೋಟೋ, ಸಮಯ ಮತ್ತು ಬೆಲೆಗಳನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ. GoBaz ತಂಡ ಉಚಿತವಾಗಿ ಸೇರಿಸುತ್ತದೆ.", helpBtn: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿವರ ಕಳುಹಿಸಿ",
       helpMsg: "ನಮಸ್ಕಾರ GoBaz, ದಯವಿಟ್ಟು ನನ್ನ ವ್ಯಾಪಾರವನ್ನು ಸೇರಿಸಿ.\nಹೆಸರು:\nವಿಭಾಗ:\nಏರಿಯಾ:\nಸಮಯ:\nಬೆಲೆಗಳು:\n(ಫೋಟೋಗಳನ್ನು ಇಲ್ಲಿ ಕಳುಹಿಸುತ್ತೇನೆ)", forgotMsg: "ನಮಸ್ಕಾರ GoBaz, ನನ್ನ ಪಿನ್ ಮರೆತಿದ್ದೇನೆ. ಹೊಸ ಪಿನ್ ಕಳುಹಿಸಿ. ನನ್ನ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ: ",
+      consentL: "ನನಗೆ 18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು. GoBaz <a href=\"../privacy.html#k-consent\" target=\"_blank\">ಗೌಪ್ಯತಾ ಸೂಚನೆ</a> ಮತ್ತು <a href=\"../terms.html\" target=\"_blank\">ನಿಯಮಗಳನ್ನು</a> ಓದಿದ್ದೇನೆ. ನನ್ನ ಖಾತೆ ತೆರೆಯಲು, ಪಟ್ಟಿ ತೋರಿಸಲು ಮತ್ತು ಆರ್ಡರ್ ಕಳುಹಿಸಲು GoBaz ನನ್ನ ಹೆಸರು, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು ಪಟ್ಟಿಯ ವಿವರಗಳನ್ನು ಬಳಸಲು ಒಪ್ಪುತ್ತೇನೆ.",
+      consentNeed: "ದಯವಿಟ್ಟು ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ ಒಪ್ಪಿಗೆ ನೀಡಿ ಮತ್ತು 18 ವರ್ಷ ಮೇಲ್ಪಟ್ಟವರು ಎಂದು ಖಚಿತಪಡಿಸಿ.", custNotice: "ನಿಮ್ಮ ಹೆಸರು, ಸಂಖ್ಯೆ (ಮತ್ತು ಡೆಲಿವರಿಗೆ ವಿಳಾಸ) ಉತ್ತರಿಸಲು ಈ ಮಾರಾಟಗಾರರಿಗೆ ಮಾತ್ರ ಹೋಗುತ್ತವೆ. <a href=\"../privacy.html\" target=\"_blank\">ಗೌಪ್ಯತೆ</a>",
+      privacy: "ಗೌಪ್ಯತಾ ಸೂಚನೆ", delAcc: "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ", delQ: "ನಿಮ್ಮ GoBaz ಖಾತೆ ಅಳಿಸಬೇಕೆ?\n\nನಿಮ್ಮ ಪಟ್ಟಿಗಳು, ಬೆಲೆ ಪಟ್ಟಿಗಳು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಆರ್ಡರ್, ಪ್ರಶ್ನೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", delQ2: "ಖಚಿತವೇ? ದೃಢಪಡಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ.", delDone: "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಮಾಹಿತಿ ಅಳಿಸಲಾಗಿದೆ.",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
       haveAcc: "ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", noAcc: "ಹೊಸಬರೇ? ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ",
       whatSell: "ಏನನ್ನು ಸೇರಿಸಬೇಕು?", kShop: "ಅಂಗಡಿ", kShopS: "ಕಿರಾಣಿ, ಬೇಕರಿ", kHome: "ಮನೆ ಉದ್ಯಮ", kHomeS: "ಅಂಗಡಿ ಬೇಕಿಲ್ಲ",
@@ -476,7 +482,8 @@
   // customer name/phone fields, remembered on this phone
   const custFields = () => { const c = LS.get("cust", {}); return `
     <label class="f">${t("yourName")} *<input name="cname" required maxlength="60" autocomplete="name" value="${esc(c.name)}"></label>
-    <label class="f">${t("phone")} *<input name="cphone" required inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel" value="${esc(c.phone)}"></label>`; };
+    <label class="f">${t("phone")} *<input name="cphone" required inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel" value="${esc(c.phone)}"></label>
+    <p class="cnote">${t("custNotice")}</p>`; };
   const custValues = (f) => { const name = f.cname.value.trim(), phone = f.cphone.value.replace(/\s/g, "");
     if (!name || !/^[0-9+]{10,15}$/.test(phone)) { alertBox(t("required")); return null; } LS.set("cust", { name, phone }); return { name, phone }; };
   const alertBox = (m) => { let n = document.getElementById("msg"); if (!n) { n = document.createElement("div"); n.id = "msg"; n.className = "note err"; document.querySelector("main").prepend(n); } n.textContent = m; n.scrollIntoView({ block: "center" }); };
@@ -586,6 +593,7 @@
         <label class="f">${t("mobile")} *<input name="phone" required inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98xxxxxxxx">${su ? `<small class="fh">${t("mobileH")}</small>` : ""}</label>
         ${pinIn("pin", t("pin"), su ? "new-password" : "current-password")}
         ${su ? pinIn("pin2", t("pin2"), "new-password") + `<small class="fh" style="margin-top:-6px;display:block">${t("pinH")}</small>` : ""}
+        ${su ? `<label class="consent"><input type="checkbox" name="consent"><span>${t("consentL")}</span></label>` : ""}
         <button class="btn">${su ? t("signup") : t("login")}</button>
         ${su ? "" : `<p style="text-align:center;margin:12px 0 0">${HELP_WA ? `<a style="color:var(--orange-dark);font-weight:600" href="#" onclick="BZ.forgot(this);return false">${t("forgot")}</a>` : `<span class="m">${t("forgot")} ${t("forgotNoWa")}${window.GOBAZ_HELP_EMAIL ? ` <a href="mailto:${esc(window.GOBAZ_HELP_EMAIL)}">${esc(window.GOBAZ_HELP_EMAIL)}</a>` : ""}</span>`}</p>`}
       </form>
@@ -602,9 +610,10 @@
     if (!/^[6-9][0-9]{9}$/.test(phone)) return alertBox(t("mobBad"));
     if (mode === "signup" && !/^[0-9]{6}$/.test(pin)) return alertBox(t("pinBad"));
     if (mode === "signup" && pin !== f.pin2.value.trim()) return alertBox(t("pinMismatch"));
+    if (mode === "signup" && !f.consent.checked) return alertBox(t("consentNeed"));
     const btn = f.querySelector("button.btn"); btn.disabled = true;
     try {
-      if (mode === "signup") await pb.collection("users").create({ name: f.name.value.trim(), phone, password: pin, passwordConfirm: pin, lang });
+      if (mode === "signup") await pb.collection("users").create({ name: f.name.value.trim(), phone, password: pin, passwordConfirm: pin, lang, consent: true });
       await pb.collection("users").authWithPassword(phone, pin);
       location.hash = "#/" + next; route();
     } catch (e) {
@@ -731,11 +740,18 @@
           <div class="price">${money(o.total)}</div></div><div class="chips" style="margin:10px 0 0">${ordBtns(o)}<a class="chip" href="${esc(waLink(o.phone, "Hello " + o.name + ", about your GoBaz order:"))}" target="_blank">WhatsApp</a></div></div>`).join("") : ""}
 
         <div style="height:16px"></div><button class="btn alt" style="margin-bottom:10px" onclick='BZ.share(${JSON.stringify(t("shareMsgApp")).replace(/'/g, "&#39;")}, "")'>${icon("share")}${t("shareApp")}</button>${canOfferInstall() ? `<button class="btn alt" style="margin-bottom:10px" onclick="BZ.install()">${t("inst")}</button>` : ""}<button class="btn alt" onclick="BZ.logout()">${t("logout")}</button>
+        <p style="text-align:center;margin:18px 0 0;font-size:14px"><a href="../privacy.html" target="_blank" style="color:var(--muted)">${t("privacy")}</a> · <a href="#" onclick="BZ.delAcc();return false" style="color:#9B1C1C;font-weight:600">${t("delAcc")}</a></p>
       </main>` + nav("me"));
     } catch (e) { fail(e); }
   }
   BZ.estat = async (id, s) => { try { await pb.collection("enquiries").update(id, { status: s }); me({}); } catch (e) { alertBox(errMsg(e)); } };
   BZ.ostat = async (id, s) => { try { await pb.collection("orders").update(id, { status: s }); me({}); } catch (e) { alertBox(errMsg(e)); } };
+  BZ.delAcc = async () => {
+    if (!confirm(t("delQ"))) return;
+    if ((prompt(t("delQ2")) || "").trim().toUpperCase() !== "DELETE") return;
+    try { await pb.send("/api/collections/users/gobaz-delete-me", { method: "POST" }); pb.authStore.clear(); alertBox(t("delDone")); location.hash = "#/"; }
+    catch (e) { alertBox(errMsg(e)); }
+  };
   BZ.logout = () => { pb.authStore.clear(); location.hash = "#/"; };
 
   async function manageItems(shopId) {

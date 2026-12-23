@@ -1,6 +1,134 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GoBaz · Terms</title>
-<style>body{font:16px/1.6 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#1C1B19;background:#F6F4EF}.d{background:#FCEBD9;color:#8A3F07;padding:12px;border-radius:12px}a{color:#0E6B5C}</style></head><body>
-<p><a href="./"><b><span style="color:#0E8F4E">Go</span><span style="color:#E8650A">Baz</span></b></a></p>
-<p class="d"><b>DRAFT.</b> Fill in the [brackets] and have a lawyer in India review this before launch.</p><h1>Terms of use</h1>
-<p>GoBaz is run by [Company name, India]. GoBaz is a free listing platform: it connects buyers with local shops, home businesses and property owners in Vijayapura.</p>
-<ul><li>GoBaz charges no fee or commission to buyers or sellers in this version.</li><li>Sales and payments happen directly between buyer and seller. GoBaz does not handle money and is not a party to the sale.</li><li>Sellers are responsible for their products, prices, food safety (including FSSAI registration where required) and the truth of their listings.</li><li>We check new listings before they go live and may remove any listing.</li><li>Complaints: [Grievance officer name], <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a>. We reply within [48 hours] and resolve within one month.</li></ul></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoBaz · Terms of use</title>
+<meta name="description" content="Terms of use for GoBaz (go2bazar.in), the free local marketplace for Vijayapura.">
+<link rel="icon" href="app/icons/icon-192.png">
+<script>
+  (function () {
+    var l = new URLSearchParams(location.search).get("lang");
+    try { if (!l) l = JSON.parse(localStorage.getItem("lang") || "null"); } catch (e) {}
+    if (!l) l = /^kn/i.test(navigator.language || "") ? "kn" : "en";
+    document.documentElement.setAttribute("data-l", l === "kn" ? "kn" : "en"); document.documentElement.lang = l === "kn" ? "kn" : "en";
+  })();
+</script>
+<style>
+  :root { --g:#0E8F4E; --o:#E8650A; --ink:#1C1B19; --muted:#5E5A52; --line:#E7E2D8; --bg:#F6F4EF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  html[data-l="kn"] body { font-family:"Noto Sans Kannada",Inter,system-ui,sans-serif; line-height:1.75; }
+  html[data-l="kn"] .en, html:not([data-l="kn"]) .kn { display:none !important; }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:5; }
+  header .in { max-width:820px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:12px; }
+  .logo { font-weight:800; font-size:22px; text-decoration:none; letter-spacing:-.02em; }
+  .logo .g { color:var(--g); } .logo .b { color:var(--o); }
+  .sp { flex:1; }
+  .lang { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; font:600 14px inherit; cursor:pointer; color:var(--ink); }
+  main { max-width:820px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:30px; line-height:1.2; margin:8px 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:20px; margin:34px 0 8px; padding-top:6px; }
+  h3 { font-size:16px; margin:18px 0 4px; }
+  .meta { color:var(--muted); font-size:14px; margin:0 0 18px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:14px 0; }
+  .sum { background:#EAF6EF; border-color:#BFE3CD; }
+  .sum ul { margin:6px 0 0; padding-left:20px; }
+  .consent { background:#FFF6EC; border-color:#F6D7B5; }
+  table { width:100%; border-collapse:collapse; font-size:15px; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { background:#FBFAF7; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:0; }
+  .tw { overflow-x:auto; }
+  a { color:#0E6B5C; }
+  nav.toc { font-size:15px; } nav.toc ol { margin:6px 0 0; padding-left:22px; columns:2; column-gap:28px; }
+  @media (max-width:600px) { nav.toc ol { columns:1; } h1 { font-size:26px; } th, td { padding:9px 10px; } }
+  footer { color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:40px; padding-top:16px; }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="./"><span class="g">Go</span><span class="b">Baz</span></a>
+  <span class="sp"></span>
+  <button class="lang" onclick="setLang()" aria-label="Change language / ಭಾಷೆ ಬದಲಿಸಿ"><span class="en">ಕನ್ನಡ</span><span class="kn">English</span></button>
+</div></header>
+
+<main>
+<div class="en">
+  <h1>Terms of use</h1>
+  <p class="meta">Version 1.0 · Effective 23 December 2026</p>
+  <h2>1. About GoBaz</h2>
+  <p>GoBaz (go2bazar.in) is run by <b>Go2Bazar</b>, Vijayapura, Karnataka, India (not yet a registered company). GoBaz is a free listing platform that connects customers with local shops, services, home businesses and property owners. By using GoBaz you agree to these terms and to our <a href="privacy.html">Privacy notice</a>.</p>
+  <h2>2. GoBaz is free and does not handle money</h2>
+  <ul><li>GoBaz charges no fee or commission to customers or sellers in this version.</li>
+  <li>Orders, bookings, payments and deliveries happen directly between you and the seller. GoBaz does not receive or hold money and is not a party to the sale.</li>
+  <li>Prices, quality, delivery, refunds and returns are the seller's responsibility. Please check with the seller before you pay.</li></ul>
+  <h2>3. Sellers and listings</h2>
+  <ul><li>You must be 18 or older to create an account or list anything.</li>
+  <li>Your listing must be true and up to date: name, prices, opening hours, photos and contact details.</li>
+  <li>You are responsible for your products and services, and for any licence they need, such as FSSAI registration for food, and for the property documents for real estate.</li>
+  <li>Keep your PIN private. You are responsible for what is done with your account.</li>
+  <li>We check new listings before they go live. We may refuse, hide or remove any listing, and close accounts that break these terms.</li></ul>
+  <h2>4. What is not allowed</h2>
+  <p>You must not post or share anything that:</p>
+  <ul><li>belongs to someone else and you have no right to use;</li>
+  <li>is false, misleading, defamatory, obscene, pornographic, harmful to children, or invades another person's privacy;</li>
+  <li>harasses or insults anyone, or promotes hatred or violence based on religion, caste, gender, ethnicity or any other ground;</li>
+  <li>offers anything illegal, such as drugs, weapons, counterfeit goods, or unlicensed medicines;</li>
+  <li>pretends to be another person or business, or contains viruses or harmful code;</li>
+  <li>threatens the unity, integrity, defence, security or sovereignty of India, public order, or friendly relations with other countries;</li>
+  <li>breaks any law in force in India.</li></ul>
+  <p>If you see such content, report it to the Grievance Officer below. We act on reports as the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 require.</p>
+  <h2>5. Our role and limits</h2>
+  <p>GoBaz is an intermediary: we provide the platform but do not make, sell or deliver the products and services listed. We do our best to keep GoBaz running and the listings accurate, but GoBaz is provided "as is". To the extent the law allows, we are not responsible for a seller's products, services or conduct, or for losses from deals between users.</p>
+  <h2>6. Complaints and Grievance Officer</h2>
+  <div class="box"><b>Grievance Officer, GoBaz (Go2Bazar)</b><br>Email: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a><br>WhatsApp / phone: <a href="https://wa.me/917411889838">+91 74118 89838</a><br>Address: Vijayapura, Karnataka, India</div>
+  <p>We acknowledge complaints within 24 hours and resolve them within 15 days. Consumers can also contact the National Consumer Helpline.</p>
+  <h2>7. Changes and law</h2>
+  <p>We may update these terms and will show the new version here, and remind users of our terms and privacy notice at least once a year. These terms are governed by the laws of India. Courts in Vijayapura, Karnataka have jurisdiction.</p>
+  <footer>GoBaz · run by Go2Bazar · Vijayapura, Karnataka, India · <a href="privacy.html">Privacy notice</a> · <a href="./">go2bazar.in</a></footer>
+</div>
+<div class="kn">
+  <h1>ಬಳಕೆಯ ನಿಯಮಗಳು</h1>
+  <p class="meta">ಆವೃತ್ತಿ 1.0 · 23 ಡಿಸೆಂಬರ್ 2026 ರಿಂದ ಜಾರಿ</p>
+  <h2>1. GoBaz ಬಗ್ಗೆ</h2>
+  <p>GoBaz (go2bazar.in) ಅನ್ನು ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತದ <b>Go2Bazar</b> ನಡೆಸುತ್ತದೆ (ಇನ್ನೂ ನೋಂದಾಯಿತ ಕಂಪನಿಯಲ್ಲ). GoBaz ಗ್ರಾಹಕರನ್ನು ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು, ಸೇವೆಗಳು, ಮನೆ ವ್ಯಾಪಾರಗಳು ಮತ್ತು ಆಸ್ತಿ ಮಾಲೀಕರೊಂದಿಗೆ ಜೋಡಿಸುವ ಉಚಿತ ವೇದಿಕೆ. GoBaz ಬಳಸುವ ಮೂಲಕ ನೀವು ಈ ನಿಯಮಗಳಿಗೆ ಮತ್ತು ನಮ್ಮ <a href="privacy.html">ಗೌಪ್ಯತಾ ಸೂಚನೆ</a>ಗೆ ಒಪ್ಪುತ್ತೀರಿ.</p>
+  <h2>2. GoBaz ಉಚಿತ ಮತ್ತು ಹಣ ನಿರ್ವಹಿಸುವುದಿಲ್ಲ</h2>
+  <ul><li>ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಗ್ರಾಹಕರು ಅಥವಾ ಮಾರಾಟಗಾರರಿಂದ GoBaz ಯಾವುದೇ ಶುಲ್ಕ ಅಥವಾ ಕಮಿಷನ್ ಪಡೆಯುವುದಿಲ್ಲ.</li>
+  <li>ಆರ್ಡರ್, ಬುಕಿಂಗ್, ಪಾವತಿ ಮತ್ತು ಡೆಲಿವರಿ ನೇರವಾಗಿ ನಿಮ್ಮ ಮತ್ತು ಮಾರಾಟಗಾರರ ನಡುವೆ ನಡೆಯುತ್ತದೆ. GoBaz ಹಣ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ, ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ, ಮಾರಾಟದ ಪಕ್ಷವಲ್ಲ.</li>
+  <li>ಬೆಲೆ, ಗುಣಮಟ್ಟ, ಡೆಲಿವರಿ, ಹಣ ವಾಪಸಾತಿ ಮತ್ತು ಹಿಂತಿರುಗಿಸುವಿಕೆ ಮಾರಾಟಗಾರರ ಜವಾಬ್ದಾರಿ. ಪಾವತಿಸುವ ಮೊದಲು ಮಾರಾಟಗಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</li></ul>
+  <h2>3. ಮಾರಾಟಗಾರರು ಮತ್ತು ಪಟ್ಟಿಗಳು</h2>
+  <ul><li>ಖಾತೆ ತೆರೆಯಲು ಅಥವಾ ಏನನ್ನಾದರೂ ಪಟ್ಟಿ ಮಾಡಲು 18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ಆಗಿರಬೇಕು.</li>
+  <li>ನಿಮ್ಮ ಪಟ್ಟಿ ಸತ್ಯ ಮತ್ತು ನವೀಕೃತವಾಗಿರಬೇಕು: ಹೆಸರು, ಬೆಲೆ, ಸಮಯ, ಫೋಟೋ ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳು.</li>
+  <li>ನಿಮ್ಮ ವಸ್ತು ಮತ್ತು ಸೇವೆಗಳಿಗೆ, ಹಾಗೂ ಅಗತ್ಯ ಪರವಾನಗಿಗಳಿಗೆ (ಆಹಾರಕ್ಕೆ FSSAI, ರಿಯಲ್ ಎಸ್ಟೇಟ್‌ಗೆ ಆಸ್ತಿ ದಾಖಲೆಗಳು) ನೀವೇ ಜವಾಬ್ದಾರರು.</li>
+  <li>ನಿಮ್ಮ ಪಿನ್ ಗೌಪ್ಯವಾಗಿಡಿ. ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಆಗುವುದಕ್ಕೆ ನೀವೇ ಜವಾಬ್ದಾರರು.</li>
+  <li>ಹೊಸ ಪಟ್ಟಿಗಳನ್ನು ಲೈವ್ ಆಗುವ ಮೊದಲು ಪರಿಶೀಲಿಸುತ್ತೇವೆ. ಈ ನಿಯಮ ಮುರಿಯುವ ಪಟ್ಟಿಗಳನ್ನು ತಿರಸ್ಕರಿಸಬಹುದು, ಮರೆಮಾಡಬಹುದು ಅಥವಾ ತೆಗೆಯಬಹುದು, ಖಾತೆ ಮುಚ್ಚಬಹುದು.</li></ul>
+  <h2>4. ಅನುಮತಿಯಿಲ್ಲದವು</h2>
+  <p>ಈ ರೀತಿಯ ಯಾವುದನ್ನೂ ಪೋಸ್ಟ್ ಅಥವಾ ಹಂಚಿಕೊಳ್ಳಬಾರದು:</p>
+  <ul><li>ಬೇರೆಯವರಿಗೆ ಸೇರಿದ, ನಿಮಗೆ ಬಳಸುವ ಹಕ್ಕಿಲ್ಲದ ವಿಷಯ;</li>
+  <li>ಸುಳ್ಳು, ದಾರಿ ತಪ್ಪಿಸುವ, ಮಾನಹಾನಿಕರ, ಅಶ್ಲೀಲ, ಮಕ್ಕಳಿಗೆ ಹಾನಿಕರ ಅಥವಾ ಇತರರ ಗೌಪ್ಯತೆ ಉಲ್ಲಂಘಿಸುವ ವಿಷಯ;</li>
+  <li>ಯಾರನ್ನಾದರೂ ಕಿರುಕುಳ ಅಥವಾ ಅವಮಾನ ಮಾಡುವ, ಧರ್ಮ, ಜಾತಿ, ಲಿಂಗ ಅಥವಾ ಇತರ ಆಧಾರದ ಮೇಲೆ ದ್ವೇಷ ಅಥವಾ ಹಿಂಸೆ ಪ್ರಚೋದಿಸುವ ವಿಷಯ;</li>
+  <li>ಮಾದಕ ವಸ್ತು, ಶಸ್ತ್ರಾಸ್ತ್ರ, ನಕಲಿ ವಸ್ತು ಅಥವಾ ಪರವಾನಗಿ ಇಲ್ಲದ ಔಷಧಿಯಂತಹ ಕಾನೂನುಬಾಹಿರ ವಸ್ತುಗಳು;</li>
+  <li>ಬೇರೊಬ್ಬ ವ್ಯಕ್ತಿ ಅಥವಾ ವ್ಯಾಪಾರದಂತೆ ನಟಿಸುವುದು, ವೈರಸ್ ಅಥವಾ ಹಾನಿಕಾರಕ ಕೋಡ್;</li>
+  <li>ಭಾರತದ ಏಕತೆ, ಸಮಗ್ರತೆ, ರಕ್ಷಣೆ, ಭದ್ರತೆ, ಸಾರ್ವಭೌಮತ್ವ, ಸಾರ್ವಜನಿಕ ಸುವ್ಯವಸ್ಥೆ ಅಥವಾ ಇತರ ದೇಶಗಳೊಂದಿಗಿನ ಸ್ನೇಹ ಸಂಬಂಧಕ್ಕೆ ಧಕ್ಕೆ ತರುವ ವಿಷಯ;</li>
+  <li>ಭಾರತದಲ್ಲಿ ಜಾರಿಯಲ್ಲಿರುವ ಯಾವುದೇ ಕಾನೂನು ಉಲ್ಲಂಘಿಸುವ ವಿಷಯ.</li></ul>
+  <p>ಇಂತಹ ವಿಷಯ ಕಂಡರೆ ಕೆಳಗಿನ ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿಗೆ ತಿಳಿಸಿ. ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ (ಮಧ್ಯವರ್ತಿ ಮಾರ್ಗಸೂಚಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಮಾಧ್ಯಮ ನೀತಿಸಂಹಿತೆ) ನಿಯಮಗಳು 2021 ರಂತೆ ಕ್ರಮ ಕೈಗೊಳ್ಳುತ್ತೇವೆ.</p>
+  <h2>5. ನಮ್ಮ ಪಾತ್ರ ಮತ್ತು ಮಿತಿಗಳು</h2>
+  <p>GoBaz ಒಂದು ಮಧ್ಯವರ್ತಿ: ವೇದಿಕೆ ಒದಗಿಸುತ್ತೇವೆ, ಆದರೆ ಪಟ್ಟಿಯಲ್ಲಿರುವ ವಸ್ತು ಮತ್ತು ಸೇವೆಗಳನ್ನು ತಯಾರಿಸುವುದಿಲ್ಲ, ಮಾರುವುದಿಲ್ಲ, ತಲುಪಿಸುವುದಿಲ್ಲ. GoBaz ಸರಿಯಾಗಿ ನಡೆಯಲು ಮತ್ತು ಪಟ್ಟಿಗಳು ನಿಖರವಾಗಿರಲು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ, ಆದರೆ GoBaz "ಇದ್ದಂತೆ" ಒದಗಿಸಲಾಗಿದೆ. ಕಾನೂನು ಅನುಮತಿಸುವಷ್ಟು ಮಟ್ಟಿಗೆ, ಮಾರಾಟಗಾರರ ವಸ್ತು, ಸೇವೆ ಅಥವಾ ನಡವಳಿಕೆಗೆ ಅಥವಾ ಬಳಕೆದಾರರ ನಡುವಿನ ವ್ಯವಹಾರದ ನಷ್ಟಕ್ಕೆ ನಾವು ಜವಾಬ್ದಾರರಲ್ಲ.</p>
+  <h2>6. ದೂರುಗಳು ಮತ್ತು ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ</h2>
+  <div class="box"><b>ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ, GoBaz (Go2Bazar)</b><br>ಇಮೇಲ್: <a href="mailto:hello.gobaz@gmail.com">hello.gobaz@gmail.com</a><br>ವಾಟ್ಸಾಪ್ / ಫೋನ್: <a href="https://wa.me/917411889838">+91 74118 89838</a><br>ವಿಳಾಸ: ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತ</div>
+  <p>ದೂರುಗಳನ್ನು 24 ಗಂಟೆಗಳೊಳಗೆ ಸ್ವೀಕರಿಸಿರುವುದಾಗಿ ತಿಳಿಸಿ 15 ದಿನಗಳೊಳಗೆ ಬಗೆಹರಿಸುತ್ತೇವೆ. ಗ್ರಾಹಕರು ರಾಷ್ಟ್ರೀಯ ಗ್ರಾಹಕ ಸಹಾಯವಾಣಿಯನ್ನೂ ಸಂಪರ್ಕಿಸಬಹುದು.</p>
+  <h2>7. ಬದಲಾವಣೆಗಳು ಮತ್ತು ಕಾನೂನು</h2>
+  <p>ಈ ನಿಯಮಗಳನ್ನು ನವೀಕರಿಸಬಹುದು; ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಇಲ್ಲಿ ತೋರಿಸುತ್ತೇವೆ ಮತ್ತು ವರ್ಷಕ್ಕೆ ಕನಿಷ್ಠ ಒಮ್ಮೆ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ಸೂಚನೆಯನ್ನು ನೆನಪಿಸುತ್ತೇವೆ. ಈ ನಿಯಮಗಳಿಗೆ ಭಾರತದ ಕಾನೂನು ಅನ್ವಯಿಸುತ್ತದೆ. ವಿಜಯಪುರ, ಕರ್ನಾಟಕದ ನ್ಯಾಯಾಲಯಗಳಿಗೆ ವ್ಯಾಪ್ತಿ ಇದೆ.</p>
+  <footer>GoBaz · Go2Bazar ನಡೆಸುತ್ತದೆ · ವಿಜಯಪುರ, ಕರ್ನಾಟಕ, ಭಾರತ · <a href="privacy.html">ಗೌಪ್ಯತಾ ಸೂಚನೆ</a> · <a href="./">go2bazar.in</a></footer>
+</div>
+</main>
+<script>
+  function setLang() {
+    var l = document.documentElement.getAttribute("data-l") === "kn" ? "en" : "kn";
+    document.documentElement.setAttribute("data-l", l); document.documentElement.lang = l;
+    try { localStorage.setItem("lang", JSON.stringify(l)); } catch (e) {}
+  }
+</script>
+</body>
+</html>
