@@ -16,7 +16,7 @@
       o1T: "Sell on GoBaz", o1S: "Offer your shop, service or home to customers across Vijayapura.", o2T: "Rotti made at your home", o2S: "Book a cook for your function or every day",
       o3T: "Find a house to rent", o3S: "Homes and plots straight from owners", freeAll: "Local people", payDirect: "Deal directly", checked: "Checked listings", city: "Vijayapura", grocery: "Grocery", groceryS: "Kirana shops near you",
       estate: "Real estate", estateS: "Rent, buy, plots", homemade: "Made at home", homemadeS: "Home cooks and helpers",
-      beauty: "Beauty & salon", food: "Food delivery", classes: "Classes & sports", soon: "Soon",
+      beauty: "Salon & style", food: "Food delivery", classes: "Classes & sports", soon: "Soon",
       shopsNear: "Local shops", homeNear: "Made at home", homeNearS: "Home cooks and helpers, at their home or yours",
       newListings: "New homes and plots", seeAll: "See all", sellT: "Own a shop, property or home business? List it on GoBaz",
       sellP: "Reach customers in your area. Orders and requests come straight to you.", startSelling: "Start selling",
@@ -79,7 +79,7 @@
       o1T: "GoBaz ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ", o1S: "ನಿಮ್ಮ ಅಂಗಡಿ, ಸೇವೆ ಅಥವಾ ಮನೆಯನ್ನು ವಿಜಯಪುರದ ಗ್ರಾಹಕರಿಗೆ ನೀಡಿ.", o2T: "ನಿಮ್ಮ ಮನೆಯಲ್ಲೇ ರೊಟ್ಟಿ", o2S: "ಸಮಾರಂಭಕ್ಕೆ ಅಥವಾ ಪ್ರತಿದಿನಕ್ಕೆ ಅಡುಗೆಯವರು",
       o3T: "ಬಾಡಿಗೆ ಮನೆ ಹುಡುಕಿ", o3S: "ಮಾಲೀಕರಿಂದ ನೇರವಾಗಿ ಮನೆ ಮತ್ತು ಜಾಗ", freeAll: "ಸ್ಥಳೀಯ ಜನರು", payDirect: "ನೇರ ವ್ಯವಹಾರ", checked: "ಪರಿಶೀಲಿತ ಪಟ್ಟಿಗಳು", city: "ವಿಜಯಪುರ", grocery: "ದಿನಸಿ", groceryS: "ಹತ್ತಿರದ ಕಿರಾಣಿ ಅಂಗಡಿಗಳು",
       estate: "ರಿಯಲ್ ಎಸ್ಟೇಟ್", estateS: "ಬಾಡಿಗೆ, ಖರೀದಿ, ಪ್ಲಾಟ್", homemade: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homemadeS: "ಮನೆ ಅಡುಗೆ ಮತ್ತು ಸೇವೆ",
-      beauty: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
+      beauty: "ಸಲೂನ್ ಮತ್ತು ಶೃಂಗಾರ", food: "ಆಹಾರ ವಿತರಣೆ", classes: "ತರಗತಿ ಮತ್ತು ಕ್ರೀಡೆ", soon: "ಶೀಘ್ರದಲ್ಲಿ",
       shopsNear: "ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು", homeNear: "ಮನೆಯಲ್ಲೇ ತಯಾರಿಸಿದ್ದು", homeNearS: "ಅವರ ಮನೆಯಲ್ಲಿ ಅಥವಾ ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ",
       newListings: "ಹೊಸ ಮನೆ ಮತ್ತು ಜಾಗ", seeAll: "ಎಲ್ಲಾ ನೋಡಿ", sellT: "ಅಂಗಡಿ, ಆಸ್ತಿ ಅಥವಾ ಮನೆ ಉದ್ಯಮ ಇದೆಯೇ? GoBaz ನಲ್ಲಿ ಸೇರಿಸಿ",
       sellP: "ನಿಮ್ಮ ಪ್ರದೇಶದ ಗ್ರಾಹಕರನ್ನು ತಲುಪಿ. ಆರ್ಡರ್ ಮತ್ತು ವಿನಂತಿಗಳು ನೇರವಾಗಿ ನಿಮಗೆ ಬರುತ್ತವೆ.", startSelling: "ಮಾರಾಟ ಆರಂಭಿಸಿ",
@@ -143,7 +143,7 @@
   const GROUPS = [
     { id: "shops", icon: "cart", tone: "t-gr", en: "Grocery & shops", kn: "ದಿನಸಿ ಮತ್ತು ಅಂಗಡಿಗಳು", subs: ["grocery", "general", "electrical"] },
     { id: "food", icon: "food", tone: "t-or", en: "Food & cakes", kn: "ಆಹಾರ ಮತ್ತು ಕೇಕ್", subs: ["restaurant", "cakes", "home_food", "pickles", "catering"], alias: { bakery: "cakes" } },
-    { id: "beauty", icon: "scissors", tone: "t-pk", en: "Beauty & salon", kn: "ಸೌಂದರ್ಯ ಮತ್ತು ಸಲೂನ್", subs: ["salon", "beauty", "mehendi"] },
+    { id: "beauty", icon: "scissors", tone: "t-pk", en: "Salon & style", kn: "ಸಲೂನ್ ಮತ್ತು ಶೃಂಗಾರ", subs: ["salon", "beauty", "mehendi"] },
     { id: "services", icon: "tool", tone: "t-vi", en: "Home services", kn: "ಮನೆ ಸೇವೆಗಳು", subs: ["repairs", "tailoring", "cook", "other"] },
     { id: "homes", icon: "house", tone: "t-bl", en: "Real estate", kn: "ರಿಯಲ್ ಎಸ್ಟೇಟ್", href: "#/property" },
   ];
