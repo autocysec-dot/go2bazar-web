@@ -26,10 +26,26 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Order from local shops and home cooks, find homes and plots in Vijayapura. Free for buyers and sellers.",
+  "description": "Kirana, food, salons, home services, home cooks and houses in Vijayapura. Order straight on WhatsApp. English and Kannada.",
   "categories": [
     "shopping",
     "food",
     "lifestyle"
+  ],
+  "screenshots": [
+    {
+      "src": "icons/screen-home.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Find local shops, food, salons and services"
+    },
+    {
+      "src": "icons/screen-shops.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Browse shops near you and order on WhatsApp"
+    }
   ]
 }

@@ -46,7 +46,7 @@
       privacy: "Privacy notice", delAcc: "Delete my account", delQ: "Delete your GoBaz account?\n\nYour listings, price lists, and the orders and questions you received will be removed. This cannot be undone.", delQ2: "Are you sure? Type DELETE to confirm.", delDone: "Your account and data have been deleted.",
       listT: "Send your shopping list", listT2: "Can't find something? Send your list", listS: "Type what you need, one item per line. The shop checks prices and stock, and replies on WhatsApp or by call.", listL: "Your list", listPh: "e.g.\nSona masoori rice 5 kg\nToor dal 1 kg\nSunflower oil 1 L\nSurf Excel 1 kg",
       sendList: "Send list on WhatsApp", listSent: "List sent!", listSentP: "The shop has your list in GoBaz too. They will reply with the total.", deliverHome: "Deliver to my home", pickMyself: "I'll pick up", svc: "Which service?", svcAny: "Something else / not sure",
-      sam1: "Tap the menu ≡", sam1s: "bottom right of Samsung Internet", sam2: "Choose “Add page to”, then “Home screen”", ff1: "Tap the menu ⋮", ff1s: "top or bottom right of Firefox", ff2: "Choose “Install” or “Add to Home screen”",
+      instWait: "Getting the app ready…", sam1: "Tap the menu ≡", sam1s: "bottom right of Samsung Internet (or tap the ⬇ install icon in the address bar if you see it)", sam2: "Choose “Add page to”, then “Home screen”", ff1: "Tap the menu ⋮", ff1s: "top or bottom right of Firefox", ff2: "Choose “Install” or “Add to Home screen”",
       op1: "Tap the menu", op1s: "the O or ⋮ button in Opera", op2: "Choose “Add to” → “Home screen”", mi1: "Tap the menu ≡", mi1s: "bottom of your browser", mi2: "Choose “Add to Home screen” or “Bookmark → Home screen”",
       ioc1: "Tap the Share button", ioc1s: "in the address bar at the top (square with an arrow)", ucT: "Open GoBaz in Chrome", ucP: "This browser can't add apps to the Home Screen. Copy the link, open Chrome, paste it, and tap Install there.",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
@@ -112,7 +112,7 @@
       privacy: "ಗೌಪ್ಯತಾ ಸೂಚನೆ", delAcc: "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ", delQ: "ನಿಮ್ಮ GoBaz ಖಾತೆ ಅಳಿಸಬೇಕೆ?\n\nನಿಮ್ಮ ಪಟ್ಟಿಗಳು, ಬೆಲೆ ಪಟ್ಟಿಗಳು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಆರ್ಡರ್, ಪ್ರಶ್ನೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", delQ2: "ಖಚಿತವೇ? ದೃಢಪಡಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ.", delDone: "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಮಾಹಿತಿ ಅಳಿಸಲಾಗಿದೆ.",
       listT: "ನಿಮ್ಮ ಸಾಮಾನು ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listT2: "ಬೇಕಾದದ್ದು ಸಿಗಲಿಲ್ಲವೇ? ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listS: "ಬೇಕಾದದ್ದನ್ನು ಒಂದು ಸಾಲಿಗೆ ಒಂದರಂತೆ ಬರೆಯಿರಿ. ಅಂಗಡಿಯವರು ಬೆಲೆ ಮತ್ತು ಸ್ಟಾಕ್ ನೋಡಿ ವಾಟ್ಸಾಪ್ ಅಥವಾ ಕರೆಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಾರೆ.", listL: "ನಿಮ್ಮ ಪಟ್ಟಿ", listPh: "ಉದಾ.\nಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ 5 ಕೆಜಿ\nತೊಗರಿ ಬೇಳೆ 1 ಕೆಜಿ\nಸೂರ್ಯಕಾಂತಿ ಎಣ್ಣೆ 1 ಲೀ",
       sendList: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listSent: "ಪಟ್ಟಿ ಕಳುಹಿಸಲಾಗಿದೆ!", listSentP: "ಅಂಗಡಿಯವರಿಗೆ GoBaz ನಲ್ಲೂ ನಿಮ್ಮ ಪಟ್ಟಿ ಸಿಗುತ್ತದೆ. ಒಟ್ಟು ಮೊತ್ತದೊಂದಿಗೆ ಉತ್ತರಿಸುತ್ತಾರೆ.", deliverHome: "ಮನೆಗೆ ತಲುಪಿಸಿ", pickMyself: "ನಾನೇ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ", svc: "ಯಾವ ಸೇವೆ?", svcAny: "ಬೇರೆ / ಗೊತ್ತಿಲ್ಲ",
-      sam1: "ಮೆನು ≡ ಒತ್ತಿ", sam1s: "Samsung Internet ಕೆಳಗಿನ ಬಲಭಾಗ", sam2: "“Add page to” ಆರಿಸಿ, ನಂತರ “Home screen”", ff1: "ಮೆನು ⋮ ಒತ್ತಿ", ff1s: "Firefox ಮೇಲಿನ ಅಥವಾ ಕೆಳಗಿನ ಬಲಭಾಗ", ff2: "“Install” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ",
+      instWait: "ಆಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…", sam1: "ಮೆನು ≡ ಒತ್ತಿ", sam1s: "Samsung Internet ಕೆಳಗಿನ ಬಲಭಾಗ (ಅಥವಾ ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ ⬇ ಇನ್‌ಸ್ಟಾಲ್ ಐಕಾನ್ ಕಂಡರೆ ಅದನ್ನು ಒತ್ತಿ)", sam2: "“Add page to” ಆರಿಸಿ, ನಂತರ “Home screen”", ff1: "ಮೆನು ⋮ ಒತ್ತಿ", ff1s: "Firefox ಮೇಲಿನ ಅಥವಾ ಕೆಳಗಿನ ಬಲಭಾಗ", ff2: "“Install” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ",
       op1: "ಮೆನು ಒತ್ತಿ", op1s: "Opera ದ O ಅಥವಾ ⋮ ಬಟನ್", op2: "“Add to” → “Home screen” ಆಯ್ಕೆಮಾಡಿ", mi1: "ಮೆನು ≡ ಒತ್ತಿ", mi1s: "ಬ್ರೌಸರ್‌ನ ಕೆಳಭಾಗ", mi2: "“Add to Home screen” ಅಥವಾ “Bookmark → Home screen” ಆಯ್ಕೆಮಾಡಿ",
       ioc1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ioc1s: "ಮೇಲಿನ ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ucT: "GoBaz ಅನ್ನು Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ", ucP: "ಈ ಬ್ರೌಸರ್ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಆಪ್ ಸೇರಿಸಲು ಬಿಡುವುದಿಲ್ಲ. ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ, Chrome ತೆರೆದು ಪೇಸ್ಟ್ ಮಾಡಿ, ಅಲ್ಲಿ Install ಒತ್ತಿ.",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
@@ -858,7 +858,14 @@
     : /MiuiBrowser|XiaoMi|HeyTapBrowser|VivoBrowser/.test(ua) ? "mi" : /Firefox\//.test(ua) ? "ff" : "chrome";
   BZ.install = async () => {
     if (isStandalone()) return toast(t("already"));
-    if (deferredPrompt) {                       // Android Chrome / Edge / Samsung: real install dialog
+    // Chrome-based browsers (Chrome, Edge, Samsung Internet, Opera, Brave…) offer a real one-tap install, but only
+    // announce it a moment after the page loads. If it hasn't arrived yet, wait briefly before showing manual steps.
+    const chromeBased = !isIOS && !isInApp && /Chrome\//.test(ua) && !/UCBrowser|MiuiBrowser|XiaoMi/.test(ua);
+    if (!deferredPrompt && chromeBased) {
+      toast(t("instWait"));
+      await new Promise((ok) => { let n = 0; const iv = setInterval(() => { if (deferredPrompt || ++n > 25) { clearInterval(iv); ok(); } }, 120); });
+    }
+    if (deferredPrompt) {                       // Android Chrome / Edge / Samsung / Opera: real install dialog
       deferredPrompt.prompt();
       const res = await deferredPrompt.userChoice.catch(() => ({}));
       deferredPrompt = null;
