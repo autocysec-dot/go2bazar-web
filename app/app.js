@@ -6,7 +6,8 @@
   if (pb.authStore.record && pb.authStore.record.collectionName && pb.authStore.record.collectionName !== "users") pb.authStore.clear();
   pb.autoCancellation(false);
   const $app = document.getElementById("app");
-  const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } },
+  if (!Object.fromEntries) Object.fromEntries = (it) => { const o = {}; for (const [k, v] of it) o[k] = v; return o; };
+  const LS = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } },
                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
 
   // ---------- language ----------
@@ -45,6 +46,9 @@
       privacy: "Privacy notice", delAcc: "Delete my account", delQ: "Delete your GoBaz account?\n\nYour listings, price lists, and the orders and questions you received will be removed. This cannot be undone.", delQ2: "Are you sure? Type DELETE to confirm.", delDone: "Your account and data have been deleted.",
       listT: "Send your shopping list", listT2: "Can't find something? Send your list", listS: "Type what you need, one item per line. The shop checks prices and stock, and replies on WhatsApp or by call.", listL: "Your list", listPh: "e.g.\nSona masoori rice 5 kg\nToor dal 1 kg\nSunflower oil 1 L\nSurf Excel 1 kg",
       sendList: "Send list on WhatsApp", listSent: "List sent!", listSentP: "The shop has your list in GoBaz too. They will reply with the total.", deliverHome: "Deliver to my home", pickMyself: "I'll pick up", svc: "Which service?", svcAny: "Something else / not sure",
+      sam1: "Tap the menu ≡", sam1s: "bottom right of Samsung Internet", sam2: "Choose “Add page to”, then “Home screen”", ff1: "Tap the menu ⋮", ff1s: "top or bottom right of Firefox", ff2: "Choose “Install” or “Add to Home screen”",
+      op1: "Tap the menu", op1s: "the O or ⋮ button in Opera", op2: "Choose “Add to” → “Home screen”", mi1: "Tap the menu ≡", mi1s: "bottom of your browser", mi2: "Choose “Add to Home screen” or “Bookmark → Home screen”",
+      ioc1: "Tap the Share button", ioc1s: "in the address bar at the top (square with an arrow)", ucT: "Open GoBaz in Chrome", ucP: "This browser can't add apps to the Home Screen. Copy the link, open Chrome, paste it, and tap Install there.",
       login: "Log in", signup: "Create account", email: "Email", password: "Password (min 8 characters)", logout: "Log out",
       haveAcc: "Already have an account? Log in", noAcc: "New here? Create a free account",
       whatSell: "What do you want to list?", kShop: "Shop", kShopS: "Kirana, bakery, store", kHome: "Home business", kHomeS: "No shop needed",
@@ -61,7 +65,7 @@
       photos: "Photos (up to 6)", photo: "Photo (optional)", required: "Please fill the required fields.", loadErr: "Could not load. Check your internet and try again.",
       inst: "Install app", instT: "Get the GoBaz app", instS: "One tap. No Play Store, no download, works like a normal app.", instNow: "Install now", notNow: "Not now",
       iosT: "Add GoBaz to your Home Screen", ios1: "Tap the Share button", ios1s: "at the bottom of Safari (square with an arrow)", ios2: "Choose “Add to Home Screen”", ios2s: "scroll down the list if you don't see it", ios3: "Tap “Add”", ios3s: "GoBaz now opens like an app from your Home Screen",
-      andT: "Install GoBaz", and1: "Tap the menu ⋮", and1s: "top right of your browser", and2: "Choose “Install app” or “Add to Home screen”", and3: "Tap “Install”",
+      andT: "Install GoBaz", and1: "Tap the menu ⋮", and1s: "top right of your browser", and2: "Choose “Install app” or “Add to Home screen”", and3: "Tap “Add” or “Install”",
       wvT: "Open in your browser first", wvP: "Apps can't be installed from inside WhatsApp, Instagram or Facebook. Open this page in Chrome (Android) or Safari (iPhone), then tap Install again.", copy: "Copy link", copied: "Link copied", installed: "GoBaz is installed. Find it on your home screen.", already: "You're already using the GoBaz app.",
       openNow: "Open now", closedNow: "Closed", till: "till", opens: "opens", byAppt: "By appointment", everyDay: "Every day", monSat: "Mon–Sat",
       d_mon: "Mon", d_tue: "Tue", d_wed: "Wed", d_thu: "Thu", d_fri: "Fri", d_sat: "Sat", d_sun: "Sun", onRequest: "Price on request",
@@ -108,6 +112,9 @@
       privacy: "ಗೌಪ್ಯತಾ ಸೂಚನೆ", delAcc: "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ", delQ: "ನಿಮ್ಮ GoBaz ಖಾತೆ ಅಳಿಸಬೇಕೆ?\n\nನಿಮ್ಮ ಪಟ್ಟಿಗಳು, ಬೆಲೆ ಪಟ್ಟಿಗಳು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಆರ್ಡರ್, ಪ್ರಶ್ನೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", delQ2: "ಖಚಿತವೇ? ದೃಢಪಡಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ.", delDone: "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಮಾಹಿತಿ ಅಳಿಸಲಾಗಿದೆ.",
       listT: "ನಿಮ್ಮ ಸಾಮಾನು ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listT2: "ಬೇಕಾದದ್ದು ಸಿಗಲಿಲ್ಲವೇ? ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listS: "ಬೇಕಾದದ್ದನ್ನು ಒಂದು ಸಾಲಿಗೆ ಒಂದರಂತೆ ಬರೆಯಿರಿ. ಅಂಗಡಿಯವರು ಬೆಲೆ ಮತ್ತು ಸ್ಟಾಕ್ ನೋಡಿ ವಾಟ್ಸಾಪ್ ಅಥವಾ ಕರೆಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಾರೆ.", listL: "ನಿಮ್ಮ ಪಟ್ಟಿ", listPh: "ಉದಾ.\nಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ 5 ಕೆಜಿ\nತೊಗರಿ ಬೇಳೆ 1 ಕೆಜಿ\nಸೂರ್ಯಕಾಂತಿ ಎಣ್ಣೆ 1 ಲೀ",
       sendList: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಪಟ್ಟಿ ಕಳುಹಿಸಿ", listSent: "ಪಟ್ಟಿ ಕಳುಹಿಸಲಾಗಿದೆ!", listSentP: "ಅಂಗಡಿಯವರಿಗೆ GoBaz ನಲ್ಲೂ ನಿಮ್ಮ ಪಟ್ಟಿ ಸಿಗುತ್ತದೆ. ಒಟ್ಟು ಮೊತ್ತದೊಂದಿಗೆ ಉತ್ತರಿಸುತ್ತಾರೆ.", deliverHome: "ಮನೆಗೆ ತಲುಪಿಸಿ", pickMyself: "ನಾನೇ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ", svc: "ಯಾವ ಸೇವೆ?", svcAny: "ಬೇರೆ / ಗೊತ್ತಿಲ್ಲ",
+      sam1: "ಮೆನು ≡ ಒತ್ತಿ", sam1s: "Samsung Internet ಕೆಳಗಿನ ಬಲಭಾಗ", sam2: "“Add page to” ಆರಿಸಿ, ನಂತರ “Home screen”", ff1: "ಮೆನು ⋮ ಒತ್ತಿ", ff1s: "Firefox ಮೇಲಿನ ಅಥವಾ ಕೆಳಗಿನ ಬಲಭಾಗ", ff2: "“Install” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ",
+      op1: "ಮೆನು ಒತ್ತಿ", op1s: "Opera ದ O ಅಥವಾ ⋮ ಬಟನ್", op2: "“Add to” → “Home screen” ಆಯ್ಕೆಮಾಡಿ", mi1: "ಮೆನು ≡ ಒತ್ತಿ", mi1s: "ಬ್ರೌಸರ್‌ನ ಕೆಳಭಾಗ", mi2: "“Add to Home screen” ಅಥವಾ “Bookmark → Home screen” ಆಯ್ಕೆಮಾಡಿ",
+      ioc1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ioc1s: "ಮೇಲಿನ ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ucT: "GoBaz ಅನ್ನು Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ", ucP: "ಈ ಬ್ರೌಸರ್ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಆಪ್ ಸೇರಿಸಲು ಬಿಡುವುದಿಲ್ಲ. ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ, Chrome ತೆರೆದು ಪೇಸ್ಟ್ ಮಾಡಿ, ಅಲ್ಲಿ Install ಒತ್ತಿ.",
       login: "ಲಾಗಿನ್", signup: "ಖಾತೆ ತೆರೆಯಿರಿ", email: "ಇಮೇಲ್", password: "ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರ)", logout: "ಲಾಗ್ ಔಟ್",
       haveAcc: "ಖಾತೆ ಇದೆಯೇ? ಲಾಗಿನ್ ಮಾಡಿ", noAcc: "ಹೊಸಬರೇ? ಉಚಿತ ಖಾತೆ ತೆರೆಯಿರಿ",
       whatSell: "ಏನನ್ನು ಸೇರಿಸಬೇಕು?", kShop: "ಅಂಗಡಿ", kShopS: "ಕಿರಾಣಿ, ಬೇಕರಿ", kHome: "ಮನೆ ಉದ್ಯಮ", kHomeS: "ಅಂಗಡಿ ಬೇಕಿಲ್ಲ",
@@ -124,7 +131,7 @@
       photos: "ಫೋಟೋಗಳು (6 ವರೆಗೆ)", photo: "ಫೋಟೋ (ಐಚ್ಛಿಕ)", required: "ಅಗತ್ಯ ವಿವರಗಳನ್ನು ತುಂಬಿರಿ.", loadErr: "ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.",
       inst: "ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", instT: "GoBaz ಆಪ್ ಪಡೆಯಿರಿ", instS: "ಒಂದೇ ಟ್ಯಾಪ್. ಪ್ಲೇ ಸ್ಟೋರ್ ಬೇಕಿಲ್ಲ, ಸಾಮಾನ್ಯ ಆಪ್‌ನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.", instNow: "ಈಗ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", notNow: "ಈಗ ಬೇಡ",
       iosT: "GoBaz ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ", ios1: "ಶೇರ್ ಬಟನ್ ಒತ್ತಿ", ios1s: "Safari ಕೆಳಭಾಗದಲ್ಲಿ (ಬಾಣದ ಗುರುತಿನ ಚೌಕ)", ios2: "“Add to Home Screen” ಆಯ್ಕೆಮಾಡಿ", ios2s: "ಕಾಣದಿದ್ದರೆ ಪಟ್ಟಿಯನ್ನು ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ", ios3: "“Add” ಒತ್ತಿ", ios3s: "ಈಗ GoBaz ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಆಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ",
-      andT: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", and1: "ಮೆನು ⋮ ಒತ್ತಿ", and1s: "ಬ್ರೌಸರ್‌ನ ಮೇಲಿನ ಬಲಭಾಗ", and2: "“Install app” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ", and3: "“Install” ಒತ್ತಿ",
+      andT: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ", and1: "ಮೆನು ⋮ ಒತ್ತಿ", and1s: "ಬ್ರೌಸರ್‌ನ ಮೇಲಿನ ಬಲಭಾಗ", and2: "“Install app” ಅಥವಾ “Add to Home screen” ಆಯ್ಕೆಮಾಡಿ", and3: "“Add” ಅಥವಾ “Install” ಒತ್ತಿ",
       wvT: "ಮೊದಲು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", wvP: "ವಾಟ್ಸಾಪ್, ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಅಥವಾ ಫೇಸ್‌ಬುಕ್ ಒಳಗಿನಿಂದ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome (ಆಂಡ್ರಾಯ್ಡ್) ಅಥವಾ Safari (ಐಫೋನ್) ನಲ್ಲಿ ತೆರೆದು ಮತ್ತೆ ಇನ್‌ಸ್ಟಾಲ್ ಒತ್ತಿ.", copy: "ಲಿಂಕ್ ನಕಲಿಸಿ", copied: "ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ", installed: "GoBaz ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ. ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ನೋಡಿ.", already: "ನೀವು ಈಗಾಗಲೇ GoBaz ಆಪ್ ಬಳಸುತ್ತಿದ್ದೀರಿ.",
       openNow: "ಈಗ ತೆರೆದಿದೆ", closedNow: "ಮುಚ್ಚಿದೆ", till: "ವರೆಗೆ", opens: "ತೆರೆಯುವ ಸಮಯ", byAppt: "ಮುಂಚಿತ ಬುಕಿಂಗ್ ಮೇಲೆ", everyDay: "ಪ್ರತಿದಿನ", monSat: "ಸೋಮ–ಶನಿ",
       d_mon: "ಸೋಮ", d_tue: "ಮಂಗಳ", d_wed: "ಬುಧ", d_thu: "ಗುರು", d_fri: "ಶುಕ್ರ", d_sat: "ಶನಿ", d_sun: "ಭಾನು", onRequest: "ಬೆಲೆ ಕೇಳಿ ತಿಳಿಯಿರಿ",
@@ -207,7 +214,7 @@
   const cityName = () => (lang === "kn" ? myCity().kn : myCity().id);
 
   // ---------- helpers ----------
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
   const initials = (s) => String(s || "?").split(/[\s,']+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   const waNum = (n) => { const d = String(n || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
@@ -227,7 +234,10 @@
     <a href="#/search" class="${on === "search" ? "on" : ""}">${icon("search")}${t("search")}</a>
     <a href="#/sell" class="sell ${on === "sell" ? "on" : ""}">${icon("plus")}${t("sell")}</a>
     <a href="#/me" class="${on === "me" ? "on" : ""}">${icon("user")}${t("me")}</a></nav>`;
-  const page = (html) => { $app.innerHTML = html; window.scrollTo(0, 0); };
+  // Highlight the chosen option card (for browsers without CSS :has).
+  const markOpts = () => document.querySelectorAll(".opt").forEach((l) => { const i = l.querySelector("input"); l.classList.toggle("on", !!(i && i.checked)); });
+  document.addEventListener("change", (e) => { if (e.target && e.target.closest && e.target.closest(".opt")) markOpts(); });
+  const page = (html) => { $app.innerHTML = html; window.scrollTo(0, 0); markOpts(); };
   // On the public website before the backend is live, show "launching soon" instead of an error.
   const fail = (e) => { console.error(e);
     const offlineApi = e && e.status === 0 && window.GOBAZ_API !== location.origin && navigator.onLine;
@@ -838,6 +848,14 @@
   const ADD = `<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>`;
   const DOTS = `<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>`;
   function toast(m) { const n = document.createElement("div"); n.className = "toast"; n.textContent = m; document.body.appendChild(n); setTimeout(() => n.remove(), 2600); }
+  BZ.copyLink = (btn) => {
+    const link = location.origin + location.pathname, done = () => { btn.textContent = t("copied"); };
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(link).then(done, () => prompt(t("copy"), link));
+    const ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy") ? done() : prompt(t("copy"), link); } catch (_) { prompt(t("copy"), link); } ta.remove();
+  };
+  const browser = () => /SamsungBrowser/.test(ua) ? "sam" : /UCBrowser|UCWEB/.test(ua) ? "uc" : /OPR\/|OPT\/|Opera/.test(ua) ? "op"
+    : /MiuiBrowser|XiaoMi|HeyTapBrowser|VivoBrowser/.test(ua) ? "mi" : /Firefox\//.test(ua) ? "ff" : "chrome";
   BZ.install = async () => {
     if (isStandalone()) return toast(t("already"));
     if (deferredPrompt) {                       // Android Chrome / Edge / Samsung: real install dialog
@@ -848,11 +866,16 @@
       return;
     }
     if (isInApp) return sheet(`<h2 style="margin-top:4px">${t("wvT")}</h2><p class="m">${t("wvP")}</p>
-      <button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname).then(()=>this.textContent='${t("copied")}')">${t("copy")}</button>`);
-    if (isIOS) return sheet(`<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0">${t("iosT")}</h2></div>
-      ${steps([[t("ios1"), t("ios1s"), SHARE], [t("ios2"), t("ios2s"), ADD], [t("ios3"), t("ios3s"), "✓"]])}<div class="pointer">↓</div>`);
-    sheet(`<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0">${t("andT")}</h2></div>
-      ${steps([[t("and1"), t("and1s"), DOTS], [t("and2"), "", ADD], [t("and3"), "", "✓"]])}`);
+      <button class="btn" onclick="BZ.copyLink(this)">${t("copy")}</button>`);
+    const hdr = (k) => `<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0">${t(k)}</h2></div>`;
+    if (isIOS) {
+      const otherIOS = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);   // Chrome, Firefox, Edge or Opera on iPhone: Share is in the address bar
+      return sheet(hdr("iosT") + steps([[t(otherIOS ? "ioc1" : "ios1"), t(otherIOS ? "ioc1s" : "ios1s"), SHARE], [t("ios2"), t("ios2s"), ADD], [t("ios3"), t("ios3s"), "✓"]]) + (otherIOS ? "" : `<div class="pointer">↓</div>`));
+    }
+    const b = browser();
+    if (b === "uc") return sheet(`<h2 style="margin-top:4px">${t("ucT")}</h2><p class="m">${t("ucP")}</p><button class="btn" onclick="BZ.copyLink(this)">${t("copy")}</button>`);
+    const S = { chrome: ["and1", "and1s", "and2"], sam: ["sam1", "sam1s", "sam2"], ff: ["ff1", "ff1s", "ff2"], op: ["op1", "op1s", "op2"], mi: ["mi1", "mi1s", "mi2"] }[b];
+    sheet(hdr("andT") + steps([[t(S[0]), t(S[1]), DOTS], [t(S[2]), "", ADD], [t("and3"), "", "✓"]]));
   };
 
   // ---------- router ----------

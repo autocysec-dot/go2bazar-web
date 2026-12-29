@@ -7,7 +7,7 @@
   pb.autoCancellation(false);
   const isTeam = () => { const r = pb.authStore.record; return !!(pb.authStore.isValid && r && (r.collectionName === "moderators" || r.collectionName === "_superusers")); };
   const $ = document.getElementById("app");
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
   const waNum = (n) => { const d = String(n || "").replace(/\D/g, ""); return d.length === 10 ? "91" + d : d; };
   const when = (d) => new Date(String(d).replace(" ", "T")).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
