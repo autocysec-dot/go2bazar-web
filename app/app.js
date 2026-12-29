@@ -2,6 +2,8 @@
    Plain JavaScript, no build step. Talks to the PocketBase backend in ../../server. */
 (() => {
   const pb = new PocketBase(window.GOBAZ_API);
+  // Only seller/customer accounts belong in the app; clear any team (moderator) session left from older Admin versions.
+  if (pb.authStore.record && pb.authStore.record.collectionName && pb.authStore.record.collectionName !== "users") pb.authStore.clear();
   pb.autoCancellation(false);
   const $app = document.getElementById("app");
   const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } },

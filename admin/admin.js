@@ -1,8 +1,11 @@
 /* GoBaz Admin: approve, verify or hide listings from your phone.
    Log in with a moderator account (or your superuser account). */
 (() => {
-  const pb = new PocketBase(window.GOBAZ_API);
+  // Admin keeps its own login, separate from the GoBaz app (same website, different saved session).
+  const AuthStore = new PocketBase(window.GOBAZ_API).authStore.constructor;
+  const pb = new PocketBase(window.GOBAZ_API, new AuthStore("gobaz_admin_auth"));
   pb.autoCancellation(false);
+  const isTeam = () => { const r = pb.authStore.record; return !!(pb.authStore.isValid && r && (r.collectionName === "moderators" || r.collectionName === "_superusers")); };
   const $ = document.getElementById("app");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
@@ -29,15 +32,19 @@
   let tab = "pending", busy = false;
 
   function login(msg) {
-    $.className = "";
-    $.innerHTML = `<header class="top"><div class="row"><div class="tt"><div class="ttl"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span><span class="adm">ADMIN</span></div></div></div></header>
-      <main><div class="card" style="margin-top:20px"><h2 style="margin-top:0">Log in</h2>
-      <p class="hint" style="margin:0 0 14px">Moderator or admin account only. Sellers log in in the normal GoBaz app.</p>
+    $.className = "adminlogin";
+    $.innerHTML = `<main class="al">
+      <div class="albrand"><span class="logo"><span class="g">Go</span><span class="b">Baz</span></span><span class="adm">ADMIN</span></div>
+      <h1>Team login</h1><p class="alsub">For the GoBaz team only: approve listings, add shops, reset PINs.</p>
       ${msg ? `<div class="note err">${esc(msg)}</div>` : ""}
-      <form onsubmit="ADM.login(event)"><label class="f">Email<input name="email" type="email" required autocomplete="username"></label>
-      <label class="f">Password<input name="password" type="password" required autocomplete="current-password"></label>
-      <button class="btn dark">Log in</button></form></div></main>`;
+      <form class="card" onsubmit="ADM.login(event)">
+        <label class="f">Moderator email<input name="email" type="email" required autocomplete="username" inputmode="email"></label>
+        <label class="f">Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="btn dark">Log in to Admin</button></form>
+      <a class="alapp" href="../app/#/me">Shop owner or customer? <b>Open the GoBaz app ›</b></a>
+    </main>`;
   }
+
   async function doLogin(ev) {
     ev.preventDefault(); const f = ev.target;
     try { await pb.collection("moderators").authWithPassword(f.email.value, f.password.value); }
@@ -49,7 +56,7 @@
   }
 
   async function render() {
-    if (!pb.authStore.isValid) return login();
+    if (!isTeam()) { pb.authStore.clear(); return login(); }
     const who = pb.authStore.record || {};
     if (tab === "add" || tab === "pin") { $.className = ""; $.innerHTML = head(who) + `<main>${tab === "add" ? addForm() : pinForm()}</main>` + bnav(); scrollTo(0, 0); return; }
     $.className = "";
@@ -146,21 +153,21 @@
       : [x.bedrooms && x.bedrooms + " BHK", x.size_sqft && x.size_sqft + " sq ft", x.about].filter(Boolean);
     const st = x.status || "pending";
     const btn = (label, icon, cls, status, verified) => `<button class="abtn ${cls}" onclick="ADM.set('${x._c}','${x.id}','${status}',${verified})">${icon}${label}</button>`;
-    return `<div class="card">
-      <div class="head">${img ? `<span class="av" style="width:56px;height:56px"><img src="${esc(img)}" alt=""></span>` : `<span class="av" style="width:56px;height:56px">${esc((title || "?").slice(0, 2).toUpperCase())}</span>`}
-        <div style="flex:1;min-width:0"><div class="t">${esc(title)}</div><div class="m">${meta}</div>
-        <div class="m">Added ${when(x.created)}${owner ? ` by ${esc(owner.name || "")}` : ""}${x.verified ? ' · <b style="color:var(--green)">✓ verified</b>' : ""}</div></div>
-        <span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="bd ${isShop ? "" : "o"}">${isShop ? "Seller" : "Property"}</span>${x.sample ? '<span class="bd sample">Sample</span>' : ""}</span></div>
-      ${extra.length ? `<div class="m" style="margin-top:8px;white-space:pre-line">${extra.map(esc).join("\n")}</div>` : ""}
-      ${isShop ? `<details style="margin-top:8px" ontoggle="ADM.items(this,'${x.id}')"><summary class="m" style="cursor:pointer;font-weight:600">Price list</summary><div class="m">…</div></details>` : ""}
-      <div class="contact"><a class="chip" href="tel:+${esc(waNum(x.whatsapp))}">${I.phone}Call ${esc(x.whatsapp)}</a>
-        <a class="chip" href="https://wa.me/${esc(waNum(x.whatsapp))}" target="_blank" rel="noopener">${I.chat}WhatsApp</a></div>
-      <div class="actions">
-        ${st !== "approved" ? btn("Approve", I.check, "go", "approved", x.verified) : ""}
-        ${st !== "approved" ? btn("Approve + verified", I.shield, "go2", "approved", true) : ""}
-        ${st === "approved" ? btn(x.verified ? "Remove ✓" : "Mark verified", I.shield, "", "approved", !x.verified) : ""}
-        ${st === "approved" ? `<a class="abtn go2" href="poster.html?type=${isShop ? "shop" : "property"}&id=${esc(x.id)}" target="_blank" rel="noopener">${I.qr}Poster</a>` : ""}
-        ${st !== "hidden" ? btn("Hide", I.hide, "no", "hidden", x.verified) : ""}
+    const pk = (label, icon, cls, status, verified) => `<button class="ab ${cls}" onclick="ADM.set('${x._c}','${x.id}','${status}',${verified})">${icon}<span>${label}</span></button>`;
+    return `<div class="card lc">
+      <div class="lch">${img ? `<span class="lcav"><img src="${esc(img)}" alt=""></span>` : `<span class="lcav">${esc((title || "?").slice(0, 2).toUpperCase())}</span>`}
+        <div class="lct"><div class="t">${esc(title)}</div><div class="m">${meta}</div>
+          <div class="lcb"><span class="bd ${isShop ? "" : "o"}">${isShop ? "Seller" : "Property"}</span>${x.sample ? '<span class="bd sample">Sample</span>' : ""}${x.verified ? '<span class="bd">✓ Verified</span>' : ""}</div></div></div>
+      <details class="lcd" ${isShop ? `ontoggle="ADM.items(this,'${x.id}')"` : ""}><summary>Details${isShop ? " & price list" : ""}</summary>
+        <div class="m">Added ${when(x.created)}${owner ? ` by ${esc(owner.name || "")}` : ""}${x.whatsapp ? ` · WhatsApp ${esc(x.whatsapp)}` : ""}</div>
+        ${extra.length ? `<div class="m" style="margin-top:6px;white-space:pre-line">${extra.map(esc).join("\n")}</div>` : ""}
+        ${isShop ? `<div class="m pl">…</div>` : ""}</details>
+      <div class="g2">
+        <a class="ab" href="tel:+${esc(waNum(x.whatsapp))}">${I.phone}<span>Call</span></a>
+        <a class="ab" href="https://wa.me/${esc(waNum(x.whatsapp))}" target="_blank" rel="noopener">${I.chat}<span>WhatsApp</span></a>
+        ${st !== "approved" ? pk("Approve", I.check, "go", "approved", x.verified) + pk("Approve + ✓", I.shield, "go2", "approved", true) : ""}
+        ${st === "approved" ? `<a class="ab go2" href="poster.html?type=${isShop ? "shop" : "property"}&id=${esc(x.id)}" target="_blank" rel="noopener">${I.qr}<span>Poster</span></a>` + pk(x.verified ? "Remove ✓" : "Verify", I.shield, "", "approved", !x.verified) : ""}
+        ${st !== "hidden" ? pk("Hide", I.hide, "no wide", "hidden", x.verified) : ""}
       </div></div>`;
   }
 
@@ -224,8 +231,8 @@
       if (!el.open || el.dataset.loaded) return; el.dataset.loaded = 1;
       try {
         const its = await pb.collection("items").getFullList({ filter: pb.filter("shop={:id}", { id: shopId }), sort: "sort,name" });
-        el.querySelector("div").innerHTML = its.map((i) => `${esc(i.name)}: ${money(i.price)}${i.unit ? " / " + esc(i.unit) : ""}`).join("<br>") || "No prices yet.";
-      } catch (e) { el.querySelector("div").textContent = "Could not load."; }
+        el.querySelector(".pl").innerHTML = its.length ? "<b>Price list</b><br>" + its.map((i) => `${esc(i.name)}: ${money(i.price)}${i.unit ? " / " + esc(i.unit) : ""}`).join("<br>") : "No price list yet.";
+      } catch (e) { el.querySelector(".pl").textContent = "Could not load."; }
     },
   };
   function toast(msg, err) {
